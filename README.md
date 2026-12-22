@@ -1,6 +1,6 @@
 # Cat Sage · Daily K-Saju — English (미국·영어권용 무료 일일 K-Saju + Zodiac Horoscope + Viral Mini-Modes)
 
-**「냥사주」의 영문판**입니다. 고양이 도사가 오늘의 일진(日辰)을 만세력으로 계산해 영어 한 줄 팩폭과 점수, 4가지 게이지로 풀어줍니다. 여기에 **12별자리 오늘의 운세(Zodiac Horoscope)** 탭과, 공유용 **🔥 Viral Mini-Modes (4 FREE)** — 동서양 운세 대결 · 펫 사주 · 레드/그린 플래그 영수증 · 2인 궁합 로스트 — 가 더해졌습니다. **100% 무료 · 회원가입 없음 · 결제 없음**.
+**「냥사주」의 영문판**입니다. 봉봉이·봉순이 두 고양이 도사(duo sages)가 오늘의 일진(日辰)을 만세력으로 계산해 영어 한 줄 팩폭과 점수, 4가지 게이지로 풀어줍니다. 여기에 **12별자리 오늘의 운세(Zodiac Horoscope)** 탭과, 공유용 **🔥 Viral Mini-Modes (4 FREE)** — 동서양 운세 대결 · 펫 사주 · 레드/그린 플래그 영수증 · 2인 궁합 로스트 — 가 더해졌습니다. **100% 무료 · 회원가입 없음 · 결제 없음**.
 
 - 라이브: **https://cat-sage-tau.vercel.app/**
 - 저장소: https://github.com/clubchef365/cat-sage
@@ -27,6 +27,24 @@
 
 - 각 모드 결과 하단: `AD · Sample Banner` 1슬롯(320×100) + `Download Share Card (1080×1350 PNG)` 버튼 + 면책.
 - 공유 카드는 기존 스토리 카드(`drawShareCard`)와 같은 해상도(1080×1350)·팔레트·고양이 에셋을 쓰는 별도 Canvas 렌더러(`drawBonusCard`)로 생성합니다.
+
+## 🐾 봉봉이·봉순이 듀오 도사 히어로 (2026-12-23)
+
+흰 고양이 도사 1마리 컷아웃을 사용자의 실제 반려묘 **봉봉이(회색 아기고양이)·봉순이(고등어 태비)** 를 그린 듀오 도사 일러스트(`reports/my-cats-sage/03-duo-sages.png`, 1248×832)로 교체하고 라이브에 배포했습니다.
+
+| 요소 | 내용 |
+| --- | --- |
+| 이미지 자산 | `cat-sage/src/assets/duo-sages.webp` **1080×720 (3:2) · 131.2 KB** — `make_duo_assets.py`가 크림 스튜디오 배경을 부드러운 알파로 제거(테두리 플러드필 + 흰 털 보호 그라디언트 가드 + 그림자 알파 램프 + 0.6px 페더), 3:2 균형 패딩 크롭(px) · `duo-avatar.webp` **512×512 · 62.9 KB** (두 도사 얼굴 크롭, 상단 원형 브랜드 배지용) |
+| 홈 히어로 (Concept B) | 말풍선을 듀오 **위에** 중앙 정렬(`290×58` @375, 제목 `23px` 한 줄 `Your stars, with claws.`, 서브 `9.7px` 한 줄), 작은 아래쪽 꼬리(15×15, `rotate(90deg)`, 중앙)가 두 도사 사이를 향함 · 듀오 **334×222.7px** (375 기준, 요청 330–345×220–230 안) 중앙 배치 · 히어로 높이 315.1px |
+| 0px 가림 | 말풍선↔듀오 사이 13px 간격 — UI 픽셀 ∩ 듀오 알파 **0px** (정지 · 호흡 최고점 모두) · 눈 4개·갓 2개·부채·수정구·찻잔·꼬리 2개 전부 0px. 이미지 테두리는 완전 투명(사각형 경계 없음) |
+| 첫 화면 접힘선 | CTA `733–787px` · 안내문 `795–806px` → 812px 접힘선 위 (히어로·여백 소폭 압축) |
+| 애니메이션 | 구 단일 고양이 `.sage-fx` 눈꺼풀 · `tail.webp`/`front.webp` 3레이어 제거. `sageBreathe 3.8s ease-in-out infinite` — `translateY(-5px) scale(1.015, 1.032)` · `transform-origin: 50% 94%`(대나무 돗자리 바닥 고정) · 수정구 glow `sageGlow 3.6s` — 1080×720 viewBox의 수정구 중심 `(533, 533)` r 88 정확히 정렬 + glint 3개 · 주변 금빛/코럴 별 4개 `sageTwinkle` · 히어로 스파크 2개 · 탭 boop `sageBoop 0.95s ease-in-out`(부드러운 쿠션 리프트, 960ms 후 숨쉬기 복귀) · `prefers-reduced-motion: reduce` 정지 |
+| 결과 헤더 | K-Saju·Zodiac `.result-hero` 228px, `.result-cat` **190×126.7px** 우하단 — 말풍선·점수 스탬프와 0px 겹침 · 브랜드 아바타(홈/결과/보너스 헤더) `duo-avatar.webp` |
+| 공유 카드 | `1080×1350` 스토리 카드: 아바타 `duo-avatar.webp`, 우측에 듀오 `(628, 500, 432×288)` — 말풍선·점수 씰·텍스트 컬럼과 겹치지 않음 · 바이럴 4종 공유 카드 아바타도 duo |
+| 검증 | `reports/cat-sage-duo/verify_duo_local.py` **41/41 PASS** (`local-verify-duo_result.json`) · 스크린샷 `local-home-375.png` · `local-home-breathe-peak-375.png` · `local-result-ksaju-375.png` · `local-result-zodiac-375.png` · `local-home-320.png` · `local-after-boop-375.png` · `local-share-1080.png` |
+| 라이브 | https://cat-sage-tau.vercel.app/ — 아래 '듀오 배포' 절 참조 |
+
+이전 단일 고양이 빌드는 `reports/cat-sage-duo/backup-single-cat.html` (md5 `c219b0cbffb7aa0b017407c745740676` · 843,428 B · 커밋 `87bbaea`)로 백업해 두었습니다. 이후 아래의 히어로 A안·애니메이션 절(2026-12-22)은 당시 단일 고양이 기준 기록입니다.
 
 ## 🎨 히어로 A안 — 작은 말풍선 왼쪽 · 고양이 우측 (2026-12-22)
 
@@ -68,7 +86,7 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | **단일 파일 앱** (843,428 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)·고양이 도사 애니메이션(CSS 키프레임 + 인라인 SVG + 꼬리 분리 레이어 3종)이 모두 인라인. **외부 요청 0건** |
+| `index.html` | **단일 파일 앱** (899,806 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(듀오 도사 `duo-sages.webp` 1080×720 + `duo-avatar.webp` 512×512 → base64)·듀오 애니메이션(CSS 키프레임 + 인라인 SVG: 수정구 glow·glint·별)이 모두 인라인. **외부 요청 0건** |
 | `vercel.json` | 정적 배포 설정 + 보안 헤더 6종 |
 | `.gitignore` | 소스(`src/`)·환경 파일 제외 |
 
