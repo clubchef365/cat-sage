@@ -72,6 +72,28 @@
 | 배포 | `clubchef365/cat-sage` `main`: `0c7bc5a` → **`1936ca8ed342fe1ccad583b802230d4697e9a74b`** (tree `05c1f74d43d4c533308ac0ece6096375a67ed4e5`, `index.html` blob `bac827ad39f58594f694f56420c19c376c86d2af`) · 임시 fine-grained PAT `pickle-temp-cat-sage-bubbles-1223` (clubchef365 · Only `clubchef365/cat-sage` · Contents R/W + Metadata R/O · 7일) → `vault capture-secret GITHUB_TEMP_CATSAGE_BUBBLES --click`으로 값 비노출 캡처 → GitHub Git Data API로 푸시 → 배포 확인 직후 Settings에서 삭제·삭제 토큰 HTTP 401 확인·`vault delete-secret` |
 | 라이브 | https://cat-sage-tau.vercel.app/ — **HTTP/2 200 · 901,917 B · etag/md5 `aee631777e43e9177967a9809797b456`** (로컬과 일치, `last-modified: Tue, 22 Dec 2026 15:47:51 GMT`) · 보안 헤더 5종 · 요청 호스트 `cat-sage-tau.vercel.app`만(2건) · 콘솔/페이지 에러 0 |
 
+### 👀 4눈 깜빡임 · 두 꼬리 흔들림 · 수정구 발광 부스트 (2026-12-23)
+
+사용자 요청 **“움직임 눈깜빡.꼬리”** + **“미니앱해외버젼인데 가운데 유리구 빛나거나불빛이 보이게 가능?”** 으로, 듀오 도사에 **네 눈 모두의 엇갈린 자연 깜빡임 · 두 꼬리의 느린 위아래 흔들림 · 수정구 발광 강화**를 넣어 라이브에 배포했습니다(말풍선·호흡·boop·별·glint·스토리 카드·`nyangsaju/`는 그대로).
+
+| 요소 | 내용 |
+| --- | --- |
+| 눈꺼풀 패치 (4눈) | 눈 둘레 고양이 털을 Laplace 인페인팅 + 곡선 속눈썹 한 붓으로 그린 닫힌 눈 패치 4종 `duo-lidk1/k2/t1/t2.webp` (1,274–1,816 B) — 회색 새끼 눈 둘레는 회색 털, 태비 눈 둘레는 따뜻한 탠 털. `viewBox 1080×720`의 제 눈 위치 그대로 (`lidK1 x308 y293 72×62` · `lidK2 x398 y283 57×58` · `lidT1 x624 y197 66×53` · `lidT2 x712 y204 84×50`) |
+| 닫힘 동작 | `.sg-lid`가 `scaleY(0)→1`(위→아래로 감김)·`opacity 0→1`, 눈 위쪽이 origin (`k1 343px 301px` · `k2 425.5px 290.7px` · `t1 656px 204.7px` · `t2 755.5px 210.7px`) — 닫힌 프레임에서 완전히 덮여 눈동자 잔여 0 |
+| 회색 새끼 깜빡임 | `sageLidK 21s linear infinite` — 첫 완전 감김 **1.00s** → **7.60s** → **14.75s** + **15.40s**(자연 더블 블링크) → 반복(간격 6.6 / 7.15 / 0.65 / 6.6s, 감김 유지 0.13s, 닫힘 0.067s·열림 0.076s) |
+| 태비 도사 깜빡임 | `sageLidT 24s linear infinite` — **2.40s** → **10.18s** → **17.96s** → 반복(간격 7.78 / 7.78 / 8.44s, 감김 유지 0.17s — 더 천천히·길게). 두 고양이의 주기(21s·24s)와 첫 깜빡임(1.0s·2.4s)이 달라 로봇처럼 같이 깜빡이지 않음 |
+| 꼬리 레이어 | 왼쪽(회색) `duo-tail-l.webp` 5,164 B · 오른쪽(태비) `duo-tail-r.webp` 6,866 B · 뒤판 `duo-hole-l/r.webp` 6,208 / 8,126 B (지운 꼬리 자리에 `images --edit`로 양탄자 결·옷자락 재구성 + 바닥 그림자 워시 Laplace 보정, 정지 합성 차이 평균 0.16–0.24/255) · 앞 가림(소매) `duo-front-l/r.webp` 5,516 / 4,108 B (청록 옷감 색 분할 + 4px 확장, 뿌리가 옷 뒤로 들어가는 부분만) — viewBox 좌표: hole/tail L `x119 y515 131×128` · R `x805 y511 172×132` · front L `x167 y492 141×117` · R `x822 y487 104×97` |
+| 꼬리 흔들림 | 왼쪽 `sageTailL 4.2s ease-in-out infinite` rotate **−10° ↔ +6°**, origin `186px 552px` · 오른쪽 `sageTailR 4.8s ease-in-out infinite` rotate **+6° ↔ −10°**, origin `912px 540px`, `animation-delay −1.35s`로 위상 어긋남 — 두 꼬리가 서로 다른 박자로 부드럽게(멈춤·튐 없음) |
+| 수정구 발광 부스트 | `(533,533)` 중심 그대로: **`sg-halo`**(r118, 황금·오팔 radial, `sageHalo 3.2s ease-in-out`: opacity .25↔.78, scale .92↔1.24) · **`sg-core`**(r56, 오팔빛 내부 코어, `sageCore 3.2s`: opacity .36↔.95, scale .95↔1.07) · **`sg-rim`**(r69, 크림→골드→연청→라벤더 gradient stroke 5px, `sageRim 3.2s`: opacity .16↔.60) · **star-cross 반짝임 3개**(p1 531,474×1.35 · p2 586,490×1.05 · p3 475,550×1.1, `sageSparkle 2.6/3.0/2.4s` stagger) — 모두 `mix-blend-mode: screen`, 크림·골드·연청·라벤더 톤. 기존 `sg-glow`(r88, `sageGlow 3.6s`)·glint 3·별 4·`sageBreathe 3.8s`·`sageBoop .95s` 유지 |
+| 0.00px 정렬 | 로컬·라이브 실측 halo·core·rim·glow 중심 `(185.34, 301.47)` = 계산값 `(185.34, 301.48)` → **dx 0.00 / dy −0.01px** (실제 화면은 수정구 위쪽 반지름 70·63 안쪽에 머무름) |
+| reduced motion | `.sg-tail`·`.sg-lid`·`.sg-halo`·`.sg-rim`·`.sg-core`·`.sg-sparkle` 모두 `animation: none` · 눈 뜬 상태(scaleY 0, opacity 0) · 꼬리 0° · halo .5 / core .72 / rim .38 정지 |
+| 구현 | `cat-sage/src/template.html`(CSS 키프레임 + 히어로 SVG의 `sg-live`·`sg-eyes` 빈 그룹·수정구 레이어) · `cat-sage/src/app.js`( `sageLiveHtml()` — `CAT_ASSETS.live` data URI + `liveMeta` 좌표로 레이어 생성, 결과 화면 `sageFxHtml`·홈 히어로 DOMParser 주입) · `cat-sage/src/build.py`(`assets_js()`에 live 10종 + 좌표) · 로컬 빌드 스크립트 `cat-sage/src/masks.py`·`build_layers.py`·`eyes.py` (src는 gitignored) |
+| 검증 | 로컬 `reports/cat-sage-duo-live/verify_duo_live_local.py` **28/28 PASS** (`local-verify_result.json`) · 라이브 `verify_duo_live_live.py` **28/28 PASS** (`live-verify_result.json`) — 10장 레이어 로드 · 깜빡임 일정(1.0/7.6/14.75/15.4s · 2.4/10.18/17.96s) · 꼬리 각 −10↔+6° · halo/core dim↔peak · 0.00px 정렬 · 결과 헤더(K-Saju·Zodiac 탭) 레이어 10장 · 320px 넘침 0 · reduced-motion 정지 · 콘솔/페이지 에러 0 · 외부 요청 0 |
+| 산출물 | `reports/cat-sage-duo-live/kitten-blink-zoom.png` · `tabby-blink-zoom.png` (닫힌 눈 4x 확대) · `tails-left-right-zoom.png` (왼 −10°/+6° · 오른 +6°/−10° 4패널) · `orb-glow-dim-vs-peak.png` (수정구 흐림↔피크 좌우 비교) · `duo-alive-preview.gif` (48프레임 × 100ms = 4.8s, 360×243, 1.98 MB) · `local-*.png` · `live/*.png` |
+| 빌드 | `cat-sage/index.html` **970,807 B** · md5 **`708527c2ee54bbb32f93b8e9ea590a17`** · sha256 `d6fb4d81faed08d0eb48def5c437c7d052e688c2560a5fe03434ff92f6fe4fab` (구 901,917 B 대비 +68,890 B) |
+| 배포 | `clubchef365/cat-sage` `main`: `8c86bd2` → **`bfe1dae6377b4004240303889c8a14b1898db79a`** (tree `967018664ab7d7a989460502337dbca3d48d5157`, `index.html` blob `6b6e68bebfa592d5bed81f2b546148ea6f03dee2`) · 임시 fine-grained PAT `pickle-temp-cat-sage-duo-live-1223` (clubchef365 · Only `clubchef365/cat-sage` · Contents R/W + Metadata R/O · 7일) → `vault capture-secret GITHUB_TEMP_CATSAGE_DUOLIVE --click`으로 값 비노출 캡처 → Git Data API로 푸시 → 라이브 확인 직후 Settings에서 삭제·삭제 토큰 HTTP 401 확인·`vault delete-secret` |
+| 라이브 | https://cat-sage-tau.vercel.app/ — **HTTP/2 200 · 970,807 B · etag/md5 `708527c2ee54bbb32f93b8e9ea590a17`** (로컬과 일치, `last-modified: Tue, 22 Dec 2026 16:12:48 GMT`) · 보안 헤더 5종 · 요청 호스트 `cat-sage-tau.vercel.app`만 · 콘솔/페이지 에러 0 |
+
 이전 단일 고양이 빌드는 `reports/cat-sage-duo/backup-single-cat.html` (md5 `c219b0cbffb7aa0b017407c745740676` · 843,428 B · 커밋 `87bbaea`)로 백업해 두었습니다. 이후 아래의 히어로 A안·애니메이션 절(2026-12-22)은 당시 단일 고양이 기준 기록입니다.
 
 ## 🎨 히어로 A안 — 작은 말풍선 왼쪽 · 고양이 우측 (2026-12-22)
