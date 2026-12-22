@@ -28,6 +28,27 @@
 - 각 모드 결과 하단: `AD · Sample Banner` 1슬롯(320×100) + `Download Share Card (1080×1350 PNG)` 버튼 + 면책.
 - 공유 카드는 기존 스토리 카드(`drawShareCard`)와 같은 해상도(1080×1350)·팔레트·고양이 에셋을 쓰는 별도 Canvas 렌더러(`drawBonusCard`)로 생성합니다.
 
+## 😺 듀오 입 움직임 「야—옹~」 · 수정구 은은한 로즈 코럴 블러시 (2026-12-23)
+
+사용자 요청 **“입도 움직일수있나?” → “어 지금”** + 지시 **“야옹 처럼”** · **“유리구가 붉은빛나면어때?” → “약간”** 으로, 두 고양이 도사의 **입이 말풍선에 맞춰 천천히 여닫히는 「야—옹~」 한 번의 울음**을 넣고 가운데 수정구에 **은은한 로즈 코럴 블러시**를 더해 `clubchef365/cat-sage` `main` → Vercel 라이브까지 배포했습니다(눈 4개 깜빡임 · 꼬리 2개 흔들림 · 수정구 발광 · 호흡 · boop · 말풍선 · 결과 화면 · 바이럴 4종 · 공유 카드 · `nyangsaju/`는 그대로).
+
+| 요소 | 내용 |
+| --- | --- |
+| 입 패치 2종 | 눈꺼풀 패치와 같은 방식(1080×720 viewBox 그대로의 RGBA WebP): **`duo-mouth-k.webp` 924 B** (`x377 y360 41×36`) · **`duo-mouth-t.webp` 1,132 B** (`x670 y278 52×37`) — 그림의 닫힌 “w” 입선을 **윗입술**로 그대로 두고 그 아래에 **둥근 연분홍 「메옹」 입**을 얹음(목구멍쪽 짙은 로즈 그림자 → 연분홍 → 작은 혀 + 혀 가운데 선 + 아랫입술 하이라이트, 입술선 잉크: 새끼 `#5A3929` 2.25px · 태비 `#3E2A17` 2.45px). 원본의 입꼬리(새끼 왼쪽 살짝 올라간 미소 · 태비 오른쪽 비스듬한 미소)와 턱 흰털은 그대로 남음 |
+| 여닫힘 | `.sg-mouth`가 `scaleY(0)→1`·`opacity 0→1`, origin은 **인중 끝** `397.5px 365.5px`(새끼) · `695.5px 284px`(태비) — 턱이 아래로 떨어지는 듯한 부드러운 열림, 플레이트·떨림 없음 |
+| 회색 새끼 | **`sageMeowK 13s linear infinite`** — 한 번의 「야—옹~」 **0.95s**: 0.08s에 열기 시작(0.08→0.34s 여림 `cubic-bezier(.36,.06,.28,1)`, 0.34→0.64s 머무름 **0.30s**, 0.64→1.03s 닫힘 `cubic-bezier(.45,.06,.52,.96)`) → **13.08s**마다 조용한 한 번 울음. 첫 울음은 **“How’s my day?”가 뜨는 순간(0.08s)** |
+| 태비 도사 | **`sageMeowT 16s linear infinite`** — 조금 더 느린 **1.10s** 「야—옹~」: 0.60s 열기 시작(0.60→0.92s 열림, 0.92→1.26s 머무름 **0.34s**, 1.26→1.70s 닫힘) → **16.60s**마다 유휴 한 번 울음. 첫 울음은 **“Stars, with claws.”가 막 뜬 직후(0.60s)** — 새끼보다 **0.52s 늦게** 받아치는 대화 리듬(13s·16s 주기가 서로 달라 유휴 때도 서로 어긋나게 번갈아 울음; 100초 안에 두 울음 시작이 겹치는 순간 없음) |
+| boop 반응 | 도사를 톡 누르면(클릭 / Enter·Space) 기존 쿠션 리프트(`sageBoop .95s`)와 함께 **태비가 한 번 「야—옹~」 (1.05s WAAPI, offsets 0/.30/.62/1)** — 진행 중인 16s 유휴 주기를 되돌리지 않고 그 위에 덮어쓰고 끝나면 자연 복귀. `prefers-reduced-motion: reduce`에서는 생성 없음·입 닫힘 고정 |
+| 수정구 로즈 코럴 블러시 | **`mix-blend-mode: screen` 제거 → normal 합성**(크림 바탕 `#FFF7EB`에서 screen은 붉은빛이 흰색으로 날아감). **`sg-halo`**(r118): `#F6B0A4→#EE7866→#F6B0A4→투명` 은은한 로즈 코랄 아우라, `sageHalo 3.2s` **opacity 0.12↔0.36** · scale .92↔1.24 · **`sg-core`**(r56): 중심 `#FFF9EC` 진주 크림 → `#FFE9BC` 소프트 골드 → 가장자리만 `#FFC9A6→#F5A692` 블러시 코랄(0.36↔0.95, 3.2s) · **`sg-rim`**(r69 stroke 5): `#F09A88→#F4B9A6→#FFE2BC→#EE8E7C` 코랄-로즈골드 링, **opacity 0.12↔0.34** (3.2s) · `sg-glow` r88 `#FFF8E8→#FFE1AF→#FFB8A2`(3.6s, 그대로) · 반짝임 3종은 따뜻한 금빛 `#FFF6DE` 유지 · 중심 `(533, 533)` 그대로 |
+| 빛 번짐 픽셀 실측 | 같은 프레임(호흡 정지)에서 **dim(t=0) ↔ peak(t=1600)**: 유리 테두리 `(533,464)` `(252,237,215)→(248,212,186)` **따뜻함 +25**, 코어 가장자리 `(533,481)` **+20**, halo `(533,430)` +7 · `(626,533)` +14 — saturation **0.25** (과포화 아님, 종이 바탕에 은은하게만 보임) |
+| reduced motion | `.sg-mouth` `animation: none` · `opacity 0` · `scaleY(0)` 고정 · halo .24 / core .72 / rim .22 정지 |
+| 구현 | `cat-sage/src/template.html`(`.sg-mouth*` CSS + `@keyframes sageMeowK/T` · 수정구 gradient/blend/keyframes · 히어로 SVG `<g class="sg-mouths">`) · `cat-sage/src/app.js`(`sageLiveHtml()`에 mouths 그룹 · `sageFxHtml()` 새 gradient · `boopSage()`→`boopMeowTabby()` WAAPI) · `cat-sage/src/build.py`(`live`에 `mouthK`/`mouthT` 추가) · 로컬 제작 스크립트 `cat-sage/src/mouth.py` |
+| 검증 | 로컬 `reports/cat-sage-duo-mouth/verify_mouth_local.py` **64/64 PASS** (`local-verify_result.json`) · 라이브 `verify_mouth_live.py` **64/64 PASS** (`live/live-verify_result.json`) — 입 2층 로드 · 박스 좌표 · origin · 20ms 간격 샘플 커브(새끼 0.10→1.00s, 태비 0.62→1.66s, 방향 전환 1회, hold 0.36/0.40s, 20ms 최대 변화 0.17 이하) · 유휴 4~12s 구간 입 닫힘 · 첫 울음 타이밍 · boop WAAPI · 결과 화면(K-Saju·Zodiac) 입 2층 · 수정구 gradient/opacity/픽셀 픽셀 · 320px 넘침 0 · reduced-motion 정지 · 콘솔/페이지 에러 0 · 외부 요청 0 |
+| 산출물 | `reports/cat-sage-duo-mouth/` — `kitten-mouth-zoom.png` · `tabby-mouth-zoom.png` (닫힘↔열림 6배 확대) · `duo-talking-preview.gif` (0→2.05s, 50ms 41프레임, 480×206) · `orb-rose-dim-vs-peak.png` · `local-home-375.png` · `local-home-320.png` · `local-result-375.png` · `local-reduced-motion-375.png` · `local-boop-375.png` · `live/` (라이브 스크린샷·`live-verify_result.json`) |
+| 빌드 | `cat-sage/index.html` **977,158 B** · md5 **`87b62277df0b8d6e938b17874cb17a6a`** · sha256 `33018786818a595622069e469101c735cb28df64a593171fcc01b9767f9cc5de` (구 970,807 B · md5 `708527c2ee54bbb32f93b8e9ea590a17` 대비 **+6,351 B**) |
+| 배포 | `clubchef365/cat-sage` `main`: `9cfceb8` → **`fcd3ff868d7e2259af830004ef598d9523b74f23`** (tree `a694b855cf25427fd49d64875913f8d9756e9189`, `index.html` blob `93a59f0b8a29cc7cc912561d4818d5a323b1716d`) · 임시 fine-grained PAT `pickle-temp-cat-sage-mouth-1223` (clubchef365 · Only `clubchef365/cat-sage` · Contents R/W + Metadata R/O · 7일) → `vault capture-secret GITHUB_TEMP_CATSAGE_MOUTH --click`(확인 대화상자의 Generate token)으로 값 비노출 캡처 → GitHub Git Data API로 푸시 → 라이브 확인 직후 Settings에서 삭제 · 삭제 토큰 HTTP 401 확인 · `vault delete-secret` |
+| 라이브 | https://cat-sage-tau.vercel.app/ — **HTTP/2 200 · 977,158 B · etag/md5 `87b62277df0b8d6e938b17874cb17a6a`** (로컬과 일치, `last-modified: Tue, 22 Dec 2026 16:31:29 GMT`) · 보안 헤더 5종 |
+
 ## 🐾 봉봉이·봉순이 듀오 도사 히어로 (2026-12-23)
 
 흰 고양이 도사 1마리 컷아웃을 사용자의 실제 반려묘 **봉봉이(회색 아기고양이)·봉순이(고등어 태비)** 를 그린 듀오 도사 일러스트(`reports/my-cats-sage/03-duo-sages.png`, 1248×832)로 교체하고 라이브에 배포했습니다.
