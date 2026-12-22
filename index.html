@@ -99,8 +99,11 @@ i, em { font-style: normal; }
 .hero-spark { position: absolute; left: 16px; top: 196px; width: 20px; height: 20px; z-index: 1; color: var(--gold); transform-origin: 50% 50%; animation: sageTwinkle 3.4s ease-in-out infinite; }
 .hero-spark.s2 { left: auto; right: 16px; top: 134px; width: 14px; height: 14px; color: var(--coral); animation-duration: 4.3s; animation-delay: .9s; }
 
-.feats { display: flex; gap: 7px; padding: 0 18px; margin-top: 9px; position: relative; z-index: 4; }
+.feats { display: flex; gap: 5px; padding: 0 18px; margin-top: 9px; position: relative; z-index: 4; }
 .feat { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; border-radius: 10px; background: rgba(255, 253, 248, .85); border: 1.3px solid var(--line); font-size: 9.6px; font-weight: 700; color: var(--ink-2); letter-spacing: -.05px; white-space: nowrap; }
+.feat-share { flex: 1 1 0; min-width: 0; gap: 3px; padding: 0; background: var(--white); border: 1.6px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); font-weight: 800; cursor: pointer; }
+.feat-share .fs-ico { display: inline-block; color: var(--coral); font-size: 11px; font-weight: 800; line-height: 1; transform: translateY(-.5px); }
+.feat-share:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
 
 /* ---------- birthday form ---------- */
 .form-card { margin: 11px 18px 0; padding: 13px 13px 12px; background: var(--white); border: 2px solid var(--ink); border-radius: 20px; box-shadow: 4px 4px 0 var(--ink); position: relative; z-index: 4; }
@@ -602,6 +605,46 @@ i, em { font-style: normal; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px); max-width: min(340px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 10.5px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: 3px 3px 0 rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 99; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- share sheet (home) ---------- */
+.share-ov { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; padding: 0 14px calc(14px + env(safe-area-inset-bottom, 0px)); background: rgba(30, 26, 23, 0); transition: background .18s ease; }
+.share-ov[hidden] { display: none; }
+.share-ov.show { background: rgba(30, 26, 23, .58); }
+.share-card { width: 100%; max-width: 420px; max-height: calc(100vh - 28px); overflow-y: auto; background: var(--paper); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 5px 5px 0 rgba(20, 17, 14, .85); padding: 15px 13px 12px; position: relative; transform: translateY(22px) scale(.985); opacity: 0; transition: transform .2s cubic-bezier(.22,.8,.3,1), opacity .16s ease; }
+.share-ov.show .share-card { transform: none; opacity: 1; }
+.share-card:focus { outline: none; }
+.share-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 0 3px; }
+.share-kicker { font-family: var(--mono); font-size: 7.6px; font-weight: 700; letter-spacing: .08em; color: var(--coral-deep); text-transform: uppercase; }
+.share-title { margin-top: 3px; font-family: var(--serif); font-size: 23px; font-weight: 900; letter-spacing: -.4px; line-height: 1.05; }
+.share-sub { margin: 5px 3px 0; font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--muted); }
+.share-x { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--white); border: 1.5px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); display: grid; place-items: center; font-size: 11px; font-weight: 800; line-height: 1; padding: 0; }
+.share-x:active { transform: translateY(1px); box-shadow: 0 0 0 var(--ink); }
+.share-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 11px; }
+.share-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 11px 8px 9px; border-radius: 15px; background: var(--white); border: 1.6px solid var(--ink); box-shadow: 2.5px 2.5px 0 var(--ink); transition: transform .08s ease, box-shadow .08s ease, background .12s ease; }
+.share-opt:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.share-opt.primary { background: var(--gold-soft); }
+.share-opt .so-ico { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--white); border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1; }
+.share-opt.primary .so-ico { background: var(--coral); color: var(--white); }
+.share-opt .so-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.share-opt .so-copy b { display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -.15px; line-height: 1.18; }
+.share-opt .so-copy span { display: block; font-family: var(--mono); font-size: 7.6px; font-weight: 700; color: var(--muted); letter-spacing: .01em; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.share-opt .so-go { flex: none; font-size: 14px; font-weight: 800; color: var(--ink-2); }
+.share-badge { flex: none; display: none; align-items: center; height: 24px; padding: 0 8px; border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.share-badge.show { display: inline-flex; animation: badgePop .22s cubic-bezier(.22,1.4,.4,1) both; }
+.share-opt.badge-on .so-go { display: none; }
+.share-opt.copied { background: var(--teal-soft); }
+.share-opt.saved { background: var(--gold-soft); }
+.share-fallback { margin-top: 9px; padding: 9px 10px; border-radius: 12px; background: var(--white); border: 1.4px dashed var(--coral); }
+.share-fallback[hidden] { display: none; }
+.share-fallback label { display: block; font-family: var(--mono); font-size: 7.4px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--coral-deep); }
+.share-fallback input { width: 100%; margin-top: 4px; height: 30px; border-radius: 8px; border: 1.3px solid var(--line); background: var(--paper); padding: 0 8px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink); }
+.share-foot { margin-top: 10px; padding: 0 3px; text-align: center; font-family: var(--mono); font-size: 7.4px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+.share-foot b { color: var(--ink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@keyframes badgePop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .share-ov, .share-card, .share-badge.show { transition: none !important; animation: none !important; }
+}
+
 @media (max-width: 350px) {
   .brand-sub { white-space: normal; line-height: 1.12; letter-spacing: 0; }
   /* duo hero on narrow phones (320px): both mini bubbles shrink a touch, duo fills the 300px content column */
@@ -613,7 +656,10 @@ i, em { font-style: normal; }
   .hero-kicker { font-size: 9.6px; }
   .hero-spark { left: 6px; top: 186px; }
   .hero-spark.s2 { right: 6px; }
+  .feats { gap: 4px; }
   .feat { font-size: 8.8px; }
+  .share-opt { gap: 8px; }
+  .share-opt .so-copy b { font-size: 12.6px; }
 }
 </style>
 </head>
@@ -672,6 +718,7 @@ i, em { font-style: normal; }
       <div class="feat">⚡ 5-sec chart</div>
       <div class="feat">☀ Free daily</div>
       <div class="feat">🎴 Story card</div>
+      <button type="button" class="feat feat-share" id="btnShareHome" aria-haspopup="dialog" aria-controls="shareModal" aria-label="Share Cat Sage"><span class="fs-ico" aria-hidden="true">↗</span>Share</button>
     </div>
 
     <section class="form-card" id="formCard" aria-label="Your birthday">
@@ -838,6 +885,45 @@ i, em { font-style: normal; }
   </section>
 
 </main>
+
+<!-- ============================ SHARE SHEET (HOME) ============================ -->
+<div id="shareModal" class="share-ov" hidden>
+  <div class="share-card" id="shareCard" role="dialog" aria-modal="true" aria-labelledby="shareTitle" tabindex="-1">
+    <div class="share-head">
+      <div>
+        <div class="share-kicker">🐾 Pass it on</div>
+        <h2 class="share-title" id="shareTitle">Share Cat Sage</h2>
+      </div>
+      <button type="button" class="share-x" id="shareClose" aria-label="Close share sheet">✕</button>
+    </div>
+    <p class="share-sub">Read your day with two Korean fortune-telling cats — free, no signup.</p>
+    <div class="share-opts">
+      <button type="button" class="share-opt primary" id="shareNative">
+        <span class="so-ico" aria-hidden="true">↗</span>
+        <span class="so-copy"><b>Share Link</b><span id="shareNativeSub">Send via your phone’s share sheet</span></span>
+        <span class="so-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="share-opt" id="shareCopy">
+        <span class="so-ico" aria-hidden="true">🔗</span>
+        <span class="so-copy"><b>Copy Link</b><span>cat-sage-tau.vercel.app</span></span>
+        <span class="share-badge" id="shareCopied">Copied! ✓</span>
+        <span class="so-go" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="share-opt" id="shareIntro">
+        <span class="so-ico" aria-hidden="true">🎴</span>
+        <span class="so-copy"><b>Save Intro Card (1080×1350)</b><span>PNG · Instagram / Story</span></span>
+        <span class="share-badge" id="shareSaved">Saved! ✓</span>
+        <span class="so-go" aria-hidden="true">↓</span>
+      </button>
+    </div>
+    <div class="share-fallback" id="shareFallback" hidden>
+      <label for="shareUrlInput">Long-press to copy the link</label>
+      <input id="shareUrlInput" type="text" readonly aria-label="Cat Sage link">
+    </div>
+    <div class="share-foot">100% free · no signup · <b>cat-sage-tau.vercel.app</b></div>
+    <span id="shareStatus" class="sr-only" role="status" aria-live="polite"></span>
+  </div>
+</div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <a id="dlCard" download="cat-sage-daily.png" hidden></a>
@@ -3007,6 +3093,9 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
         ps.push(document.fonts.load('900 54px "Fraunces"'));
         ps.push(document.fonts.load('italic 800 54px "Fraunces"'));
         ps.push(document.fonts.load('800 30px "Fraunces"'));
+        ps.push(document.fonts.load('900 82px "Fraunces"'));
+        ps.push(document.fonts.load('italic 900 82px "Fraunces"'));
+        ps.push(document.fonts.load('700 22px "Space Mono"'));
         ps.push(document.fonts.load('700 16px "Space Mono"'));
         ps.push(document.fonts.load('800 20px "Inter"'));
       }
@@ -3445,6 +3534,339 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       } catch (e) {
         showToast('Could not build the story card.');
       }
+    });
+  }
+
+  /* ======================================================================
+     HOME SHARE — Share Link (Web Share API) · Copy Link · Save Intro Card
+     - 100% local canvas assets (duo sages + fonts); the only URL is the public link
+     ====================================================================== */
+  var SHARE_URL = 'https://cat-sage-tau.vercel.app/';
+  var SHARE_PAYLOAD = {
+    title: 'Cat Sage · Daily K-Saju',
+    text: 'Read your day with two Korean fortune-telling cats — free, no signup!',
+    url: SHARE_URL
+  };
+  var shareLastFocus = null;
+  var shareTimers = {};
+
+  function drawIntroCard() {
+    var W = 1080, H = 1350;
+    var INK = '#1E1A17', PAPER = '#FAF3E7', WHITE = '#FFFDF8', CORAL = '#E85843', CORAL_DEEP = '#C33F2C';
+    var GOLD = '#F2B705', GOLD_SOFT = '#FFF0C2', GOLD_LINE = '#E3BE58', GOLD_INK = '#6B4D00';
+    var MUTED = '#8C7D70', INK2 = '#4B423B', TEAL = '#3E7C78', TEAL_SOFT = '#DCEFEA', CORAL_SOFT = '#FFE5DC';
+    var LINE = '#E7D6C0';
+
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext('2d');
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    /* background: paper + warm glows + coral dot texture */
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+    var g1 = ctx.createRadialGradient(W, 0, 10, W, 0, 720);
+    g1.addColorStop(0, 'rgba(255,216,172,.95)'); g1.addColorStop(1, 'rgba(255,216,172,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(0, H, 10, 0, H, 720);
+    g2.addColorStop(0, 'rgba(255,226,200,.95)'); g2.addColorStop(1, 'rgba(255,226,200,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    for (var yy = 22; yy < 1150; yy += 38) {
+      var a = yy < 300 ? 0.10 * (1 - yy / 300) : 0;
+      if (a <= 0.006) continue;
+      for (var xx = 24 + ((Math.floor(yy / 38) % 2) ? 19 : 0); xx < W; xx += 38) {
+        ctx.fillStyle = 'rgba(232,88,67,' + a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(xx, yy, 2.1, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    /* duo sages' soft gold sun-disc + dashed coral ring sit BEHIND the headline bubbles and the art */
+    var dcx = 540, dcy = 690;
+    var dg = ctx.createRadialGradient(dcx, dcy, 40, dcx, dcy, 420);
+    dg.addColorStop(0, 'rgba(255,224,170,.92)'); dg.addColorStop(0.55, 'rgba(255,226,180,.50)'); dg.addColorStop(1, 'rgba(255,226,180,0)');
+    ctx.fillStyle = dg; circlePath(ctx, dcx, dcy, 420); ctx.fill();
+    ctx.save(); ctx.strokeStyle = 'rgba(232,88,67,.30)'; ctx.lineWidth = 4; ctx.setLineDash([16, 16]);
+    circlePath(ctx, dcx, dcy, 336); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = 'rgba(255,235,203,.62)'; circlePath(ctx, dcx, dcy, 300); ctx.fill();
+
+    /* header brand */
+    var ax = 56 + 46, ay = 46 + 46, ar = 46;
+    ctx.fillStyle = INK; circlePath(ctx, ax + 5, ay + 5, ar); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = GOLD_SOFT; ctx.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
+    if (imgAvatar.naturalWidth) ctx.drawImage(imgAvatar, ax - ar, ay - ar, ar * 2, ar * 2);
+    ctx.restore();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; circlePath(ctx, ax, ay, ar); ctx.stroke();
+
+    ctx.fillStyle = INK; setFont(ctx, 900, 54, SERIF); ctx.fillText('Cat Sage', ax + ar + 16, 96);
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.4); ctx.fillStyle = MUTED;
+    ctx.fillText('DAILY K-SAJU · KOREAN FOUR PILLARS', ax + ar + 16, 126); setLS(ctx, 0);
+
+    /* top-right pill: FREE · NO SIGNUP */
+    (function () {
+      var txt = 'FREE · NO SIGNUP';
+      setFont(ctx, 700, 17, MONO); setLS(ctx, 1.4);
+      var tw = ctx.measureText(txt).width, pw = Math.ceil(tw) + 46, ph = 56, px = W - 56 - pw, py = 60;
+      ctx.fillStyle = INK; rr(ctx, px + 4, py + 4, pw, ph, 28); ctx.fill();
+      ctx.fillStyle = WHITE; rr(ctx, px, py, pw, ph, 28); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(txt, px + pw / 2, py + 36);
+      ctx.textAlign = 'left'; setLS(ctx, 0);
+    })();
+
+    /* paw doodle (same 24-unit paw as the home bubble) */
+    function drawPaw(cx, cy, s, color) {
+      var es = [[12, 15.8, 5.1, 4.3], [5.3, 10.8, 2.4, 3], [9.6, 6.4, 2.4, 3.2], [14.4, 6.4, 2.4, 3.2], [18.7, 10.8, 2.3, 3]];
+      ctx.save(); ctx.fillStyle = color;
+      for (var i = 0; i < es.length; i++) {
+        ctx.beginPath();
+        ctx.ellipse(cx + (es[i][0] - 12) * s, cy + (es[i][1] - 12) * s, es[i][2] * s, es[i][3] * s, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    /* bubble 1 — “How’s my day?” (kitten, cream) */
+    var q1 = 'How’s my day?', b1Size = 50;
+    setFont(ctx, 800, b1Size, SERIF);
+    var q1w = ctx.measureText(q1).width;
+    var b1x = 56, b1y = 160, b1h = 100, pawS = 1.5, pawW = 24 * pawS;
+    var b1w = Math.ceil(28 + pawW + 16 + q1w + 32);
+    ctx.fillStyle = INK; rr(ctx, b1x + 6, b1y + 6, b1w, b1h, 30); ctx.fill();
+    ctx.fillStyle = '#FFF1D2'; rr(ctx, b1x, b1y, b1w, b1h, 30); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    drawPaw(b1x + 28 + pawW / 2, b1y + b1h / 2, pawS, CORAL);
+    ctx.fillStyle = INK; setFont(ctx, 800, b1Size, SERIF);
+    ctx.fillText(q1, b1x + 28 + pawW + 16, b1y + b1h / 2 + Math.round(b1Size * 0.34));
+
+    /* bubble 2 — “Stars, with claws.” (tabby, white; claws. italic coral on a gold highlight) */
+    var b2Size = 82, p2a = 'Stars, with ', p2b = 'claws.';
+    setFont(ctx, 900, b2Size, SERIF);
+    var p2aw = ctx.measureText(p2a).width;
+    var p2bw = 0;
+    ctx.save(); ctx.font = 'italic 900 ' + b2Size + 'px ' + SERIF; p2bw = ctx.measureText(p2b).width; ctx.restore();
+    var b2padL = 36, b2padR = 38, b2w = Math.ceil(b2padL + p2aw + p2bw + b2padR), b2h = 132;
+    var b2x = 1024 - b2w, b2y = 284;
+    ctx.fillStyle = INK; rr(ctx, b2x + 7, b2y + 7, b2w, b2h, 34); ctx.fill();
+    ctx.fillStyle = WHITE; rr(ctx, b2x, b2y, b2w, b2h, 34); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    var b2base = b2y + b2h / 2 + Math.round(b2Size * 0.34);
+    setFont(ctx, 900, b2Size, SERIF); ctx.fillStyle = INK;
+    ctx.fillText(p2a, b2x + b2padL, b2base);
+    ctx.save(); ctx.translate(b2x + b2padL + p2aw + p2bw / 2, b2base - 14); ctx.rotate(-1.8 * Math.PI / 180);
+    ctx.fillStyle = 'rgba(242,183,5,.58)'; ctx.fillRect(-p2bw / 2 - 4, -11, p2bw + 8, 19); ctx.restore();
+    ctx.save(); ctx.font = 'italic 900 ' + b2Size + 'px ' + SERIF; ctx.fillStyle = CORAL;
+    ctx.fillText(p2b, b2x + b2padL + p2aw, b2base); ctx.restore();
+
+    /* duo sages illustration */
+    if (imgDuo.naturalWidth) {
+      ctx.save();
+      ctx.shadowColor = 'rgba(120,70,30,.22)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 16;
+      ctx.drawImage(imgDuo, 130, 430, 820, 546.67);
+      ctx.restore();
+    }
+
+    /* sparkles */
+    sparkle(ctx, 150, 470, 18, GOLD);
+    sparkle(ctx, 934, 496, 11, CORAL);
+    sparkle(ctx, 118, 858, 12, CORAL);
+    sparkle(ctx, 952, 874, 16, GOLD);
+    sparkle(ctx, 866, 428, 8, GOLD);
+    sparkle(ctx, 206, 1000, 9, CORAL);
+
+    /* FREE seal (round stamp, like the home hero stamp) */
+    ctx.save(); ctx.translate(952, 922); ctx.rotate(8 * Math.PI / 180);
+    ctx.fillStyle = INK; circlePath(ctx, 4, 4, 64); ctx.fill();
+    ctx.fillStyle = GOLD; circlePath(ctx, 0, 0, 64); ctx.fill();
+    ctx.lineWidth = 3.5; ctx.strokeStyle = INK; circlePath(ctx, 0, 0, 64); ctx.stroke();
+    ctx.fillStyle = INK; ctx.textAlign = 'center';
+    setFont(ctx, 700, 11, MONO); setLS(ctx, 1.4); ctx.fillText('100%', 0, -19); setLS(ctx, 0);
+    setFont(ctx, 900, 33, SERIF); ctx.fillText('FREE', 0, 13);
+    setFont(ctx, 700, 10, MONO); setLS(ctx, 1); ctx.fillText('NO SIGNUP', 0, 36); setLS(ctx, 0);
+    ctx.restore();
+    ctx.textAlign = 'left';
+
+    /* feature pill: Free Daily K-Saju · Zodiac · 4 Viral Modes */
+    (function () {
+      var txt = 'Free Daily K-Saju · Zodiac · 4 Viral Modes';
+      setFont(ctx, 700, 22, MONO); setLS(ctx, 1.4);
+      var tw = Math.ceil(ctx.measureText(txt).width), pw = tw + 70, ph = 62;
+      var px = (W - pw) / 2, py = 1004;
+      ctx.fillStyle = INK; rr(ctx, px + 5, py + 5, pw, ph, 31); ctx.fill();
+      ctx.fillStyle = GOLD_SOFT; rr(ctx, px, py, pw, ph, 31); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.fillStyle = GOLD_INK; ctx.textAlign = 'center'; ctx.fillText(txt, W / 2, py + 39);
+      ctx.textAlign = 'left'; setLS(ctx, 0);
+    })();
+
+    /* ink footer band — the link is the hero */
+    var footY = 1136;
+    ctx.fillStyle = INK; ctx.fillRect(0, footY, W, H - footY);
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 2); ctx.fillStyle = GOLD;
+    ctx.fillText('START YOUR FREE DAILY READ →', 56, footY + 50); setLS(ctx, 0);
+    setFont(ctx, 700, 48, MONO); setLS(ctx, 0.5); ctx.fillStyle = PAPER;
+    ctx.fillText('cat-sage-tau.vercel.app', 56, footY + 122); setLS(ctx, 0);
+    setFont(ctx, 700, 13, MONO); setLS(ctx, 1.4); ctx.fillStyle = 'rgba(250,243,231,.66)';
+    ctx.fillText('CAT SAGE · DAILY K-SAJU · KOREAN FOUR PILLARS', 56, footY + 166); setLS(ctx, 0);
+    ctx.textAlign = 'right';
+    setFont(ctx, 700, 15, MONO); ctx.fillStyle = PAPER;
+    ctx.fillText('Stars, with claws.', 1024, footY + 50);
+    setFont(ctx, 400, 13, MONO); setLS(ctx, 0.5); ctx.fillStyle = 'rgba(250,243,231,.62)';
+    ctx.fillText('#CatSage #DailyKSaju', 1024, footY + 78); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+
+    return cv;
+  }
+
+  function introCardDataURL() { return drawIntroCard().toDataURL('image/png'); }
+
+  /* ---------------- share sheet wiring helpers ---------------- */
+  function shareStatus(msg) {
+    var el = $('shareStatus');
+    if (el) el.textContent = msg;
+  }
+  function shareBadge(id, on) {
+    var b = $(id);
+    if (!b) return;
+    b.classList.toggle('show', !!on);
+    var host = b.parentNode;
+    if (host && host.classList) host.classList.toggle('badge-on', !!on);
+  }
+  function resetShareUI() {
+    shareBadge('shareCopied', false);
+    shareBadge('shareSaved', false);
+    var c = $('shareCopy'); if (c) c.classList.remove('copied');
+    var it = $('shareIntro'); if (it) it.classList.remove('saved');
+    var fb = $('shareFallback'); if (fb) fb.hidden = true;
+    shareStatus('');
+  }
+
+  /* textarea + execCommand fallback for file:// / sandboxed WebViews where the async clipboard API is blocked */
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e) { /* ignore */ }
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+
+  function copyShareLink() {
+    return new Promise(function (resolve) {
+      function finish(good) {
+        var fb = $('shareFallback'), inp = $('shareUrlInput');
+        if (good) {
+          if (fb) fb.hidden = true;
+          shareBadge('shareCopied', true);
+          var cb = $('shareCopy'); if (cb) cb.classList.add('copied');
+          shareStatus('Link copied: ' + SHARE_URL);
+          clearTimeout(shareTimers.copy);
+          shareTimers.copy = setTimeout(function () {
+            shareBadge('shareCopied', false);
+            var cb2 = $('shareCopy'); if (cb2) cb2.classList.remove('copied');
+          }, 2600);
+        } else {
+          if (inp) inp.value = SHARE_URL;
+          if (fb) fb.hidden = false;
+          if (inp) { try { inp.focus(); inp.select(); inp.setSelectionRange(0, SHARE_URL.length); } catch (e) { /* ignore */ } }
+          shareBadge('shareCopied', false);
+          shareStatus('Could not copy automatically. The link is selected below — long-press to copy.');
+        }
+        resolve(!!good);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(SHARE_URL).then(function () { finish(true); }, function () { finish(legacyCopy(SHARE_URL)); });
+          return;
+        }
+      } catch (e) { /* ignore */ }
+      finish(legacyCopy(SHARE_URL));
+    });
+  }
+
+  function shareNativeLink() {
+    if (navigator.share) {
+      try {
+        var p = navigator.share(SHARE_PAYLOAD);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { shareStatus('Shared.'); closeShare(); }, function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyShareLink();
+          });
+        }
+        return;
+      } catch (e) { /* fall through to the copy fallback */ }
+    }
+    copyShareLink();
+  }
+
+  function downloadIntroCard() {
+    var ready = assetsReady ? Promise.resolve() : initCardAssets();
+    ready.then(function () {
+      try {
+        var cv = drawIntroCard();
+        var url = cv.toDataURL('image/png');
+        var a = $('dlCard');
+        a.href = url;
+        a.download = 'cat-sage-intro.png';
+        a.click();
+        shareBadge('shareSaved', true);
+        var it = $('shareIntro'); if (it) it.classList.add('saved');
+        shareStatus('Intro card saved — 1080×1350 PNG.');
+        clearTimeout(shareTimers.saved);
+        shareTimers.saved = setTimeout(function () {
+          shareBadge('shareSaved', false);
+          var it2 = $('shareIntro'); if (it2) it2.classList.remove('saved');
+        }, 2600);
+      } catch (e) {
+        shareStatus('Could not build the intro card.');
+      }
+    });
+  }
+
+  function shareModalOpen() {
+    var m = $('shareModal');
+    return !!m && !m.hidden;
+  }
+  function openShare() {
+    var m = $('shareModal');
+    if (!m) return;
+    clearTimeout(shareTimers.close);
+    shareLastFocus = document.activeElement;
+    resetShareUI();
+    var ns = $('shareNativeSub');
+    if (ns) ns.textContent = navigator.share ? 'Send via your phone’s share sheet' : 'Copies the link instead';
+    m.hidden = false;
+    requestAnimationFrame(function () {
+      m.classList.add('show');
+      var card = $('shareCard');
+      if (card && card.focus) { try { card.focus({ preventScroll: true }); } catch (e) { card.focus(); } }
+    });
+  }
+  function closeShare() {
+    var m = $('shareModal');
+    if (!m || m.hidden) return;
+    m.classList.remove('show');
+    clearTimeout(shareTimers.close);
+    shareTimers.close = setTimeout(function () {
+      if (m.classList.contains('show')) return;
+      m.hidden = true;
+      resetShareUI();
+    }, 190);
+    var f = shareLastFocus;
+    if (f && f.focus && document.body.contains(f)) { try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function shareFocusables() {
+    var m = $('shareModal');
+    if (!m) return [];
+    return [].slice.call(m.querySelectorAll('button, input')).filter(function (el) {
+      return !el.disabled && el.offsetParent !== null;
     });
   }
 
@@ -4920,6 +5342,31 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     $('btnEdit').addEventListener('click', goHome);
     $('btnBonusHome').addEventListener('click', goHome);
 
+    /* home share sheet — Share Link · Copy Link · Save Intro Card */
+    $('shareUrlInput').value = SHARE_URL;
+    $('btnShareHome').addEventListener('click', openShare);
+    $('shareClose').addEventListener('click', closeShare);
+    $('shareModal').addEventListener('click', function (ev) {
+      if (ev.target === $('shareModal')) closeShare();
+    });
+    $('shareNative').addEventListener('click', shareNativeLink);
+    $('shareCopy').addEventListener('click', function () { copyShareLink(); });
+    $('shareIntro').addEventListener('click', downloadIntroCard);
+    document.addEventListener('keydown', function (ev) {
+      if (!shareModalOpen()) return;
+      if (ev.key === 'Escape' || ev.key === 'Esc') { ev.preventDefault(); closeShare(); return; }
+      if (ev.key === 'Tab') {
+        var f = shareFocusables();
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1], active = document.activeElement;
+        if (ev.shiftKey) {
+          if (active === first || !$('shareModal').contains(active)) { ev.preventDefault(); last.focus(); }
+        } else if (active === last) {
+          ev.preventDefault(); first.focus();
+        }
+      }
+    });
+
     $('viralSection').addEventListener('click', function (ev) {
       var vc = ev.target.closest('[data-bonus-mode]');
       if (vc) goBonus(vc.getAttribute('data-bonus-mode'));
@@ -5056,6 +5503,11 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     zodiacOrder: ZODIAC_ORDER,
     drawShareCard: drawShareCard,
     drawBonusCard: drawBonusCard,
+    drawIntroCard: drawIntroCard,
+    introCardDataURL: introCardDataURL,
+    shareUrl: SHARE_URL,
+    openShare: openShare,
+    closeShare: closeShare,
     cardDataURL: function () { return state.daily ? drawShareCard(state.daily).toDataURL('image/png') : ''; },
     bonusCardDataURL: function (mode) { return state.bonusData ? drawBonusCard(mode, state.bonusData).toDataURL('image/png') : ''; },
     pillarEn: pillarEn,
