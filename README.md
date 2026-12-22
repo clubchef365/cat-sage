@@ -6,6 +6,27 @@
 - 저장소: https://github.com/clubchef365/cat-sage
 - Vercel 프로젝트: `clubchef365/cat-sage` (Hobby · Framework Preset **Other** · Build Command 없음 · Output Directory `.`)
 
+## 🎵 BGM 「고요한 꿈」 — 동양풍 로파이 + 코너 `🔇/🔊` 토글 (2026-12-23)
+
+사용자가 직접 만든 유료 **Suno 곡 「고요한 꿈」**을 Cat Sage 배경음악으로 넣었습니다. 원본은 `attachments/2026-12-23/고요한 꿈-4053b2e1a14940508f9b44f0a4b75c08.mp3` (54.04s · 48kHz stereo · 190kbps · 1,287,888 B · 커버 아트 포함). 사용자가 유료 Suno 구독으로 상업적(AdSense) 사용 가능함을 확인해 주어, 처음 생성한 AI 트랙 대신 이 곡을 그대로 사용했습니다.
+
+| 요소 | 내용 |
+| --- | --- |
+| 음원 (`assets/bgm-lofi.mp3`) | `ffmpeg`: 앞 0.10s 무음 정리(`atrim=start=0.10`) + `+1.65dB` 정적 게인 → 44.1kHz stereo `libmp3lame` 96kbps joint-stereo, 커버 아트 제거, 제목 태그 `고요한 꿈`. **53.94s · 648,545 B · md5 `a1ed03ed253d2bf4910825a01d6f1c43`** (원본 1.29MB → −50%), −14.42 LUFS · true peak −1.95 dBFS. 끝은 자연 페이드아웃(−47dB) → 시작 전 0.04s 여백 → 첫 음, `loop` 시 자연스럽게 이어짐 |
+| 배치 | `index.html` 본문 맨 앞 `<audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none">` — **base64 인라인 없음**(index.html 은 +9,406 B만 증가) · Vercel 정적 파일 `assets/bgm-lofi.mp3` + `cat-sage/assets/bgm-lofi.mp3` 동일 사본 |
+| 코너 토글 | 홈 헤더 날짜 칩 바로 오른쪽 `.head-tools` 안 **`#btnBgmToggle`** (34×34 @375 → `≤350px` 27×27) — 잉크 테두리 1.5px + 2px 잉크 그림자 원형 필 · 결과/별자리(`#viewResult`)·바이럴(`#viewBonus`) 헤더 오른쪽에도 27×27 `[data-bgm-toggle]` — 전부 같은 상태로 동기화 |
+| 상태 표시 | 꺼짐: `🔇` 회색(grayscale) / 재생 중: `.is-playing` 코럴→골드 그라디언트 + 골드·코럴 글로우 + 아이콘 `bgmIconPulse 2.4s` + 링 `bgmRing 2.4s` · `aria-pressed`·`aria-label`·`title` 갱신 · `prefers-reduced-motion: reduce`면 펄스·링 없음 |
+| 첫 터치 자동 재생 | 첫 `pointerdown`/`touchstart`/`click`/`keydown`(캡처 단계, 어디든) → `audio.play()` 성공 후 `volume` 0 → 0.25 rAF 램프 **1.2s**(버튼으로 켤 땐 0.45s) · `localStorage['catsage_bgm_muted'] === '1'`이면 자동 재생 안 함 · 토글 버튼 자체를 첫 터치하면 버튼 클릭이 처리 · `play()` 거부는 조용히 무시(콘솔 에러 0) |
+| 토글 저장 | 누를 때마다 `localStorage['catsage_bgm_muted']` `'1'`(음소거) / `'0'`(재생) 저장 · 일시정지 시 220ms 페이드아웃 후 `pause()` · 다시 켜면 현재 위치에서 이어 재생 · 재방문 시 음소거 상태면 🔇 유지 |
+| 375/320 레이아웃 | 375: 홈 헤더 한 줄(브랜드 192.6 + 날짜 칩 104.5 + 토글 34 = 339 = 375−36) · 320: 날짜 칩 8.2px·패딩 6px, 토글 27px, 결과 헤더 패딩 7px로 한 줄 유지 · 넘침 0 · CTA 위치 불변(375 y=734–788 · 320 y=713.6–767.6, 812 폴드 위) · `≤374px`에서만 브랜드 서브라인 줄바꿈 |
+| 무결성 | 기존 4눈 깜빡임·꼬리 2개·「야—옹~」 입·루비 수정구·말풍선 2개·`↗ Share` 모달·1080×1350 인트로 카드·결과·별자리·바이럴 4종·광고 슬롯 그대로 · 외부 요청 0 · `fetch(`·WebSocket 없음 · `https://` 문자열은 공유 URL 1곳뿐 |
+| 구현 | `cat-sage/src/template.html`(`.head-tools`·`.bgm-toggle*` CSS, `@keyframes bgmIconPulse/bgmRing`, `≤380px`·`≤374px`·`≤350px` 보정, `<audio id="bgmAudio">`, 홈 `#btnBgmToggle`, 결과·바이럴 `[data-bgm-toggle]`) · `cat-sage/src/app.js`(`bgm` 컨트롤러 · `#app` 클릭 위임 · `window.__catSage.bgm`) · `cat-sage/assets/bgm-lofi.mp3` (+ `src/assets/`) |
+| 검증 | 로컬 `reports/cat-sage-bgm/verify_bgm_local.py` **103/103 PASS** (`local-verify_result.json`): 음원 태그·base64 오디오 없음 · 375/320/340/355/370/414 헤더 스윕(줄바꿈·넘침 0) · CTA 폴드 위 · 첫 탭 재생 + 볼륨 램프(0.01→0.25, ~1.2s, 0.25 초과 없음) · `currentTime` 진행 · `loop` · duration 53.94 · 토글 일시정지/재개·`localStorage` 저장·재로드 후 음소거 유지·키다운 시작·토글 첫 탭 시작 · 결과/별자리/바이럴 헤더 토글 동기화 · reduced-motion · 콘솔·페이지 에러 0 · 외부 요청 0 |
+| 빌드 | `cat-sage/index.html` **1,010,883 B** · md5 **`bc0732bfe4501493ca46d1f31ff71069`** · sha256 `51eaf5e762a9feefe965a41fb1cfea9d2b519da36c886cd524e9c0b29ccca56a` (직전 1,001,477 B 대비 **+9,406 B**) |
+| 배포 | `clubchef365/cat-sage` `main`: `c6e95fa` → **`363cebcc728190924280bce789c02bfa9438570b`** (tree `8e9b2bb6c0d25486b7d5474db1e5d95f6291f927` · `index.html` blob `96f4c44d9b2ae213c4a622ed6946fb85189682ba` · `assets/bgm-lofi.mp3` blob `bfccce2f0647163a45a513741f99b5bdf3d9a557`) · 임시 fine-grained PAT `pickle-temp-cat-sage-bgm-1223` (clubchef365 · Only `clubchef365/cat-sage` · Contents R/W + Metadata R/O · 7일) → `vault capture-secret GITHUB_TEMP_CATSAGE_BGM --click e587`(확인 대화상자 Generate token)으로 값 비노출 캡처 → Git Data API 푸시 → 라이브 확인 후 Settings에서 삭제 · 삭제 토큰 HTTP 401 확인 · `vault delete-secret` · `browser_close` |
+| 라이브 | https://cat-sage-tau.vercel.app/ **HTTP/2 200 · 1,010,883 B · etag/md5 `bc0732bfe4501493ca46d1f31ff71069`** · https://cat-sage-tau.vercel.app/assets/bgm-lofi.mp3 **HTTP/2 200 · 648,545 B · `audio/mpeg` · etag/md5 `a1ed03ed253d2bf4910825a01d6f1c43`** (`accept-ranges: bytes` · `inline; filename="bgm-lofi.mp3"`) · 보안 헤더 5종 |
+| 산출물 | `reports/cat-sage-bgm/` — `bgm-lofi.mp3`(미리보기 사본) · `local-home-375.png` · `local-home-playing-375.png` · `local-home-320.png` · `local-result-375.png` · `local-bonus-375.png` · `local-reduced-motion-375.png` · `local-verify_result.json`(103/103) · `live/live-home-375.png` · `live/live-verify_result.json` |
+
 ## 무엇을 하나요
 
 | 화면 | 내용 |
