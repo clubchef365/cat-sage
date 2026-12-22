@@ -454,7 +454,7 @@ i, em { font-style: normal; }
 .sg-star.s1 { animation-duration: 3.3s; animation-delay: .2s; }
 .sg-star.s2 { animation-duration: 4.1s; animation-delay: 1.4s; }
 .sg-star.s3 { animation-duration: 3.7s; animation-delay: 2.2s; }
-.sage-art.boop { animation: sageBoop .52s cubic-bezier(.3, .8, .4, 1) both; }
+.sage-art.boop { animation: sageBoop .95s ease-in-out both; }
 
 @keyframes sageBreathe {
   /* gentle, clearly visible breathing: feet/mat stay near the ground (origin 50% 95%) while chest, head and gat rise ~10px more than the bottom; 3.8s by default */
@@ -488,12 +488,10 @@ i, em { font-style: normal; }
   50% { transform: rotate(-18deg); }
 }
 @keyframes sageBoop {
-  0% { transform: translateY(0) scale(1) rotate(0deg); }
-  22% { transform: translateY(-7px) scale(1.05, .96) rotate(-2.4deg); }
-  45% { transform: translateY(1px) scale(.96, 1.05) rotate(2deg); }
-  66% { transform: translateY(-3px) scale(1.025, .985) rotate(-1deg); }
-  84% { transform: translateY(0) scale(.99, 1.01) rotate(.4deg); }
-  100% { transform: translateY(0) scale(1) rotate(0deg); }
+  /* soft, slow cushion lift & slight nod (0.95s ease-in-out): no squash-snap, no sudden bounce */
+  0% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+  45% { transform: translateY(-4px) scale(1.022, .992) rotate(-1deg); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sage-art, .sage-art.boop, .sage-tail, .sg-lid, .sg-glow, .sg-glint, .sg-star, .hero-spark { animation: none !important; }
@@ -4786,14 +4784,14 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (ad) { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); }
     });
 
-    /* Cat Sage boop — tap the sage for a quick CSS bounce (0.5s, then back to breathing) */
+    /* Cat Sage boop — tap the sage for a soft, slow cushion lift (0.95s ease-in-out, then back to breathing) */
     function boopSage(el) {
       if (!el) return;
       el.classList.remove('boop');
       void el.offsetWidth;
       el.classList.add('boop');
       clearTimeout(el._boopTimer);
-      el._boopTimer = setTimeout(function () { el.classList.remove('boop'); }, 560);
+      el._boopTimer = setTimeout(function () { el.classList.remove('boop'); }, 960);
     }
     $('app').addEventListener('click', function (ev) {
       var sg = ev.target && ev.target.closest ? ev.target.closest('.sage-art') : null;

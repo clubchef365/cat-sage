@@ -30,14 +30,14 @@
 
 ## 🐱 고양이 도사 살아있는 애니메이션 (2026-12-22)
 
-홈 히어로(`#sageHero`)와 K-Saju·Zodiac 결과(`.result-cat`)의 고양이 도사 일러스트에 **순수 CSS 키프레임 + 인라인 SVG 오버레이만으로** 초경량 살아있는 움직임을 입혔습니다. 외부 라이브러리·이미지·동영상 0건, `index.html` 용량 722,411 → 732,090 B(살아있는 애니메이션 +9,679 B) → 839,062 B(꼬리 레이어 +106,972 B) → 843,892 B(꼬리 탁탁 썸프 v2 +4,830 B) → **843,338 B**(꼬리 부드러운 위아래 파동 v3 + 숨쉬기 강화 −554 B).
+홈 히어로(`#sageHero`)와 K-Saju·Zodiac 결과(`.result-cat`)의 고양이 도사 일러스트에 **순수 CSS 키프레임 + 인라인 SVG 오버레이만으로** 초경량 살아있는 움직임을 입혔습니다. 외부 라이브러리·이미지·동영상 0건, `index.html` 용량 722,411 → 732,090 B(살아있는 애니메이션 +9,679 B) → 839,062 B(꼬리 레이어 +106,972 B) → 843,892 B(꼬리 탁탁 썸프 v2 +4,830 B) → 843,338 B(꼬리 부드러운 위아래 파동 v3 + 숨쉬기 강화 −554 B) → **843,240 B**(boop 부드럽게 완화 −98 B).
 
 | 효과 | 구현 |
 | --- | --- |
 | 부드러운 숨쉬기 | `.sage-art` — `transform-origin: 50% 95%`(돗자리·발은 거의 고정, 상체·머리·갓이 부풀며 오름), **3.8s** ease-in-out 무한 반복 `translateY(0 → −6px)` + `scale(1, 1 → 1.018, 1.038)` + `rotate(0 → 0.5deg)`. 실측(홈 236×262): 상단 16.52px 상승 · 얼굴 12.60px 상승 · 높이 +12.08px · 하단 4.43px |
 | 자연스러운 눈 깜빡임 | `cat-sage-cutout.webp`(504×560)와 같은 비율의 래퍼에 같은 `viewBox="0 0 504 560"` 인라인 SVG — 측정한 눈 좌표(왼쪽 눈 199~264 × 172~204 · 오른쪽 눈 302~354 × 163~195)에 털색(`#fbf0da`) 눈꺼풀과 잉크(`#332313`) 속눈썹 선. 8.4s 주기 키프레임에 첫 감김을 **~1.0초**(11.9% = 999.6ms)로 앞당기고, 0.14s 감김 2회(단일 → 이어서 더블 블링크, 1.00s · 1.57s) |
 | 수정구 반짝임 · 금빛 별 | 수정구(`cx 433 cy 468`) 위 `sageGlow` 3.6s glow pulse + 유리구 안 glint 3개 · 주변 금빛 별 3개 `sageTwinkle` |
-| 탭(boop) 반응 | 고양이 도사를 톡 누르면(클릭 / Enter·Space) `.boop` → `sageBoop` 0.52s 통통 튀며 흔들림 후 숨쉬기로 복귀 |
+| 탭(boop) 반응 | 고양이 도사를 톡 누르면(클릭 / Enter·Space) `.boop` → `sageBoop` **0.95s ease-in-out** 부드러운 쿠션 리프트 + 살짝 끄덕임(`0% → 45% translateY(-4px) scale(1.022, .992) rotate(-1deg) → 100%`) — 스쿼시·바운스 없음, 960ms 타이머로 클래스 제거 후 숨쉬기(3.8s)로 매끄럽게 복귀 |
 | 꼬리 부드러운 위아래 파동 (v3) | 원본 504×560 컷아웃을 1:1로 3개 레이어로 분리 — **본체**(`body.webp`, 꼬리 자리를 지운 배경 플레이트로 복원: 지우개로 꼬리를 없앤 일러스트에서 대나무 돗자리·바닥·소매를 다시 채움 + 바닥 그림자는 라플라스 확산) + **꼬리**(`tail.webp`, `transform-origin: 24.6% 80.71%` 뿌리 기준 **4.2s ease-in-out** 무한 · 키프레임 `0%, 100% → rotate(8deg)` · `50% → rotate(-18deg)` = 순수 사인파형 위아래 파동, 총 **26° 스윙**, 멈춤·내리치기·바운스 없음) + **앞 레이어**(`front.webp`, 소매·도포끝이 꼬리 뿌리를 앞에서 가림). 세 레이어 모두 base64 인라인(WebP), 기존 숨쉬기·깜빡임·수정구·boop와 함께 동작 |
 
 - `prefers-reduced-motion: reduce` → 모든 애니메이션 정지, 눈은 뜬 상태로 고정.
@@ -47,7 +47,7 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | **단일 파일 앱** (843,892 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)·고양이 도사 애니메이션(CSS 키프레임 + 인라인 SVG + 꼬리 분리 레이어 3종)이 모두 인라인. **외부 요청 0건** |
+| `index.html` | **단일 파일 앱** (843,240 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)·고양이 도사 애니메이션(CSS 키프레임 + 인라인 SVG + 꼬리 분리 레이어 3종)이 모두 인라인. **외부 요청 0건** |
 | `vercel.json` | 정적 배포 설정 + 보안 헤더 6종 |
 | `.gitignore` | 소스(`src/`)·환경 파일 제외 |
 
@@ -86,13 +86,14 @@
 
 ## 검증 (2026-12-22)
 
+- **boop 부드럽게 완화 로컬** `reports/cat-sage-boop-soft/verify_boop_soft_local.py`: **24/24 PASS** (`local-verify-boop-soft_result.json`) — `.sage-art.boop { animation: sageBoop .95s ease-in-out both; }`, 키프레임 `0% translateY(0) scale(1,1) rotate(0deg)` / `45% translateY(-4px) scale(1.022, .992) rotate(-1deg)` / `100%` 복귀, WAAPI duration 950ms·offsets `[0, .45, 1]`, 실측 translateY −4.00px·scaleX 1.022·scaleY 0.992·rotate −0.97°, 최대 속도 0.0165 px/ms·방향 전환 1회(스냅/바운스 없음), 972ms에 `.boop` 제거 → `sageBreathe 3.8s`로 transform 0에서 매끄럽게 복귀·호흡 재개, `.sageTail 4.2s`는 탭 중에도 끊김 없이 계속(15.8° 스윙), Enter/Space 동작, reduced-motion 정지, 에러 0·외부 요청 0
 - **꼬리 부드러운 위아래 파동 v3 로컬** `reports/cat-sage-tail-v3/verify_tail_v3_local.py`: **64/64 PASS** (`local-verify-tail-v3_result.json`) — `sageTail 4.2s ease-in-out infinite`, 키프레임 `0%,100% 8° / 50% −18°`, 150ms 간격 29샘플 곡선 단조(하강→상승)·플레이트/슬랩 없음(최대 3.16°/150ms)·대칭, 실시간 −18.0°~+8.0°·방향 반전 2회(바운스 없음), 숨쉬기 `sageBreathe 3.8s` origin 50% 95%·translateY −6px·scale 1.018/1.038 실측(상단 16.52px·얼굴 12.60px·높이 +12.08px), 극단 프레임 `tail-v3-up-375.png`/`tail-v3-down-375.png`·8배 `tail-v3-up-zoom.png`/`tail-v3-down-zoom.png`·`tail-v3-preview.gif`(4.2s 루프 28프레임×150ms), reduced-motion, 기존 애니메이션 유지
 - **꼬리 탁탁 썸프 v2 로컬(이력)** `reports/cat-sage-tail-v2/verify_tail_v2_local.py`: **55/55 PASS** (`local-verify-tail-v2_result.json`) — UP −18°(t=480ms)/DOWN +10°(t=960ms) 극단 프레임 `tail-v2-up-375.png`/`tail-v2-down-375.png` 와 8배 확대 `tail-v2-up-zoom.png`/`tail-v2-down-zoom.png`, `tail-v2-preview.gif`(2.4s 루프 24프레임), 비트 표·`tip_dy 12.9 CSS px`, reduced-motion, 기존 애니메이션 유지
 - **꼬리 흔들기 로컬(v1, 이력)** `reports/cat-sage-tail/verify_tail_local.py`: **50/50 PASS** (`local-verify-tail_result.json`) — 극단 프레임 `tail-left.png`/`tail-right.png` (+5°/−5°), 레이어·키프레임·reduced-motion·기존 애니메이션 유지
 - **고양이 도사 애니메이션 로컬** `reports/cat-sage-anim/verify_anim_local.py`: **52/52 PASS** (`local-verify-anim_result.json`)
   - 호흡 3.8s ease-in-out (`translateY −6px` · `scale 1.018/1.038` · `rotate 0.5deg`) · origin 50% 95% · 눈꺼풀 8.4s 키프레임 — 첫 깜빡임 ~1.0s(999.6ms, 실측 998ms 시작·1117ms 완전 감김) · 0.14s 감김 2회 · 더블 블링크 · 수정구 glow 3.6s · 금빛 별 3개 · glint 3개
   - 강제 감김 픽셀 검수(`en-blink-check.png`, `en-result-face-closed.png`) — 양쪽 눈동자 털색 덮임 · 검은 픽셀은 속눈썹 선만
-  - boop 클릭/키보드(0.52s 후 숨쉬기 복귀) · K-Saju 61점·Zodiac 82점 결과 모두 `.result-cat`(171×190) 적용 · `prefers-reduced-motion` 정지 · 콘솔/페이지 에러 0 · 외부 요청 0 · 가로 넘침 0
+  - boop 클릭/키보드(0.95s ease-in-out 후 숨쉬기 복귀) · K-Saju 61점·Zodiac 82점 결과 모두 `.result-cat`(171×190) 적용 · `prefers-reduced-motion` 정지 · 콘솔/페이지 에러 0 · 외부 요청 0 · 가로 넘침 0
 - **기존 회귀(새 빌드에 재실행)**: `reports/cat-sage-anim/verify_regression_viral_local.py` **109/109 PASS** · `verify_regression_zodiac_local.py` **88/88 PASS**
 - **바이럴 4종 로컬** `file://` Playwright 375×812 DPR2: **109/109 PASS** (`reports/cat-sage-viral/verify_viral_local.py` · `local-verify-viral_result.json`)
   - 홈 2×2 `🔥 Viral Mini-Modes (4 FREE)` 섹션(CTA 아래) · 기존 Zodiac 런처/생년월일 폼 무회귀
@@ -105,4 +106,4 @@
 - **기존 회귀(구 스위트 재실행)** `reports/cat-sage-viral/verify_regression_ksaju_zodiac.py`: **88/88 PASS** (`regression/local-verify-zodiac_result.json`)
 - 라이브 https://cat-sage-tau.vercel.app/ Playwright 375×812 DPR2: `reports/cat-sage-viral/verify_viral_live.py` · `live-verify-viral_result.json`
   - 스크린샷: `reports/cat-sage-viral/live-battle-375.png`, `live-pet-375.png`, `live-flags-375.png`, `live-crush-375.png`, `share-crush-1080.png`(라이브 다운로드)
-- `curl -sI https://cat-sage-tau.vercel.app/` → HTTP/2 200 · 843,338 B (md5 `44ff32d18ed8fc2aac417203e25e9509`, `reports/cat-sage-tail-v3/NOTES.md`), 보안 헤더 6종 적용.
+- `curl -sI https://cat-sage-tau.vercel.app/` → HTTP/2 200 · 843,240 B (md5 `65e7eeec227109b35b481bc4697a2ca5`, `reports/cat-sage-boop-soft/NOTES.md`), 보안 헤더 6종 적용.
