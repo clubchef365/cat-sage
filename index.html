@@ -459,14 +459,22 @@ i, em { font-style: normal; }
 .sg-lid-k2 { transform-origin: 425.5px 290.7px; animation: sageLidK 21s linear infinite; }
 .sg-lid-t1 { transform-origin: 656px 204.7px; animation: sageLidT 24s linear infinite; }
 .sg-lid-t2 { transform-origin: 755.5px 210.7px; animation: sageLidT 24s linear infinite; }
-/* crystal orb — multi-layer glow centred on (533, 533) */
-.sg-halo { transform-box: view-box; transform-origin: 533px 533px; mix-blend-mode: screen; opacity: .5; animation: sageHalo 3.2s ease-in-out infinite; }
-.sg-rim { transform-box: view-box; transform-origin: 533px 533px; mix-blend-mode: screen; opacity: .4; animation: sageRim 3.2s ease-in-out infinite; }
-.sg-core { transform-box: view-box; transform-origin: 533px 533px; mix-blend-mode: screen; opacity: .6; animation: sageCore 3.2s ease-in-out infinite; }
-.sg-sparkle { transform-box: fill-box; transform-origin: 50% 50%; fill: #FFFDF0; opacity: .2; animation: sageSparkle 2.6s ease-in-out infinite; }
+/* duo meow mouths: soft pink open-mouth patches — top edge is the drawn 'w' lip line, so the mouth
+   eases open (scaleY 0→1) from the philtrum point, holds gently, eases shut like a slow "yaa—ong~".
+   Kitten: first meow with "How's my day?" (0.08s), idle meow every 13s. Tabby: first meow right after
+   "Stars, with claws." (0.60s), idle meow every 16s (out of sync) + one gentle meow on tap boop. */
+.sg-mouth { transform-box: view-box; transform: scaleY(0); opacity: 0; will-change: transform, opacity; }
+.sg-mouth-k { transform-origin: 397.5px 365.5px; animation: sageMeowK 13s linear infinite; }
+.sg-mouth-t { transform-origin: 695.5px 284px; animation: sageMeowT 16s linear infinite; }
+/* crystal orb — multi-layer glow centred on (533, 533) · whisper-soft rose-coral blush (normal blend so the
+   warm tint reads on the cream paper instead of washing out to white like screen did) */
+.sg-halo { transform-box: view-box; transform-origin: 533px 533px; opacity: .24; animation: sageHalo 3.2s ease-in-out infinite; }
+.sg-rim { transform-box: view-box; transform-origin: 533px 533px; opacity: .22; animation: sageRim 3.2s ease-in-out infinite; }
+.sg-core { transform-box: view-box; transform-origin: 533px 533px; opacity: .6; animation: sageCore 3.2s ease-in-out infinite; }
+.sg-sparkle { transform-box: fill-box; transform-origin: 50% 50%; fill: #FFF6DE; opacity: .2; animation: sageSparkle 2.6s ease-in-out infinite; }
 .sg-sparkle.p2 { animation-duration: 3.0s; animation-delay: .65s; }
 .sg-sparkle.p3 { animation-duration: 2.4s; animation-delay: 1.3s; }
-.sg-glow { transform-box: view-box; transform-origin: 533px 533px; mix-blend-mode: screen; opacity: .5; animation: sageGlow 3.6s ease-in-out infinite; }
+.sg-glow { transform-box: view-box; transform-origin: 533px 533px; opacity: .5; animation: sageGlow 3.6s ease-in-out infinite; }
 .sg-glint { transform-box: fill-box; transform-origin: 50% 50%; opacity: .25; animation: sageTwinkle 2.8s ease-in-out infinite; }
 .sg-glint.g2 { animation-duration: 3.4s; animation-delay: .9s; }
 .sg-glint.g3 { animation-duration: 3.1s; animation-delay: 1.7s; }
@@ -487,18 +495,19 @@ i, em { font-style: normal; }
   50% { opacity: .95; transform: scale(1.09); }
 }
 @keyframes sageHalo {
-  /* warm golden-opal halo breathing beyond the glass rim (opacity .25 ↔ .78, scale .92 ↔ 1.24) */
-  0%, 100% { opacity: .25; transform: scale(.92); }
-  50% { opacity: .78; transform: scale(1.24); }
+  /* whisper-soft rose-coral blush breathing beyond the glass rim (opacity .12 ↔ .36, scale .92 ↔ 1.24) */
+  0%, 100% { opacity: .12; transform: scale(.92); }
+  50% { opacity: .36; transform: scale(1.24); }
 }
 @keyframes sageCore {
-  /* crisp inner opalescent core shimmer inside the sphere */
+  /* warm pearl-cream & soft-gold core shimmer (blush-coral only at the edge) inside the sphere */
   0%, 100% { opacity: .36; transform: scale(.95); }
   50% { opacity: .95; transform: scale(1.07); }
 }
 @keyframes sageRim {
-  0%, 100% { opacity: .16; transform: scale(.985); }
-  50% { opacity: .6; transform: scale(1.03); }
+  /* delicate coral-rose-gold rim (opacity .12 ↔ .34) */
+  0%, 100% { opacity: .12; transform: scale(.985); }
+  50% { opacity: .34; transform: scale(1.03); }
 }
 @keyframes sageSparkle {
   0%, 100% { opacity: .12; transform: scale(.42) rotate(0deg); }
@@ -547,6 +556,20 @@ i, em { font-style: normal; }
   75.917% { transform: scaleY(.5); opacity: 1; }
   76.292%, 100% { transform: scaleY(0); opacity: 0; }
 }
+@keyframes sageMeowK {
+  /* grey kitten — one soft, unhurried meow (~0.95s): ease open 0.08→0.34s, hold 0.34→0.64s, ease shut 0.64→1.03s; repeats every 13s */
+  0%, 0.615% { transform: scaleY(0); opacity: 0; animation-timing-function: cubic-bezier(.36,.06,.28,1); }
+  2.615% { transform: scaleY(1); opacity: 1; animation-timing-function: linear; }
+  4.923% { transform: scaleY(1); opacity: 1; animation-timing-function: cubic-bezier(.45,.06,.52,.96); }
+  7.923%, 100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes sageMeowT {
+  /* tabby sage — slightly slower, confident meow (~1.10s): ease open 0.60→0.92s, hold 0.92→1.26s, ease shut 1.26→1.70s; repeats every 16s (drifts out of sync with the kitten) */
+  0%, 3.75% { transform: scaleY(0); opacity: 0; animation-timing-function: cubic-bezier(.36,.06,.28,1); }
+  5.75% { transform: scaleY(1); opacity: 1; animation-timing-function: linear; }
+  7.875% { transform: scaleY(1); opacity: 1; animation-timing-function: cubic-bezier(.45,.06,.52,.96); }
+  10.625%, 100% { transform: scaleY(0); opacity: 0; }
+}
 @keyframes sageTwinkle {
   0%, 100% { opacity: .22; transform: scale(.7) rotate(0deg); }
   50% { opacity: 1; transform: scale(1.12) rotate(22deg); }
@@ -563,15 +586,16 @@ i, em { font-style: normal; }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sage-art, .sage-art.boop, .sg-tail, .sg-lid, .sg-halo, .sg-rim, .sg-core, .sg-sparkle, .sg-glow, .sg-glint, .sg-star, .hero-spark, .hero-bubble { animation: none !important; }
+  .sage-art, .sage-art.boop, .sg-tail, .sg-lid, .sg-mouth, .sg-halo, .sg-rim, .sg-core, .sg-sparkle, .sg-glow, .sg-glint, .sg-star, .hero-spark, .hero-bubble { animation: none !important; }
   .hero-bubble { opacity: 1 !important; transform: none !important; }
   .sg-tail { transform: none !important; }
   .sg-lid { opacity: 0 !important; transform: scaleY(0) !important; }
+  .sg-mouth { opacity: 0 !important; transform: scaleY(0) !important; }
   .sg-star, .sg-glint, .sg-sparkle { opacity: .85; }
-  .sg-glow { opacity: .62; }
-  .sg-halo { opacity: .5; }
+  .sg-glow { opacity: .56; }
+  .sg-halo { opacity: .24; }
   .sg-core { opacity: .72; }
-  .sg-rim { opacity: .38; }
+  .sg-rim { opacity: .22; }
 }
 
 /* ---------- toast ---------- */
@@ -627,9 +651,10 @@ i, em { font-style: normal; }
       <span class="sage-art hero-cat" id="sageHero" role="button" tabindex="0" aria-label="Boop the Cat Sage">
         <img class="sage-img" data-asset="duo" alt="Cat Sage — two cat sages in gat and robes, sharing a fan and a glowing crystal orb">
         <svg class="sage-fx" viewBox="0 0 1080 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-          <defs><radialGradient id="sgGlow-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="34%" stop-color="#fff3c9" stop-opacity=".62"/><stop offset="68%" stop-color="#ffe39a" stop-opacity=".28"/><stop offset="100%" stop-color="#ffe39a" stop-opacity="0"/></radialGradient><radialGradient id="sgHalo-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF9E6" stop-opacity=".85"/><stop offset="30%" stop-color="#FFEBB8" stop-opacity=".55"/><stop offset="55%" stop-color="#FFD98A" stop-opacity=".32"/><stop offset="76%" stop-color="#FFD2A6" stop-opacity=".16"/><stop offset="88%" stop-color="#BFE7F2" stop-opacity=".10"/><stop offset="100%" stop-color="#D6C7FF" stop-opacity="0"/></radialGradient><radialGradient id="sgCore-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset="22%" stop-color="#FFF8DC" stop-opacity=".88"/><stop offset="45%" stop-color="#FFE9A8" stop-opacity=".68"/><stop offset="62%" stop-color="#FFD98A" stop-opacity=".42"/><stop offset="76%" stop-color="#EBD9B8" stop-opacity=".28"/><stop offset="87%" stop-color="#BFE6F2" stop-opacity=".16"/><stop offset="100%" stop-color="#CDBDFF" stop-opacity="0"/></radialGradient><linearGradient id="sgRim-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE7A0" stop-opacity=".85"/><stop offset="35%" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset="65%" stop-color="#BFE9F0" stop-opacity=".8"/><stop offset="100%" stop-color="#D9C8FF" stop-opacity=".75"/></linearGradient></defs>
+          <defs><radialGradient id="sgGlow-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E8" stop-opacity=".88"/><stop offset="32%" stop-color="#FFEECB" stop-opacity=".56"/><stop offset="62%" stop-color="#FFE1AF" stop-opacity=".30"/><stop offset="82%" stop-color="#FFCFA8" stop-opacity=".14"/><stop offset="100%" stop-color="#FFB8A2" stop-opacity="0"/></radialGradient><radialGradient id="sgHalo-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F6B0A4" stop-opacity=".72"/><stop offset="26%" stop-color="#EE7866" stop-opacity=".58"/><stop offset="52%" stop-color="#EE7866" stop-opacity=".42"/><stop offset="74%" stop-color="#F6B0A4" stop-opacity=".24"/><stop offset="88%" stop-color="#F6B0A4" stop-opacity=".10"/><stop offset="100%" stop-color="#F6B0A4" stop-opacity="0"/></radialGradient><radialGradient id="sgCore-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF9EC" stop-opacity=".94"/><stop offset="26%" stop-color="#FFF3D4" stop-opacity=".88"/><stop offset="50%" stop-color="#FFE9BC" stop-opacity=".72"/><stop offset="70%" stop-color="#FFDCAA" stop-opacity=".54"/><stop offset="84%" stop-color="#FFC9A6" stop-opacity=".36"/><stop offset="94%" stop-color="#F5A692" stop-opacity=".18"/><stop offset="100%" stop-color="#EE9A86" stop-opacity="0"/></radialGradient><linearGradient id="sgRim-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F09A88" stop-opacity=".9"/><stop offset="30%" stop-color="#F4B9A6" stop-opacity=".92"/><stop offset="60%" stop-color="#FFE2BC" stop-opacity=".88"/><stop offset="82%" stop-color="#F7BCA6" stop-opacity=".85"/><stop offset="100%" stop-color="#EE8E7C" stop-opacity=".88"/></linearGradient></defs>
           <g class="sg-live"></g>
           <g class="sg-eyes"></g>
+          <g class="sg-mouths"></g>
           <g class="sg-ball"><circle class="sg-halo" cx="533" cy="533" r="118" fill="url(#sgHalo-h)"/><circle class="sg-glow" cx="533" cy="533" r="88" fill="url(#sgGlow-h)"/><circle class="sg-rim" cx="533" cy="533" r="69" fill="none" stroke="url(#sgRim-h)" stroke-width="5"/><circle class="sg-core" cx="533" cy="533" r="56" fill="url(#sgCore-h)"/><g transform="translate(531 474) scale(1.35)"><path class="sg-sparkle p1" d="M0 -13 C1.1 -4.2 4.2 -1.1 13 0 C4.2 1.1 1.1 4.2 0 13 C-1.1 4.2 -4.2 1.1 -13 0 C-4.2 -1.1 -1.1 -4.2 0 -13 Z"/></g><g transform="translate(586 490) scale(1.05)"><path class="sg-sparkle p2" d="M0 -13 C1.1 -4.2 4.2 -1.1 13 0 C4.2 1.1 1.1 4.2 0 13 C-1.1 4.2 -4.2 1.1 -13 0 C-4.2 -1.1 -1.1 -4.2 0 -13 Z"/></g><g transform="translate(475 550) scale(1.1)"><path class="sg-sparkle p3" d="M0 -13 C1.1 -4.2 4.2 -1.1 13 0 C4.2 1.1 1.1 4.2 0 13 C-1.1 4.2 -4.2 1.1 -13 0 C-4.2 -1.1 -1.1 -4.2 0 -13 Z"/></g><g transform="translate(503 503) scale(1.5)"><path class="sg-glint g1" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#ffffff"/></g><g transform="translate(563 521) scale(1.05)"><path class="sg-glint g2" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#ffffff"/></g><g transform="translate(528 566) scale(1.15)"><path class="sg-glint g3" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#ffffff"/></g></g>
           <g class="sg-stars"><g transform="translate(78 142) scale(2.1)"><path class="sg-star s1" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#F2B705"/></g><g transform="translate(1002 76) scale(1.6)"><path class="sg-star s2" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#FF8A6B"/></g><g transform="translate(62 372) scale(1.5)"><path class="sg-star s3" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#F2B705"/></g><g transform="translate(1022 430) scale(1.35)"><path class="sg-star s4" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#FF8A6B"/></g></g>
         </svg>
@@ -830,7 +855,9 @@ i, em { font-style: normal; }
     lidK1: 'data:image/webp;base64,UklGRioFAABXRUJQVlA4WAoAAAAQAAAARwAAPQAAQUxQSEICAAABCrnbPimSsneJ4+4y81y0xO7u5y4xLvM/4B0ukTusxLifRhbhHp2v4NboTk91o1FtVUQwcNtIUbLHjDPzBfxfYUZ2zncxQ+u6uSPsGSvyC4sQmVbMsFO5GTrImjx9RVGdI44FI99NkeC6ohUzrMHpoKQNyVu6ft+xyPmm+53ReIKZUp33mzByTGwvmTU5E44x00ucA5fudMbefJbJRI533rsdFOsXjAMi11+x82z941dSzY+9dy6Iqmm5AGRay5yTrd0fpQfjHaecZZbnjUbP3xi49vyz9OiLa4GN80d7Y1z+ngsPXkvvEl/Ykz/OCyNXiZaohDHKgkZ6GF+1sz4hoeT6naQ8Ojpf1PdJOLleECoeaP6eloSElFsI1Y5jbbwQlbBGL6Cl9NovCzyQ0DJSrgJ+59prcOgao8K3XHHyuYT3OVaMcf2zTN/Z+lkD2MqU5sLg4rPdUofdWDzYbS/bbn/UAtM2y4UZ4p7U4z1BLiFgxbFOTTBhRlKy84NRTUSDhEnJKYzENUHIOckpiiQ0wViUY07PnNnmbGbke4vWdm3f0XbL7bsuCfZqgYIlg11InyXuaAHFLNd8ZfL6Czp2Shd4snt0WSA6NMBiASkEzapT8D/i56eYUCUw7LgC/U0ykt+nQs4i0QZ7BG4Ti3IU04Hyg3cgYwPeOVhOPkXtuqN34EYZj5LtUzav7mAb1PGo7WAdowft8v0XgfKui1hu+zw5dgFYHrhgrDF5qSl5sil5uzF1hCl1jRl1lhl137+mCFZQOCDCAgAA0A8AnQEqSAA+AD4pEIZCIaELnVboDAFCWkAzIySi1XGH9j7Yv8+gptZP9UDttcv4uMPq5VcFPfHR+v6BwNHnJFRNySjgcOuCFKs3kNILQsQLU2hfTWZLb3TjXACrEo5rWORgma3sPbT+z7syiyJUMAxRZiulN2/UOlcyiteVoKdn7zWSXpWAAPuAofCoUHF8XDdH7pCu0BrrpBILv4oZb74iMAQSDsl9iZzocqjdOkH6zIhB0EiDiF7T//+kn/BRtuORHVebhP6Kqf0FcDJGWlWZGeeKBY2MytbZNMD2A9+5mH//3AeLg26nRh2B5Qd72+TATy+yIsX13iq3lgvri6jVU17ue7CsdLiXnmwgbKF4Xhv46LfFFnib6JAuG3P71Wu8Wl3UFDpv1/Cj/CDEAO7nDzhxzIjlKqKZCTdM+rXJ//m3xH+R+/64gbh5RJRHeRQx30Fm3rIk1JoX1y2kIFhw6Z+8YtuOjMKlU/Etya+EgMqL6I2Q6JR4RRu/7Vp8jnB8DLtR6WFYccCfeHekFI3edfwBujHW8dCJdbfq2Ppz3WfoCFwGndo7icc2FRuCdHWY8Tue7v3ck05xQq9v7f9jcchj7T/Dfkn9i5Tbzn55iL5tKw/pxvqt/8/HU437TcTYH7tpjb36M/TeKL6X8/iQudXA4fNeQAm8OSr8wfeAniQz9p2CoFDIrO3CD8ZN5E2r747//wB/rDxgCgGT+g78GAiMzL7dU0XewJtPi/Fzd4fsAPuPxNRd+yrIh8gJTrUmVUFuwHLWRnQ8Y6LH5sVLkL4KM761FZUb46K72OnfkimDKw2uy/vczaVqMKf7RmzBJ5xiFXPLvsIfZ0Y4PXrWHiTyuMWxqNxPOX7JRsWvXPvJ9JTJthVxjfBbLIz2BDdZbtcZxT+nhACz7/AB+R25vPecNL2w67Zq2kvtWQmAAA==',
     lidK2: 'data:image/webp;base64,UklGRvIEAABXRUJQVlA4WAoAAAAQAAAAOAAAOQAAQUxQSPcBAAABCim3timSw0xtF4K9ciyPWl6HYc1Ry/APqMIoGZaZXdAxJ445GVKhUumq+iokv/4qIhi5beNImtm+t7Q34P+2mTm5rouZ0KRYdqCuvrHJUF3AtVLgyF4b2tDCTg2NIrrEWjaEy4AeZNlVe9jQ5SfvIrE4ue+eXB7e37IhtCZDnZLyvUeWHn/6zn/VfH56ZWhwe6BQkVzPNrb4LMFFfv/0YKInnKv2tKL13J0Yl/L1bJsvX4H1m9jKcy7ri4nOyiL5600nb8ZceV+t9NfLrtwKdvMrVzF6o688Vw5P60qMqxlZbvXIPdt27jlX9fk5QzLxVs7ucHUNoywx9t7FGAC0iLY4L6qOPOMQmiNV2SLW7llKgIBmD4nyN8QecxgfM0xxxtow9AkIGtpgCb5uufwdCEMttjMB9oRD+YSRc12rO/UODEOY6URO/VAEjMgQoWNeNY7GwCA0uY40jcbBMNiUq/Gg8bHG3/TFz28SsdaG4c9AGBLlSEp4/1MgyIRF/aus5QrMrbnSQojifNaSzYgpocEHIBCGxJ12zfaJ1wAgmTVJQjICPbMvlKFZDMj058Jw28Qr1T3eFka5nuXrXIkq8XbWeGV7c35l/42I0ttehZ5eVN+3/FzprZUkb1G50iTgzdU3e+ibdvTNV9omOl0zpK6p9f9MBABWUDgg1AIAAPAPAJ0BKjkAOgA+KRCHQiGhCgYDVAwBQlpAMo0Cwo2/u/a7/d687wv/vFrpp9Yz7yMZre+q/sAeLWxAsYC1vq6RQ+lUHVLnMcVxZYs9nRQBy7goy7DaUksm2YyN9i+4jJspLrHLEbWPEnA8VMAAuP+NPsRxuNU+ZkfEaA2AMbTsL138YY/CoAAA/m/Ukz9WSrZt4Mzz/zhsXDkC1QCfRT5ECJIghLhaEyl4YXQy/pcT9BlNNZ9lxDII0dizkCIPXWIxKAoHLD0y9MkiWj8tboxlLbWVA0f4MN8IE9rzyY3qW3m2b8kH24kvvrTv3M7TfpusGZN7qrXL/Tn5N/5enB/kTXGCtpZPJ85fI/W2mjGxX3SAhjMsWfMOiTcqykEKpsivmUmOVr9UCqdyhbzFTkbuy5pyL7egOUvu+FNkCJJIN2BYL20rXtpf5A7+P9DqlqGE12q8En87cpCO7xprnA2ykWBHRGyY0fnhsw8FaQ/JEwLKQuwq5eZqeSGn3crrdEgRFDEg1lFK2zxj7Em4XbSHv9nzL7c3l71mc+r22bqZOGM/bR4QCUXeLGSQg6aXWx4hV5wJX6QZKhi/KapXm9lcVu9sGBD9Dz1XEuSToW93e576lTroWprXtd808cJ4nEYZUvaumtRmOz0QkRaj3LJQg9EhsRqpbP2LC1Hy0A0Uuv6A1Sq7BX9B1gpWC2XC+cw9U2f5pMQ+zF7DHJmhWit3kSb48zyBh0Rlnv+W6nPVIp7rUmfnDrNdBXLRMX2yLm0FkJdZjXUYJD/R3Dncsy1AgQsUo4tqHJI3wXxyyBByircxD9c3saXLcnBqOmzDgtzpxB6EuQe7MPhiLiIon7VodvYmrLvskni5+hibmfiPRDQ6CcnMNi7uuhVQrbK3r+cxdBjrmzc3it0xb8oDhfxtzwhhn7h89SHEBlq0NKCH8kfwwaC5/mPx5wa1TNZPvwPQAAA=',
     lidT1: 'data:image/webp;base64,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',
-    lidT2: 'data:image/webp;base64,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'
+    lidT2: 'data:image/webp;base64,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',
+    mouthK: 'data:image/webp;base64,UklGRpQDAABXRUJQVlA4WAoAAAAQAAAAKAAAIwAAQUxQSOIAAAABkIJt27FJ79i2ndUm2rZt20ieSWaaZlvRttVmd+OYb9KzyhExAeg/XTurt95ZEk7Ac/YTY4yfxyLlQYSjzjHl66C3GDeXY8z6q9GUi/7UN+b4vZEsxyKY8oB5P3WIUmnMYEg/GusfGDSOouITw0aQSjC0B6kHzIKUDPUlTdL/BjpElGtAzTTxQI400vcgP4RpUC5IJaIWuwR4VKdDNl/8qhFrA7c7aSbhJU4fVohdYYdPMeKptMajG/GVGmRrQdwTHujeMhGgRtcrxbopgtUsWv/EGH8v+wkgeDlLv2AT9H8OVlA4IIwCAACwDgCdASopACQAPh0KhEGhBcd/ZgQAcSxgFqNqsAUoVqLqA6kbeQP25wgD+X6gn5I/cbElrXH9d+R39m9sX0P/zP658A36q/7/rq/qr7M365CcsQkRCQsn9XH5F2yhegKV9/IQBsjrG+tKTHTHLNc7c43hvV5ln6TOhjOUTWAA/jmMhzVUxcVqtb4PG6v66K0GjFSZQ228YeRbidGZme/TRM590zbVUfq8KciqcM8kdTeJ382lwEmmBDv/uDj/1rmg3iyf+zGFBum9XV37QnKqSZi0CmuEn+UyG4nlEkN09kvtuu00c373fW5daqOFGz4ua/A/sLo/5uAzo2a9/A6a6TEY3+kbI35iDpmTEtFLSDFbcG0LYmatVElg8j84xTzwEt6sn4flvkAHvMaxRLNfTcZkGinscWTtDxDA6Ljo/K6guOIac/hniP6uL3N+0liskbVXN1oApQTkjUrB2uPh/0782ZvvkzMjHufzjCTdrU2GH5ZxnD3b9Jfw2/2g42DSrTW2G/M4ieI88CPt8vJ3E1TvQryo0kQdxy4fyS+gySWR7uR4cQmHBJ6FDEnMrckByGw+tuTAtaeOerqMs/WEF5bJ1JvtbqQILTMHrw45T/JjBD0TB3Vswpr4+ztTpfAdUSSe4OeWr9c4476j2Tc8ttlLpV07EkVG/8q/ZMqG+IJ4h/LiU6W6u5b4ueYvB9OeBebO/sc3nmhGutERsExyF9vWh4qL2/3O254vO9QKi8+YMzRf8dv+Ge6Qb7MeVgCUj+VnV2L47Vorb/Q64/whaVq7SmQY2XHL+U77yFhC+1KA+FhjV//zQX/nX79RoAHw/3m2qzP8C/PqX/xB7/8xn/9XZzoVHIxaAAAA',
+    mouthT: 'data:image/webp;base64,UklGRmQEAABXRUJQVlA4WAoAAAAQAAAAMwAAJAAAQUxQSAsBAAABkHNb27FHd2zbrGzbtn6AbdtOuqxU7m07vW1nbM+88Yt71EbEBMB/s4SlAjYWl66vNz8H3FgQiWTs3Ty+nSSARLP50w3Zdw0qzLF5jRM3VH922zIjlnZwQ+9yGA9tpu0fb+h/Va9Oh3zWBnHD7K/RAA4Kfos/bzBe1+uQ0fh1g5WYEHrK5AZx2lNsV4gan4JaRNUklL/jySQBLXgCyCh8wEIokIFULOtAmnUOSTY5kL9E8V6UAph9xJAFlN2/MLfERg2cPjB1LAd0Gp4yc6wO9EqNMrEoC7RHv6brcyE7MCjZ9JWO752qwLBS/QsKxHGFCiDk8mk9+fXYp9kSMxZAq+geV5YTqssB/8UAVlA4IDIDAAAwEQCdASo0ACUAPh0MhEGhBgJXgAQAcSgDFC8xA0RxFdBR9oGkA/S/fAP+LpZfshfcB7PGYAaLgcJ8e+9f3c2umWleymIk+DQXNzlfPf/L9wb+Pf0r/R8BP+vBGkGqOaOeybfuvxs7hKL/262idU/r3YHlkuQGgQqw7VfzbzJak31/aHfKj/N23W1lGNeG3U3YgAD+7J/ChPj4Wr3fe4AFDabYbVQfBcvFH4ymc71RelPXnP3BQ/sfIC5T4oLIzoXZ4b/8RAJf5ZJXb/97Bf+9gv/cQ5I/nN6oE/6xOPiEn5LcOE2CiEPvRGAIlcpqlkyK62GL6+k1wh0+hWx/Qs/ZT3kp1xF8z6TL3HpYrUSNpspRZKv2ScI8clM/ZdbH2y3B1C2U7esVV6JTU3+DyHk0xeM5yKXqPCQn830lX9E6ykR952u7e1gZdlgMXB9LqqJUWi9opL7gzcJZZEGyn57wEjaLCCifazJRNuwLPzz51GHfSxh4BK+iaOij3SgBuExEZqb7ScJL/MpJqOhZTu6+J7WIOmeDC3lmSf3fU2THZY9ZzvoR7mnjaxS8GcpYyODi8HMUeDYN0lJeoJ4gIiuGvguRtx3/aDsNFFgYGUHfUGsL69X9JRGLtX9FC/lxPZ2rQudSsT7vUXah+XzbJ8qfQjtbIXx/59iNkn//EaG+diGGt26sd0HAQ0xVZxpqcjo2nWDcj6SrPwsaDRRRTK7ZRG7uycRz0sGxICERyFuONzBqZ3eOMm/c5JUrdZm36UvnUfsV38S//j1s0CrjO38O5TxDoHpYz2gxnCJL+GZ3+qcdW4m+q2LifYUNCs/X5BbLoMSXwSVwBWxGhuxMq4O7aPY+KbSlOBqxomf7+Gvky9gBie47/XU2p5srwYXRE3jwuHSvZGgUGnENFF//wgPdrpM+T3Gai6WjvYLkCwnXgGRJMYDbyz/0fMBw9dQU5GZ78WP0o3PH/zRzniZ/L7SPQkGPnxbcVJ+GuKJGQahyfQucaBcWRX/+NW/u35/w2AETYloy0DTv8pbEkVAQjvrrtMCDGLHyzAE98Jnt/5uF7dR/tEFfg2kjK9q7cYOEYAAAAA=='
   },
   liveMeta: {
     holeL: { x: 119, y: 515, w: 131, h: 128 },
@@ -842,7 +869,9 @@ i, em { font-style: normal; }
     lidK1: { x: 308, y: 293, w: 72, h: 62 },
     lidK2: { x: 398, y: 283, w: 57, h: 58 },
     lidT1: { x: 624, y: 197, w: 66, h: 53 },
-    lidT2: { x: 712, y: 204, w: 84, h: 50 }
+    lidT2: { x: 712, y: 204, w: 84, h: 50 },
+    mouthK: { x: 377, y: 360, w: 41, h: 36 },
+    mouthT: { x: 670, y: 278, w: 52, h: 37 }
   }
 };</script>
 <script>/* 냥사주 만세력 데이터 — 24절기(절) 1939~2028 KST, 음력 변환 테이블(1000~2050, KARI 기준) */
@@ -2626,6 +2655,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
         + '<g class="sg-lid sg-lid-t2">' + img('lidT2') + '</g>'
         + '</g>';
     }
+    if (L.mouthK && L.mouthT) {
+      out += '<g class="sg-mouths">'
+        + '<g class="sg-mouth sg-mouth-k">' + img('mouthK') + '</g>'
+        + '<g class="sg-mouth sg-mouth-t">' + img('mouthT') + '</g>'
+        + '</g>';
+    }
     return out;
   }
 
@@ -2633,33 +2668,35 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var gid = 'sgGlow-' + uid, hid = 'sgHalo-' + uid, cid = 'sgCore-' + uid, rid = 'sgRim-' + uid;
     return '<svg class="sage-fx" viewBox="0 0 1080 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
       + '<defs><radialGradient id="' + gid + '" cx="50%" cy="50%" r="50%">'
-      + '<stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>'
-      + '<stop offset="34%" stop-color="#fff3c9" stop-opacity=".62"/>'
-      + '<stop offset="68%" stop-color="#ffe39a" stop-opacity=".28"/>'
-      + '<stop offset="100%" stop-color="#ffe39a" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="#FFF8E8" stop-opacity=".88"/>'
+      + '<stop offset="32%" stop-color="#FFEECB" stop-opacity=".56"/>'
+      + '<stop offset="62%" stop-color="#FFE1AF" stop-opacity=".30"/>'
+      + '<stop offset="82%" stop-color="#FFCFA8" stop-opacity=".14"/>'
+      + '<stop offset="100%" stop-color="#FFB8A2" stop-opacity="0"/>'
       + '</radialGradient>'
       + '<radialGradient id="' + hid + '" cx="50%" cy="50%" r="50%">'
-      + '<stop offset="0%" stop-color="#FFF9E6" stop-opacity=".85"/>'
-      + '<stop offset="30%" stop-color="#FFEBB8" stop-opacity=".55"/>'
-      + '<stop offset="55%" stop-color="#FFD98A" stop-opacity=".32"/>'
-      + '<stop offset="76%" stop-color="#FFD2A6" stop-opacity=".16"/>'
-      + '<stop offset="88%" stop-color="#BFE7F2" stop-opacity=".10"/>'
-      + '<stop offset="100%" stop-color="#D6C7FF" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="#F6B0A4" stop-opacity=".72"/>'
+      + '<stop offset="26%" stop-color="#EE7866" stop-opacity=".58"/>'
+      + '<stop offset="52%" stop-color="#EE7866" stop-opacity=".42"/>'
+      + '<stop offset="74%" stop-color="#F6B0A4" stop-opacity=".24"/>'
+      + '<stop offset="88%" stop-color="#F6B0A4" stop-opacity=".10"/>'
+      + '<stop offset="100%" stop-color="#F6B0A4" stop-opacity="0"/>'
       + '</radialGradient>'
       + '<radialGradient id="' + cid + '" cx="50%" cy="50%" r="50%">'
-      + '<stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/>'
-      + '<stop offset="22%" stop-color="#FFF8DC" stop-opacity=".88"/>'
-      + '<stop offset="45%" stop-color="#FFE9A8" stop-opacity=".68"/>'
-      + '<stop offset="62%" stop-color="#FFD98A" stop-opacity=".42"/>'
-      + '<stop offset="76%" stop-color="#EBD9B8" stop-opacity=".28"/>'
-      + '<stop offset="87%" stop-color="#BFE6F2" stop-opacity=".16"/>'
-      + '<stop offset="100%" stop-color="#CDBDFF" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="#FFF9EC" stop-opacity=".94"/>'
+      + '<stop offset="26%" stop-color="#FFF3D4" stop-opacity=".88"/>'
+      + '<stop offset="50%" stop-color="#FFE9BC" stop-opacity=".72"/>'
+      + '<stop offset="70%" stop-color="#FFDCAA" stop-opacity=".54"/>'
+      + '<stop offset="84%" stop-color="#FFC9A6" stop-opacity=".36"/>'
+      + '<stop offset="94%" stop-color="#F5A692" stop-opacity=".18"/>'
+      + '<stop offset="100%" stop-color="#EE9A86" stop-opacity="0"/>'
       + '</radialGradient>'
       + '<linearGradient id="' + rid + '" x1="0" y1="0" x2="1" y2="1">'
-      + '<stop offset="0%" stop-color="#FFE7A0" stop-opacity=".85"/>'
-      + '<stop offset="35%" stop-color="#FFF6DC" stop-opacity=".9"/>'
-      + '<stop offset="65%" stop-color="#BFE9F0" stop-opacity=".8"/>'
-      + '<stop offset="100%" stop-color="#D9C8FF" stop-opacity=".75"/>'
+      + '<stop offset="0%" stop-color="#F09A88" stop-opacity=".9"/>'
+      + '<stop offset="30%" stop-color="#F4B9A6" stop-opacity=".92"/>'
+      + '<stop offset="60%" stop-color="#FFE2BC" stop-opacity=".88"/>'
+      + '<stop offset="82%" stop-color="#F7BCA6" stop-opacity=".85"/>'
+      + '<stop offset="100%" stop-color="#EE8E7C" stop-opacity=".88"/>'
       + '</linearGradient></defs>'
       + sageLiveHtml()
       + '<g class="sg-ball">'
@@ -4968,7 +5005,21 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (ad) { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); }
     });
 
-    /* Cat Sage boop — tap the sage for a soft, slow cushion lift (0.95s ease-in-out, then back to breathing) */
+    /* Cat Sage boop — tap the sage for a soft, slow cushion lift (0.95s ease-in-out, then back to breathing)
+       + the tabby sage drops a gentle one-off meow (1.05s WAAPI, layered over its running idle cycle
+       without resetting it; skipped under prefers-reduced-motion). */
+    function boopMeowTabby(el) {
+      var mt = el.querySelector('.sg-mouth-t');
+      if (!mt || !mt.animate) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (mt._meowAnim) { try { mt._meowAnim.cancel(); } catch (e) {} }
+      mt._meowAnim = mt.animate([
+        { transform: 'scaleY(0)', opacity: 0, offset: 0, easing: 'cubic-bezier(.36,.06,.28,1)' },
+        { transform: 'scaleY(1)', opacity: 1, offset: .30, easing: 'linear' },
+        { transform: 'scaleY(1)', opacity: 1, offset: .62, easing: 'cubic-bezier(.45,.06,.52,.96)' },
+        { transform: 'scaleY(0)', opacity: 0, offset: 1 }
+      ], { duration: 1050 });
+    }
     function boopSage(el) {
       if (!el) return;
       el.classList.remove('boop');
@@ -4976,6 +5027,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       el.classList.add('boop');
       clearTimeout(el._boopTimer);
       el._boopTimer = setTimeout(function () { el.classList.remove('boop'); }, 960);
+      boopMeowTabby(el);
     }
     $('app').addEventListener('click', function (ev) {
       var sg = ev.target && ev.target.closest ? ev.target.closest('.sage-art') : null;
