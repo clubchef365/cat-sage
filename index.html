@@ -439,7 +439,7 @@ i, em { font-style: normal; }
 .sage-art:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 16px; }
 .sage-img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .sage-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.sage-tail { transform-origin: 24.6% 80.71%; animation: sageTail 2.4s linear infinite; will-change: transform; }
+.sage-tail { transform-origin: 24.6% 80.71%; animation: sageTail 2.6s ease-in-out infinite; will-change: transform; }
 .sage-fx { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .sg-lid { transform-box: view-box; transform: scaleY(0); opacity: 0; animation: sageLid 8.4s linear infinite; }
 .sg-lid-l { transform-origin: 231px 173px; }
@@ -482,17 +482,9 @@ i, em { font-style: normal; }
   50% { opacity: 1; transform: scale(1.12) rotate(22deg); }
 }
 @keyframes sageTail {
-  /* cat tail thump: press → lift up → tiny hold → FAST slap onto the mat → tiny squash → bouncy double thump → settle */
-  0% { transform: rotate(0deg); animation-timing-function: ease-in; }
-  3% { transform: rotate(1.6deg); animation-timing-function: cubic-bezier(.22, .62, .36, 1); }
-  20% { transform: rotate(-18deg); animation-timing-function: ease-in-out; }
-  29% { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.5, .02, .78, .5); }
-  40% { transform: rotate(10deg); animation-timing-function: ease-out; }
-  42% { transform: rotate(9.4deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  47% { transform: rotate(-4.5deg); animation-timing-function: cubic-bezier(.5, .02, .78, .5); }
-  52% { transform: rotate(7.5deg); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  57% { transform: rotate(-2.2deg); animation-timing-function: ease-in-out; }
-  64%, 100% { transform: rotate(0deg); }
+  /* smooth continuous tail sway: pure sine-like up-and-down wave (down +8deg → up -18deg → down +8deg), 28deg swing, no pause/slap/bounce */
+  0%, 100% { transform: rotate(8deg); }
+  50% { transform: rotate(-18deg); }
 }
 @keyframes sageBoop {
   0% { transform: translateY(0) scale(1) rotate(0deg); }
