@@ -435,11 +435,11 @@ i, em { font-style: normal; }
 }
 
 /* ---------- Cat Sage living animation (pure CSS + inline SVG · 0 external requests) ---------- */
-.sage-art { position: absolute; display: block; aspect-ratio: 504 / 560; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transform-origin: 50% 92%; animation: sageBreathe 2.8s ease-in-out infinite; will-change: transform; }
+.sage-art { position: absolute; display: block; aspect-ratio: 504 / 560; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transform-origin: 50% 95%; animation: sageBreathe 3.8s ease-in-out infinite; will-change: transform; }
 .sage-art:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 16px; }
 .sage-img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .sage-layer { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-.sage-tail { transform-origin: 24.6% 80.71%; animation: sageTail 2.6s ease-in-out infinite; will-change: transform; }
+.sage-tail { transform-origin: 24.6% 80.71%; animation: sageTail 4.2s ease-in-out infinite; will-change: transform; }
 .sage-fx { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .sg-lid { transform-box: view-box; transform: scaleY(0); opacity: 0; animation: sageLid 8.4s linear infinite; }
 .sg-lid-l { transform-origin: 231px 173px; }
@@ -457,8 +457,9 @@ i, em { font-style: normal; }
 .sage-art.boop { animation: sageBoop .52s cubic-bezier(.3, .8, .4, 1) both; }
 
 @keyframes sageBreathe {
+  /* gentle, clearly visible breathing: feet/mat stay near the ground (origin 50% 95%) while chest, head and gat rise ~10px more than the bottom; 3.8s by default */
   0%, 100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
-  50% { transform: translateY(-6px) scale(1.015, 1.032) rotate(0.6deg); }
+  50% { transform: translateY(-6px) scale(1.018, 1.038) rotate(0.5deg); }
 }
 @keyframes sageLid {
   0%, 10.3% { transform: scaleY(0); opacity: 0; }
@@ -482,7 +483,7 @@ i, em { font-style: normal; }
   50% { opacity: 1; transform: scale(1.12) rotate(22deg); }
 }
 @keyframes sageTail {
-  /* smooth continuous tail sway: pure sine-like up-and-down wave (down +8deg → up -18deg → down +8deg), 28deg swing, no pause/slap/bounce */
+  /* smooth continuous tail sway: pure sine-like up-and-down wave (down +8deg → up -18deg → down +8deg), 26deg swing, no pause/slap/bounce */
   0%, 100% { transform: rotate(8deg); }
   50% { transform: rotate(-18deg); }
 }
