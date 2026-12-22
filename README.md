@@ -1,6 +1,6 @@
-# Cat Sage · Daily K-Saju — English (미국·영어권용 무료 일일 K-Saju + Zodiac Horoscope)
+# Cat Sage · Daily K-Saju — English (미국·영어권용 무료 일일 K-Saju + Zodiac Horoscope + Viral Mini-Modes)
 
-**「냥사주」의 영문판**입니다. 고양이 도사가 오늘의 일진(日辰)을 만세력으로 계산해 영어 한 줄 팩폭과 점수, 4가지 게이지로 풀어줍니다. 여기에 **12별자리 오늘의 운세(Zodiac Horoscope)** 탭이 더해져 별자리만 골라도 오늘의 운세를 볼 수 있습니다. **100% 무료 · 회원가입 없음 · 결제 없음**.
+**「냥사주」의 영문판**입니다. 고양이 도사가 오늘의 일진(日辰)을 만세력으로 계산해 영어 한 줄 팩폭과 점수, 4가지 게이지로 풀어줍니다. 여기에 **12별자리 오늘의 운세(Zodiac Horoscope)** 탭과, 공유용 **🔥 Viral Mini-Modes (4 FREE)** — 동서양 운세 대결 · 펫 사주 · 레드/그린 플래그 영수증 · 2인 궁합 로스트 — 가 더해졌습니다. **100% 무료 · 회원가입 없음 · 결제 없음**.
 
 - 라이브: **https://cat-sage-tau.vercel.app/**
 - 저장소: https://github.com/clubchef365/cat-sage
@@ -10,16 +10,29 @@
 
 | 화면 | 내용 |
 | --- | --- |
-| 홈 (`#viewHome`) | Cat Sage 히어로 말풍선 *“Your stars, with claws.”* · **✨ `Daily Zodiac Horoscope` 런처**(히어로 바로 아래 · 누르면 별자리 운세 뷰로 바로 이동, 생년월일 없이도 열림) · 생년월일 입력(Month/Day/Year · 태어난 시간 12시진 + `Time unknown` · Solar/Lunar · 윤달 · Gender, `localStorage` 자동 저장) · 입력 즉시 실제 계산된 **일주 배지**(예: `庚辰 · Steel Dragon · Geng Chen`)와 **서양 별자리 칩**(`♐ Sagittarius`) · `Get my Free Daily K-Saju →` CTA · `AD · Sample Banner`(320×100) |
-| 결과 공통 (`#viewResult`) | `‹ Home` · `Cat Sage` · `Edit Birthday` 헤더 · `◀ Yesterday / Today / Tomorrow ▶` 날짜 스위치 · **`🐾 K-Saju │ ✨ Zodiac` 2탭 세그먼트**(날짜 스위치 바로 아래 · 기존 K-Saju 결과 카드 바로 위) |
+| 홈 (`#viewHome`) | Cat Sage 히어로 말풍선 *“Your stars, with claws.”* · **✨ `Daily Zodiac Horoscope` 런처**(히어로 바로 아래 · 누르면 별자리 운세 뷰로 바로 이동, 생년월일 없이도 열림) · 생년월일 입력(Month/Day/Year · 태어난 시간 12시진 + `Time unknown` · Solar/Lunar · 윤달 · Gender, `localStorage` 자동 저장) · 입력 즉시 실제 계산된 **일주 배지**(예: `庚辰 · Steel Dragon · Geng Chen`)와 **서양 별자리 칩**(`♐ Sagittarius`) · `Get my Free Daily K-Saju →` CTA · **🔥 `Viral Mini-Modes (4 FREE)` 2×2 카드 섹션**(CTA 아래 · 4개 모드 진입) · `AD · Sample Banner`(320×100) |
+| 결과 공통 (`#viewResult`) | `‹ Home` · `Cat Sage` · `Edit Birthday` 헤더 · `◀ Yesterday / Today / Tomorrow ▶` 날짜 스위치 · **`🐾 K-Saju │ ✨ Zodiac` 2탭 세그먼트** · 결과 하단에 **🔥 Viral Mini-Modes 컴팩트 칩**(Battle · Pet · Flags · Crush) |
 | 결과 · `K-Saju` 탭 | `🐾 The Sage says` 팩폭 한 줄(십신 10종 × 일지 관계 6종 + 기본 = 90개 문구) · 점수 스탬프 `/ 100` · `Money / Love / Work / Energy` 4 게이지 · `Your 5 Elements` 실제 사주 오행 개수 · `Lucky 3`(색·숫자·방향) · `DO / DON'T` · `K-Energy preview`(K-drama · K-pop 한 줄 + Zodiac Sign 보너스 칩) · `AD · Sample Banner`(300×180 인피드 · 320×100 하단) · **`Download Story Card (1080×1350)`** Canvas PNG(`cat-sage-daily.png`) · 면책 *“For cultural & entertainment purposes only. Free daily K-Saju.”* |
 | 결과 · `Zodiac` 탭 | 생년월일의 별자리가 자동 선택(예: `1995-12-15` → `♐ Sagittarius`) · **12별자리 칩**(`Aries` ~ `Pisces` 4×3 컴팩트 그리드) · 별자리 심볼·이름(the Archer) · 원소(`Fire / Earth / Air / Water`) · 날짜 범위 · 지배성(`Ruling Planet`) · `✨ The Zodiac says` 위트 한 줄(12별자리 × 5문구 = **60문구**, 날짜 해시로 매일 회전) · 점수 스탬프 `/ 100` · `Love / Money / Work / Energy` 4 게이지 · `DO / DON'T` · `Chemistry`(`Best Match` · `Watch Out`) · `Lucky 3`(`Color / Number / Time`) · `AD · Sample Banner`(300×180 · 320×100) · 면책 *“For entertainment purposes only. Free daily Zodiac Horoscope.”* |
+| 바이럴 미니모드 (`#viewBonus`) | `‹ Home` · 4개 모드 빠른 전환 칩 **`Battle` · `Pet` · `Flags` · `Crush`** · 모드별 입력 폼 + 결과 + **`AD · Sample Banner` 1슬롯(320×100)** + **`Download Share Card (1080×1350 PNG)`** Canvas PNG |
+
+## 🔥 Viral Mini-Modes (4 FREE)
+
+홈의 2×2 카드(`#viralSection`) 또는 결과 화면 하단 컴팩트 칩(`#viralChips`)으로 진입합니다. 모두 **결정론적(같은 입력 × 같은 KST 날짜 = 같은 결과)** 이고 외부 요청이 없습니다.
+
+1. **⚔️ `K-Saju vs Zodiac Battle`** — 생년월일(기본: 내 생일, 없으면 예시 `1995-12-15`)로 오늘의 **K-Saju 점수**와 **Western Zodiac 점수**를 비교. 두 점수의 차이로 결론 배지 **`AGREEMENT!`**(≤10) / **`MILD BEEF`**(≤25) / **`FULL EAST-vs-WEST CIVIL WAR`**(>25), 동서양을 대비시킨 고양이 도사의 심판 한 줄, **`Pick your side`**(Team K-Saju / Team Zodiac) 버튼. 예: `1995-12-15` → 61 vs 82 · gap 21 → `MILD BEEF`. 공유 카드 `cat-sage-battle.png`.
+2. **🐾 `Pet Saju`** — 반려동물 종류(`Cat` / `Dog` / `Other`) · 이름(선택, 기본 `Mochi`) · 생일/입양일(기본 `2024-06-01`). 실제 일주 엔진으로 **Pet Day Pillar**(예: `丙申 · Fire Monkey`) + **1-line Personality Roast** + **“Why they ignore you today”**(오늘 일진과의 육합·삼합·충·형 관계 기반) + **Treat Probability %** + **Lucky Toy / Lucky Nap Spot** 영수증 카드. 공유 카드 `cat-sage-pet.png`.
+3. **🚩 `Today's Red Flag / Green Flag`** — 생년월일 + 오늘 날짜 기반 영수증: **3 Green Flags**(오늘 먹히는 매력) · **3 Red Flags**(오늘 조심할 병크/습관) · **Warning Label** 한 줄 · **Total Chaos Score /100** · **Receipt No.**(`CS-YYYYMMDD-####`). 공유 카드 `cat-sage-flags.png`.
+4. **💥 `Roast My Crush / Friend`** — 사람 A(기본: 내 생일) + 사람 B(이름 선택 + 생일, 기본 `1999-05-21`) + 관계(`Crush` / `Bestie` / `Partner` / `Coworker`). 두 사람의 일주 오행 상생·상극 + 일지 관계(육합·삼합·충·형) + 천간합 + 별자리 원소 궁합으로 **Compatibility %**, **“Chance of arguing on a trip: XX%”**, **“Who apologizes first”**, **“Shared Vibe”**, Roast 한 줄 영수증. 공유 카드 `cat-sage-crush.png`.
+
+- 각 모드 결과 하단: `AD · Sample Banner` 1슬롯(320×100) + `Download Share Card (1080×1350 PNG)` 버튼 + 면책.
+- 공유 카드는 기존 스토리 카드(`drawShareCard`)와 같은 해상도(1080×1350)·팔레트·고양이 에셋을 쓰는 별도 Canvas 렌더러(`drawBonusCard`)로 생성합니다.
 
 ## 파일 구성
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | **단일 파일 앱** (621,336 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)가 모두 인라인. **외부 요청 0건** |
+| `index.html` | **단일 파일 앱** (722,411 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)가 모두 인라인. **외부 요청 0건** |
 | `vercel.json` | 정적 배포 설정 + 보안 헤더 6종 |
 | `.gitignore` | 소스(`src/`)·환경 파일 제외 |
 
@@ -28,10 +41,11 @@
 ## 수익화 모델 (100% 무료 + 애드센스)
 
 - **결제·잠금 해제 없음** ($1.99 결제창 제거). 수익은 디스플레이 광고로만 냅니다.
-- 승인 후 실제 AdSense 코드를 넣을 **`AD · Sample Banner` 슬롯** (같은 화면에 2개 + 홈 1개):
+- 승인 후 실제 AdSense 코드를 넣을 **`AD · Sample Banner` 슬롯**:
   - 홈: `#adSlotHome` — `320×100`
   - K-Saju 탭: `#adSlotMid` `300×180` (인피드) · `#adSlotBottom` `320×100`
   - Zodiac 탭: `#adSlotZMid` `300×180` (인피드) · `#adSlotZBottom` `320×100`
+  - 바이럴 미니모드(4종 공통): `#adSlotBonus` `320×100` (모드당 1슬롯 · 결과 하단)
 - 샘플 슬롯 클릭 시 “Sample ad slot — a real AdSense unit goes here after approval.” 토스트만 뜨고 이동하지 않습니다.
 
 ## 만세력 계산 (실제 계산 기반)
@@ -52,15 +66,20 @@
 ## 보안 / 개인정보
 
 - API 키·비밀값·`.env`·서버 없음. `index.html` 전체 grep: `http://` 0 · `https://` 0 · `fetch(`/`XMLHttpRequest`/`WebSocket` 0 · `navigator.clipboard` 0 · `AIza…`/`ghp_`/`github_pat_` 0.
-- 입력한 생년월일은 브라우저 `localStorage`(`catsage_birth_v1`)에만 저장됩니다. 네트워크 전송 없음.
+- 입력한 생년월일은 브라우저 `localStorage`(`catsage_birth_v1`)에만 저장됩니다. 미니모드 입력은 메모리에만 있고 네트워크로 전송되지 않습니다.
 - 폰트·이미지·엔진까지 전부 인라인이라 미니앱 단일 HTML로도 동일하게 동작합니다.
 
 ## 검증 (2026-12-22)
 
-- 로컬 `file://` Playwright 375×812 DPR2: **88/88 PASS** (`reports/cat-sage-en/verify_zodiac_local.py` · `local-verify-zodiac_result.json`)
-  - K-Saju 무회귀: `1995-12-15` → `庚辰 · Steel Dragon` → `2026-12-22` `庚午 · Metal Horse` · `比肩 Mirror Energy` · **61점** · Tomorrow `辛未` · Yesterday `己巳`
-  - Zodiac: 탭 전환 → `♐ Sagittarius` 자동 선택 · 12별자리 칩(잘림 0) · `♈ Aries`/`♏ Scorpio` 클릭 시 내용 변경 · Yesterday/Today/Tomorrow 날짜별 점수·문구 변경 · 새로고침 결정론 동일 · 홈 런처(히어로 아래, 폼 위) → Zodiac 바로 열림
-  - 콘솔/페이지 에러 0 · 가로 넘침 0(320/360/375/390) · 이미지 깨짐 0 · 외부 요청 0 · 320px에서도 별자리 칩 잘림 0 · 말풍선-점수 스탬프 겹침 0
-- 라이브 https://cat-sage-tau.vercel.app/ Playwright 375×812 DPR2: `reports/cat-sage-en/verify_zodiac_live.py` · `live-verify-zodiac_result.json`
-  - 스크린샷: `reports/cat-sage-en/live-zodiac-375.png`, `live-zodiac-switch-375.png`
-- `curl -sI https://cat-sage-tau.vercel.app/` → HTTP/2 200 · 621,336 B (md5는 `reports/cat-sage-en/NOTES.md`), 보안 헤더 6종 적용.
+- **바이럴 4종 로컬** `file://` Playwright 375×812 DPR2: **109/109 PASS** (`reports/cat-sage-viral/verify_viral_local.py` · `local-verify-viral_result.json`)
+  - 홈 2×2 `🔥 Viral Mini-Modes (4 FREE)` 섹션(CTA 아래) · 기존 Zodiac 런처/생년월일 폼 무회귀
+  - K-Saju `1995-12-15` → `庚辰 · Steel Dragon` → `2026-12-22` `庚午 · Metal Horse` · `比肩 Mirror Energy` · **61점** · Tomorrow `辛未` · Yesterday `己巳` / Zodiac `♐ Sagittarius` **82점** · 12칩 · 결과 하단 컴팩트 칩
+  - Battle: 61 vs 82 · gap 21 · `MILD BEEF` · 심판 한 줄 · Pick your side · 날짜 변경 재계산 · 결정론 · PNG 다운로드(1080×1350 `cat-sage-battle.png`)
+  - Pet: `Mochi`/`Cat`/`2024-06-01` → `丙申 · Fire Monkey` · Roast · Ignore · Treat 55% · Toy/Nap · `PET-20261222-…` · 종/이름/날짜 변경 재계산 · 결정론 · PNG(1080×1350 `cat-sage-pet.png`)
+  - Flags: 3 Green + 3 Red + Warning + Chaos /100 + `CS-20261222-…` · 날짜 변경 재계산 · 결정론 · PNG(1080×1350 `cat-sage-flags.png`)
+  - Crush: A `庚辰 · Steel Dragon` ♐ vs B(기본 `1999-05-21`) `癸酉 · Water Rooster` ♊ · Compatibility 83% · Arguing on a trip 35% · Who apologizes first · Shared Vibe · Roast · 이름/생일/관계 변경 재계산 · 4관계×8생일 렌더 · 결정론 · PNG(1080×1350 `cat-sage-crush.png`)
+  - 각 모드 `AD · Sample Banner` 1슬롯(320×100) · 콘솔/페이지 에러 0 · 가로 넘침 0(375/320) · 깨진 이미지 0 · 외부 요청 0
+- **기존 회귀(구 스위트 재실행)** `reports/cat-sage-viral/verify_regression_ksaju_zodiac.py`: **88/88 PASS** (`regression/local-verify-zodiac_result.json`)
+- 라이브 https://cat-sage-tau.vercel.app/ Playwright 375×812 DPR2: `reports/cat-sage-viral/verify_viral_live.py` · `live-verify-viral_result.json`
+  - 스크린샷: `reports/cat-sage-viral/live-battle-375.png`, `live-pet-375.png`, `live-flags-375.png`, `live-crush-375.png`, `share-crush-1080.png`(라이브 다운로드)
+- `curl -sI https://cat-sage-tau.vercel.app/` → HTTP/2 200 · 722,411 B (md5는 `reports/cat-sage-viral/NOTES.md`), 보안 헤더 6종 적용.

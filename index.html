@@ -288,11 +288,156 @@ i, em { font-style: normal; }
   .zbtn { font-size: 6.8px; }
 }
 
+/* ---------- home viral mini-modes (2×2) ---------- */
+.viral-sec { margin: 15px 18px 0; position: relative; z-index: 4; }
+.viral-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 0 1px 7px; }
+.viral-title { font-family: var(--serif); font-size: 18px; font-weight: 900; letter-spacing: -.35px; line-height: 1.1; }
+.viral-badge { flex: none; font-family: var(--mono); font-size: 6.8px; font-weight: 700; color: var(--coral-deep); background: var(--coral-soft); border: 1.2px solid var(--coral); border-radius: 999px; padding: 3px 6px; letter-spacing: .05em; white-space: nowrap; }
+.viral-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vcard { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 9px 9px 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 15px; box-shadow: 3px 3px 0 var(--ink); text-align: left; }
+.vcard:active { transform: translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
+.vc-ico { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; line-height: 1; background: var(--gold-soft); border: 1.5px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); }
+.vcard[data-bonus-mode="pet"] .vc-ico { background: var(--teal-soft); }
+.vcard[data-bonus-mode="flags"] .vc-ico { background: var(--coral-soft); }
+.vcard[data-bonus-mode="crush"] .vc-ico { background: #FFE1EC; }
+.vc-name { font-family: var(--serif); font-size: 12.4px; font-weight: 850; line-height: 1.14; letter-spacing: -.15px; color: var(--ink); }
+.vc-sub { font-size: 8.3px; font-weight: 600; line-height: 1.32; color: var(--ink-2); }
+.vc-go { margin-top: auto; padding-top: 2px; font-family: var(--mono); font-size: 6.8px; font-weight: 700; letter-spacing: .06em; color: var(--coral-deep); }
+
+/* ---------- result view compact viral chips ---------- */
+.viral-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 8px 9px 9px; background: var(--white); border: 1.5px solid var(--ink); border-radius: 14px; }
+.viral-chips .vc-lab { width: 100%; font-family: var(--mono); font-size: 7.2px; font-weight: 700; color: var(--coral-deep); letter-spacing: .05em; text-transform: uppercase; }
+.viral-chips button { flex: 1 1 calc(50% - 5px); min-width: 0; height: 28px; border-radius: 9px; border: 1.3px solid var(--line); background: var(--paper); font-family: var(--mono); font-size: 7.6px; font-weight: 700; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+.viral-chips button:active { background: var(--ink); color: var(--paper); }
+
+/* ---------- viral bonus view ---------- */
+.modechips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 9px 14px 0; position: relative; z-index: 5; }
+.modechips button { height: 31px; border-radius: 10px; background: var(--white); border: 1.4px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); font-family: var(--mono); font-size: 8.4px; font-weight: 700; color: var(--ink-2); display: flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; padding: 0 2px; }
+.modechips button.on { background: var(--ink); color: var(--paper); }
+#bonusBody { flex: 1; position: relative; z-index: 3; }
+.bonus-body { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px 0; }
+.bonus-head { padding: 0 2px; }
+.bonus-kicker { font-family: var(--mono); font-size: 7.4px; font-weight: 700; letter-spacing: .1em; color: var(--coral-deep); text-transform: uppercase; }
+.bonus-title { margin-top: 3px; font-family: var(--serif); font-size: 23px; font-weight: 900; letter-spacing: -.45px; line-height: 1.08; }
+.bonus-sub { margin-top: 4px; font-size: 9.7px; font-weight: 550; line-height: 1.45; color: var(--ink-2); }
+
+.mini-form { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); padding: 10px 10px 11px; display: flex; flex-direction: column; gap: 8px; }
+.mf-row { display: flex; gap: 6px; }
+.mf-field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.mf-lab { font-family: var(--mono); font-size: 6.9px; font-weight: 700; letter-spacing: .07em; color: var(--muted); text-transform: uppercase; }
+.mf-input, .mf-date { display: block; width: 100%; min-width: 0; height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); padding: 0 9px; font-family: var(--sans); font-size: 12px; font-weight: 700; color: var(--ink); -webkit-appearance: none; appearance: none; }
+.mf-input::placeholder { color: var(--faint); font-weight: 600; }
+.mf-input:focus, .mf-date:focus { outline: none; border-color: var(--coral); }
+.mf-seg { display: flex; gap: 3px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; padding: 2px; }
+.mf-seg button { flex: 1; min-width: 0; height: 30px; border-radius: 8px; font-family: var(--mono); font-size: 7.9px; font-weight: 700; color: var(--muted); letter-spacing: .01em; white-space: nowrap; padding: 0 2px; display: flex; align-items: center; justify-content: center; gap: 2px; }
+.mf-seg button.on { background: var(--ink); color: var(--paper); }
+.btn-run { width: 100%; height: 44px; border-radius: 13px; background: var(--coral); border: 2px solid var(--ink); box-shadow: 0 4px 0 var(--ink); color: var(--white); font-size: 13.5px; font-weight: 800; letter-spacing: -.1px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-run:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+.mf-err { font-size: 9.6px; font-weight: 700; line-height: 1.35; color: var(--coral-deep); }
+.mf-err[hidden] { display: none; }
+
+/* battle result */
+.bres { display: flex; flex-direction: column; gap: 8px; }
+.vs-board { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); align-items: stretch; gap: 4px; }
+.vs-side { border: 2px solid var(--ink); border-radius: 16px; padding: 9px 5px 9px; text-align: center; box-shadow: 3px 3px 0 var(--ink); min-width: 0; }
+.vs-side.east { background: var(--gold-soft); }
+.vs-side.west { background: var(--teal-soft); }
+.vs-lab { font-family: var(--mono); font-size: 6.6px; font-weight: 700; letter-spacing: .05em; color: var(--ink-2); text-transform: uppercase; white-space: nowrap; }
+.vs-score { font-family: var(--serif); font-size: 44px; font-weight: 900; line-height: 1; letter-spacing: -1.5px; margin-top: 4px; }
+.vs-score small { font-family: var(--mono); font-size: 7.6px; font-weight: 700; letter-spacing: 0; }
+.vs-name { font-family: var(--serif); font-size: 11px; font-weight: 800; margin-top: 4px; line-height: 1.15; }
+.vs-sub { font-size: 7.6px; font-weight: 600; color: var(--ink-2); margin-top: 3px; line-height: 1.25; }
+.vs-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.vs-badge { width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-family: var(--serif); font-size: 12px; font-weight: 900; border: 1.5px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--gold); }
+.vs-gap { font-family: var(--mono); font-size: 6.4px; font-weight: 700; color: var(--muted); text-align: center; line-height: 1.25; }
+.verdict-badge { border: 2px solid var(--ink); border-radius: 14px; padding: 10px 10px 10px; text-align: center; box-shadow: 3px 3px 0 var(--ink); }
+.verdict-badge.agree { background: var(--teal-soft); }
+.verdict-badge.mild { background: var(--gold-soft); }
+.verdict-badge.war { background: var(--coral); color: var(--white); }
+.vb-big { font-family: var(--serif); font-size: 24px; font-weight: 900; letter-spacing: -.5px; line-height: 1.05; }
+.verdict-badge.war .vb-big { font-size: 19px; }
+.vb-sub { font-family: var(--mono); font-size: 7.2px; font-weight: 700; letter-spacing: .05em; margin-top: 5px; text-transform: uppercase; opacity: .86; }
+.judge { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; padding: 9px 11px 10px; box-shadow: 3px 3px 0 var(--ink); }
+.j-lab { font-family: var(--mono); font-size: 7.2px; font-weight: 700; color: var(--coral-deep); letter-spacing: .07em; text-transform: uppercase; }
+.judge p { margin-top: 4px; font-family: var(--serif); font-size: 14.6px; font-weight: 750; line-height: 1.28; letter-spacing: -.1px; }
+.side-pick { display: flex; gap: 6px; }
+.side-pick button { flex: 1; min-width: 0; height: 36px; border-radius: 11px; border: 1.8px solid var(--ink); background: var(--white); font-family: var(--mono); font-size: 8.6px; font-weight: 700; box-shadow: 2px 2px 0 var(--ink); display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
+.side-pick button.on { background: var(--ink); color: var(--paper); }
+.side-note { font-size: 9.4px; font-weight: 650; color: var(--ink-2); text-align: center; line-height: 1.4; }
+
+/* receipt (pet · flags · crush) */
+.receipt { position: relative; background: var(--white); border: 2px solid var(--ink); border-radius: 5px; box-shadow: 4px 4px 0 var(--ink); padding: 12px 12px 13px; }
+.rc-top { text-align: center; font-family: var(--mono); font-size: 8.4px; font-weight: 700; letter-spacing: .04em; color: var(--ink-2); }
+.rc-meta { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; font-family: var(--mono); font-size: 7.4px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.rc-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.rc-dash { border-top: 1.5px dashed var(--line); margin: 8px 0; }
+.rc-lab { font-family: var(--mono); font-size: 7.2px; font-weight: 700; letter-spacing: .07em; color: var(--muted); text-transform: uppercase; }
+.rc-lab.teal { color: var(--teal); }
+.rc-lab.coral { color: var(--coral-deep); }
+.rc-title { margin-top: 3px; font-family: var(--serif); font-size: 24px; font-weight: 900; letter-spacing: -.4px; line-height: 1.08; }
+.rc-sub { margin-top: 3px; font-family: var(--mono); font-size: 7.8px; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.rc-pillrow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.rc-quote { margin-top: 4px; font-family: var(--serif); font-size: 15.4px; font-weight: 750; line-height: 1.27; letter-spacing: -.1px; color: var(--ink); }
+.rc-text { margin-top: 4px; font-size: 10.4px; font-weight: 600; line-height: 1.45; color: var(--ink-2); }
+.rc-treat { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.rc-treat-num { font-family: var(--serif); font-size: 34px; font-weight: 900; line-height: 1; letter-spacing: -1px; color: var(--coral); }
+.rc-treat-num small { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+.rc-small { margin-top: 2px; font-size: 8.4px; font-weight: 600; color: var(--muted); }
+.rc-bar { height: 7px; border-radius: 99px; background: #EEE1CF; margin-top: 6px; overflow: hidden; }
+.rc-bar i { display: block; height: 100%; border-radius: 99px; background: var(--coral); }
+.rc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+.rc-cell { border: 1.4px solid var(--line); border-radius: 10px; padding: 6px 7px 7px; background: var(--paper); min-width: 0; }
+.rc-cellv { margin-top: 3px; font-family: var(--serif); font-size: 11.2px; font-weight: 750; line-height: 1.2; color: var(--ink); }
+.barcode { height: 20px; margin-top: 9px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 6px, transparent 6px 10px, var(--ink) 10px 11px, transparent 11px 15px); opacity: .82; }
+.rc-no { margin-top: 5px; text-align: center; font-family: var(--mono); font-size: 7.4px; font-weight: 700; letter-spacing: .08em; color: var(--muted); }
+
+/* flags */
+.flag-list { list-style: none; margin-top: 5px; display: flex; flex-direction: column; gap: 5px; }
+.flag-list li { display: flex; gap: 7px; align-items: flex-start; }
+.fl-num { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 7.4px; font-weight: 700; color: var(--white); margin-top: 1px; }
+.flag-list.green .fl-num { background: var(--teal); }
+.flag-list.red .fl-num { background: var(--coral); }
+.flag-list p { flex: 1; min-width: 0; font-family: var(--serif); font-size: 12.6px; font-weight: 700; line-height: 1.24; letter-spacing: -.05px; color: var(--ink); }
+.warn-box { border: 2px solid var(--ink); border-radius: 10px; background: var(--gold-soft); padding: 8px 10px 9px; transform: rotate(-1.1deg); box-shadow: 2.5px 2.5px 0 var(--ink); }
+.warn-tag { display: inline-block; font-family: var(--mono); font-size: 7.2px; font-weight: 700; letter-spacing: .06em; color: var(--white); background: var(--ink); padding: 2px 6px; border-radius: 4px; }
+.warn-box p { margin-top: 5px; font-family: var(--serif); font-size: 13.4px; font-weight: 800; line-height: 1.22; color: var(--ink); }
+.chaos-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.chaos-num { font-family: var(--serif); font-size: 50px; font-weight: 900; line-height: .9; letter-spacing: -1.5px; color: var(--coral); }
+.chaos-num small { font-family: var(--mono); font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+
+/* crush */
+.cmp-duo { display: grid; grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr); align-items: center; gap: 3px; }
+.cmp-person { min-width: 0; text-align: center; }
+.cmp-lab { font-family: var(--mono); font-size: 7.8px; font-weight: 700; letter-spacing: .05em; color: var(--coral-deep); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-pillar { margin-top: 3px; font-family: var(--serif); font-size: 12px; font-weight: 850; line-height: 1.15; }
+.cmp-zod { margin-top: 3px; font-family: var(--mono); font-size: 7.8px; font-weight: 700; color: var(--ink-2); }
+.cmp-vs { text-align: center; font-size: 17px; line-height: 1; }
+.cmp-score-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.match-stamp { flex: none; width: 104px; height: 104px; border-radius: 50%; border: 2px solid var(--ink); background: var(--gold-soft); box-shadow: 3px 3px 0 var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-5deg); }
+.ms-lab { font-family: var(--mono); font-size: 6.2px; font-weight: 700; color: var(--gold-ink); letter-spacing: .04em; }
+.ms-num { font-family: var(--serif); font-size: 38px; font-weight: 900; line-height: 1; letter-spacing: -1.2px; }
+.ms-num small { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0; }
+.cmp-bars { flex: 1; min-width: 0; }
+.cbar-lab { display: flex; justify-content: space-between; gap: 4px; align-items: baseline; font-family: var(--mono); font-size: 6.9px; font-weight: 700; letter-spacing: .03em; color: var(--muted); }
+.cbar-lab b { font-family: var(--serif); font-size: 16px; font-weight: 900; color: var(--coral); letter-spacing: -.3px; }
+.cmp-note { margin-top: 6px; font-size: 8.4px; font-weight: 600; line-height: 1.35; color: var(--ink-2); }
+.cmp-row { margin-top: 7px; }
+.cmp-val { margin-top: 3px; font-family: var(--serif); font-size: 13px; font-weight: 800; line-height: 1.22; }
+.cmp-vibe { margin-top: 3px; font-family: var(--serif); font-size: 16px; font-weight: 850; line-height: 1.16; letter-spacing: -.15px; }
+
+@media (max-width: 350px) {
+  .modechips button { font-size: 7.6px; }
+  .vs-score { font-size: 38px; }
+  .viral-title { font-size: 16.5px; }
+  .bonus-title { font-size: 21px; }
+}
+
 /* ---------- toast ---------- */
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px); max-width: min(340px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 10.5px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: 3px 3px 0 rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 99; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 350px) {
+  .brand-sub { white-space: normal; line-height: 1.12; letter-spacing: 0; }
   .hero-cat { height: 226px; }
   .hero-bubble { width: 204px; }
   .hero-bubble .big { font-size: 28px; }
@@ -399,6 +544,39 @@ i, em { font-style: normal; }
       <div class="cta-note"><b>100% free</b> · no signup · one fresh read every day</div>
     </div>
 
+    <section class="viral-sec" id="viralSection" aria-label="Viral mini-modes, 4 free">
+      <div class="viral-head">
+        <h2 class="viral-title">🔥 Viral Mini-Modes (4 FREE)</h2>
+        <span class="viral-badge">PLAY · SHARE</span>
+      </div>
+      <div class="viral-grid">
+        <button type="button" class="vcard" id="cardBattle" data-bonus-mode="battle" aria-label="Open K-Saju vs Zodiac Battle">
+          <span class="vc-ico" aria-hidden="true">⚔️</span>
+          <span class="vc-name">K-Saju vs Zodiac Battle</span>
+          <span class="vc-sub">East vs West: who’s right about you today?</span>
+          <span class="vc-go">PLAY →</span>
+        </button>
+        <button type="button" class="vcard" id="cardPet" data-bonus-mode="pet" aria-label="Open Pet Saju">
+          <span class="vc-ico" aria-hidden="true">🐾</span>
+          <span class="vc-name">Pet Saju</span>
+          <span class="vc-sub">Your cat’s (or dog’s) daily chart — roast included.</span>
+          <span class="vc-go">PLAY →</span>
+        </button>
+        <button type="button" class="vcard" id="cardFlags" data-bonus-mode="flags" aria-label="Open Today’s Red Flag and Green Flag receipt">
+          <span class="vc-ico" aria-hidden="true">🚩</span>
+          <span class="vc-name">Red Flag / Green Flag</span>
+          <span class="vc-sub">Today’s receipt: 3 green, 3 red, 1 warning.</span>
+          <span class="vc-go">PLAY →</span>
+        </button>
+        <button type="button" class="vcard" id="cardCrush" data-bonus-mode="crush" aria-label="Open Roast My Crush or Friend">
+          <span class="vc-ico" aria-hidden="true">💥</span>
+          <span class="vc-name">Roast My Crush / Friend</span>
+          <span class="vc-sub">Compatibility receipt for you plus them.</span>
+          <span class="vc-go">PLAY →</span>
+        </button>
+      </div>
+    </section>
+
     <section class="ad-slot ad-320x100" id="adSlotHome" data-ad="home" aria-label="Ad sample banner, home bottom, 320 by 100">
       <div class="ad-top">
         <span class="ad-label">AD · Sample Banner</span>
@@ -446,6 +624,29 @@ i, em { font-style: normal; }
     </div>
 
     <div id="resBody"></div>
+  </section>
+
+  <!-- ============================ VIRAL BONUS ============================ -->
+  <section id="viewBonus" class="view" aria-label="Viral mini-mode" hidden>
+    <header class="appbar result-bar">
+      <button type="button" class="pill-top" id="btnBonusHome" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Home
+      </button>
+      <div class="brand">
+        <div class="avatar sm"><img data-asset="head" alt="Cat Sage avatar"></div>
+        <div class="brand-name">Cat Sage</div>
+      </div>
+      <div class="pill-top" id="bonusModePill">⚔️ Battle</div>
+    </header>
+
+    <div class="modechips" id="modeChips" role="tablist" aria-label="Viral mini-modes">
+      <button type="button" role="tab" data-bonus-mode="battle" aria-selected="true">⚔️ Battle</button>
+      <button type="button" role="tab" data-bonus-mode="pet" aria-selected="false">🐾 Pet</button>
+      <button type="button" role="tab" data-bonus-mode="flags" aria-selected="false">🚩 Flags</button>
+      <button type="button" role="tab" data-bonus-mode="crush" aria-selected="false">💥 Crush</button>
+    </div>
+
+    <div id="bonusBody"></div>
   </section>
 
 </main>
@@ -1894,7 +2095,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
 
   /* ---------------- birth input state ---------------- */
   function emptyBirth() { return { y: null, m: null, d: null, cal: 'solar', leap: false, time: null, gender: 'M' }; }
-  var state = { birth: emptyBirth(), offset: 0, daily: null, view: 'home', tab: 'ksaju', zodiacIdx: null, zodiac: null };
+  var state = { birth: emptyBirth(), offset: 0, daily: null, view: 'home', tab: 'ksaju', zodiacIdx: null, zodiac: null, bonusMode: 'battle', bonusData: null, bonusSide: null };
 
   function readControls() {
     var b = state.birth;
@@ -2265,6 +2466,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
 
     html += '<div class="dl-wrap"><button type="button" class="btn-dl" id="btnDownload">📸 Download Story Card (1080×1350) <span class="arrow">↓</span></button></div>';
 
+    html += bonusChipsHtml();
+
     html += adSlotHtml('adSlotBottom', 'ad-320x100', '🎬', 'Seoul in 48 hours', 'A local’s 2-day itinerary · free PDF guide');
 
     html += '<p class="r-foot" id="resFoot">For cultural &amp; entertainment purposes only. Free daily K-Saju.<br>'
@@ -2351,6 +2554,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
 
     html += adSlotHtml('adSlotZMid', 'ad-infeed', '🔮', 'Your full birth chart, decoded', 'Love · money · work — one free reading a day');
 
+    html += bonusChipsHtml();
+
     html += adSlotHtml('adSlotZBottom', 'ad-320x100', '☕', 'Cozy cafés near you', '5 local spots · a free map guide');
 
     html += '<p class="r-foot" id="zFoot">For entertainment purposes only. Free daily Zodiac Horoscope.<br>'
@@ -2412,6 +2617,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     state.view = name;
     $('viewHome').hidden = name !== 'home';
     $('viewResult').hidden = name !== 'result';
+    $('viewBonus').hidden = name !== 'bonus';
     try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
   }
   function goResult() {
@@ -2914,6 +3120,1390 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     });
   }
 
+  /* ======================================================================
+     VIRAL MINI-MODES (4 FREE) — Battle · Pet · Flags · Crush
+     - deterministic: same input × same KST day = same result
+     - 100% local: no network, no keys, no payments, no clipboard
+     ====================================================================== */
+  var ELEMENT_NAMES = ['Wood', 'Fire', 'Earth', 'Metal', 'Water'];
+
+  function ymdToStr(p) { return p.y + '-' + pad2(p.m) + '-' + pad2(p.d); }
+  function parseYmdInput(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '').trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (y < 1940 || y > 2026 || mo < 1 || mo > 12 || d < 1 || d > daysInMonth(y, mo)) return null;
+    return { y: y, m: mo, d: d };
+  }
+  function birthOfYmd(p) { return { y: p.y, m: p.m, d: p.d, cal: 'solar', leap: false, time: null, gender: 'M' }; }
+  function defaultBirthYmd() {
+    var b = state.birth;
+    if (b && b.y && b.m && b.d && !validateBirth(b)) {
+      var s = solarOf(b);
+      return { y: s.y, m: s.m, d: s.d };
+    }
+    return { y: 1995, m: 12, d: 15 };
+  }
+  function ymdDots(s) { var p = ymdFromStr(s); return p ? p.y + '.' + pad2(p.m) + '.' + pad2(p.d) : String(s || ''); }
+  function pickR(rng, arr) { return arr[Math.floor(rng() * arr.length) % arr.length]; }
+  function pickN(rng, arr, n) {
+    var pool = arr.slice(), out = [];
+    while (out.length < n && pool.length) {
+      var i = Math.floor(rng() * pool.length) % pool.length;
+      out.push(pool.splice(i, 1)[0]);
+    }
+    return out;
+  }
+  function hash4(seed) {
+    var s = ((fnv1a(seed) >>> 8) & 0xFFFF).toString(16).toUpperCase();
+    while (s.length < 4) s = '0' + s;
+    return s;
+  }
+  function elRelation(a, b) {
+    if (a === b) return { key: 'same', adj: 4, label: 'Same element' };
+    if (b === (a + 1) % 5) return { key: 'gives', adj: 8, label: ELEMENT_NAMES[a] + ' feeds ' + ELEMENT_NAMES[b] };
+    if (a === (b + 1) % 5) return { key: 'gets', adj: 10, label: ELEMENT_NAMES[b] + ' feeds ' + ELEMENT_NAMES[a] };
+    if (b === (a + 2) % 5) return { key: 'over', adj: -7, label: ELEMENT_NAMES[a] + ' cuts ' + ELEMENT_NAMES[b] };
+    if (a === (b + 2) % 5) return { key: 'cut', adj: -5, label: ELEMENT_NAMES[b] + ' cuts ' + ELEMENT_NAMES[a] };
+    return { key: 'same', adj: 4, label: 'Same element' };
+  }
+  function zodiacElCompat(a, b) {
+    if (a === b) return 6;
+    if ((a === 'Fire' && b === 'Air') || (a === 'Air' && b === 'Fire')) return 10;
+    if ((a === 'Earth' && b === 'Water') || (a === 'Water' && b === 'Earth')) return 10;
+    if ((a === 'Fire' && b === 'Water') || (a === 'Water' && b === 'Fire')) return -6;
+    if ((a === 'Earth' && b === 'Air') || (a === 'Air' && b === 'Earth')) return -4;
+    return -2;
+  }
+
+  /* ---------------- mode 1 · Battle content ---------------- */
+  var BATTLE_JUDGE = {
+    agree: {
+      east: [
+        'The West says trust your gut. Korea says feed it. Both agree: lunch first.',
+        'For once, the stars and the cat are in the same room, nodding at you. Creepy. Useful.',
+        'East and West rarely shake hands — today they do, and they’re both pointing at your bed by 10 PM.'
+      ],
+      west: [
+        'Both heavens agree: today is a yes day. Say yes to the thing you’ve been circling.',
+        'The Zodiac and the Four Pillars just signed the same peace treaty: go outside, it’s good for you.',
+        'Two completely different cosmic systems said “send the text.” That’s basically a miracle.'
+      ],
+      tie: [
+        'Dead even. When East and West both shrug, the only answer is snacks and an early night.',
+        'A perfect tie — the universe is refusing to take sides. Pick whichever prophecy has better snacks.',
+        'Both systems score you identically. The cat calls it “balanced”; your friends call it “finally consistent.”'
+      ]
+    },
+    mild: {
+      east: [
+        'The West says text them. Korea says turn off your phone. Split the difference: text, then turn it off.',
+        'The Zodiac says “be bold.” Korea says “read the room first.” Boldly read the room.',
+        'Hollywood says follow your heart. Seoul says check your calendar. The cat says both, in that order.'
+      ],
+      west: [
+        'The West says book the flight. Korea says check your wallet. Book the refundable one.',
+        'The West says “put yourself out there.” Korea says “why, what did they do?” Go out, but bring receipts.',
+        'Zodiac says “big leap.” K-Saju says “look before you leap.” So: look, then leap dramatically.'
+      ]
+    },
+    war: {
+      east: [
+        'Seoul has read your chart and filed a formal complaint. The West is still at brunch. Trust the cat.',
+        'The West wants you to shine in public. Korea wants you to lock the door and hydrate. Korea has your address.',
+        'Hollywood says “go get them.” Seoul says “you have 4% battery and a dentist appointment.” Seoul wins.'
+      ],
+      west: [
+        'The stars over Hollywood say go big. The cat says go home. It’s a civil war — pick a flag and commit.',
+        'Korea’s chart says lay low. The West says main character. Today you’re the main character hiding behind a plant.',
+        'East says the timing is off. West says the timing is now. Both are right — that’s why this is a full war.'
+      ]
+    }
+  };
+
+  function computeBattle(dateStr) {
+    var today = kstTodayStr();
+    var p = parseYmdInput(dateStr);
+    var ksaju = computeDaily(birthOfYmd(p), today);
+    var zIdx = zodiacIndexOf(zodiacOf(p.m, p.d).name);
+    var zod = computeZodiac(zIdx, today);
+    var gap = Math.abs(ksaju.score - zod.score);
+    var tier = gap <= 10 ? 'agree' : (gap <= 25 ? 'mild' : 'war');
+    var winner = ksaju.score > zod.score ? 'east' : (zod.score > ksaju.score ? 'west' : 'tie');
+    var badge = tier === 'agree' ? 'AGREEMENT!' : (tier === 'mild' ? 'MILD BEEF' : 'FULL EAST-vs-WEST CIVIL WAR');
+    var badgeSub = tier === 'agree' ? 'The two heavens agree' : (tier === 'mild' ? 'Minor diplomatic incident' : 'Nobody is backing down');
+    var seed = 'cat-sage-battle-v1|' + ymdToStr(p) + '|' + today;
+    var rng = mulberry32(fnv1a(seed));
+    var judge = pickR(rng, BATTLE_JUDGE[tier][winner] || BATTLE_JUDGE[tier].east);
+    var ymd = ymdFromStr(today);
+    return {
+      dateKey: today, dateShort: ksaju.dateShort, dateLong: ksaju.dateLong, y: ymd.y,
+      birth: ymdToStr(p),
+      kScore: ksaju.score, kPillarHanja: ksaju.pillarHanja, kPillarEn: ksaju.pillarEn, kEnergy: ksaju.energyEn, kGrade: ksaju.grade.label,
+      zScore: zod.score, zName: zod.name, zGlyph: zod.glyph, zElement: zod.element, zEpithet: zod.epithet, zGrade: zod.grade.label,
+      gap: gap, tier: tier, winner: winner, badge: badge, badgeSub: badgeSub, judge: judge
+    };
+  }
+  function battleSideNote(side) {
+    return side === 'ksaju' ? 'You picked Team K-Saju. The cat pretends not to be pleased.'
+      : 'You picked Team Zodiac. The cat is drafting a strongly worded letter.';
+  }
+
+  /* ---------------- mode 2 · Pet Saju content ---------------- */
+  var PET_SPECIES = { cat: 'Cat', dog: 'Dog', other: 'Other' };
+  var PET_ROAST = {
+    cat: [
+      ['{name} grows into every new box like a houseplant — and shreds anyone who rearranges the furniture.',
+        'Curious, stretchy, and 100% convinced this house is a forest with a snack bowl.',
+        'A climber with a career. Every shelf you own is now part of the climbing wall.'],
+      ['A tiny sun with opinions: demands attention, then acts personally attacked when it arrives.',
+        '{name} has a warm lap, a hot temper, and a scream that could boil the kettle.',
+        'Pure drama in fur: walks in, announces the weather, leaves.'],
+      ['A rock of a cat. Sleeps on your paperwork and calls it quality control.',
+        'Steady, snack-driven, and completely unmoved by your schedule. This floor is legally {name}’s.',
+        'The emotional-support loaf of the house. Never early. Never sorry.'],
+      ['Sharper than the vet bill. Loves you in public and audits you in private.',
+        'Precision attacker, neat freak, ruler of one specific chair.',
+        'Steel nerves and a five-star grooming routine. Your opinion is noted and ignored.'],
+      ['Moody little ocean: comes for a hug, leaves for a nap on the other side of the room.',
+        'Flows into every lap and straight out again the second you reach for the camera.',
+        'Deep, weird instincts — sits in the sink to think about the sea.']
+    ],
+    dog: [
+      ['{name} sprouted a whole personality overnight: curious, sunny, and desperate to dig up the garden.',
+        'Every walk is a research trip. {name} has notes, and they’re all smells.',
+        'A friendly sapling that grows a little taller every time the doorbell rings.'],
+      ['A one-pet welcome parade. {name} loves everyone instantly and twice on Sundays.',
+        'Sunshine with a tail wag: melts your mood in four seconds flat.',
+        'Loud hello, louder goodbye, and a heart the size of the park.'],
+      ['Loyal, steady, and firmly convinced the couch cushion is their assigned seat.',
+        'A four-legged bodyguard who takes the mail carrier very, very personally.',
+        'Snack-motivated and rock-solid: {name} finishes every meal and every nap.'],
+      ['Obedient with a stubborn streak — will sit on command, then stare until paid.',
+        'Precision fetch, strict treat accounting, and one very specific ball.',
+        'A shiny little knight: guards the yard, audits the biscuits.'],
+      ['Soft-hearted and slightly dramatic: wants to be near you, but only at the exact right distance.',
+        'Feelings-first doggo. {name} reads your mood before you do and brings a toy as a receipt.',
+        'A gentle flood of affection that follows you from room to room.']
+    ],
+    other: [
+      ['A mysterious little sprout — {name} keeps growing, and you’re still not sure what species of chaos to expect.',
+        'Curious, nibbly, and always one tiny step ahead of your plans.',
+        'A pocket-sized explorer with a hobby you’ll find out about later.'],
+      ['A tiny heater with a big attitude. {name} toasts under the lamp and expects tribute.',
+        'Full of spark: sudden zoomies, sudden opinions, sudden nap.',
+        'Small body, enormous drama. {name} enters every room like a season finale.'],
+      ['A cosy little earthling: burrows, snuggles, and rearranges the bedding exactly so.',
+        'Calm, snack-led, and deeply rooted to one favourite corner.',
+        'The household’s most stable tenant. {name} pays rent in cuteness and shredded cardboard.'],
+      ['Neat, picky, and particular about which corner is which.',
+        'A shiny little gem with sharp boundaries: handle with treats.',
+        'Small but very certain. {name} has rules, and you’re learning them slowly.'],
+      ['A quiet little mystery with deep feelings and a favourite hiding spot.',
+        'Gently suspicious of everything until it’s clearly a snack.',
+        'Flows from cuddle to hiding in three seconds flat.']
+    ]
+  };
+  var PET_IGNORE = {
+    hap: [
+      '{name} is in a generous mood today — will come to the door, then walk straight past you to the bowl.',
+      'Harmony’s in the air: {name} will sit on your keyboard and mean it affectionately.',
+      'Today {name} actually listens. Then ignores the instruction on purpose. Classic bond.'
+    ],
+    trio: [
+      'The vibe is social — {name} wants to hang out near you, just not with you.',
+      '{name} is busy hosting an invisible meeting with every pet in the building.',
+      'Group energy is high: {name} checks on you once, then returns to important business.'
+    ],
+    same: [
+      '{name} is mirroring your energy — which means you’re both ignoring each other with love.',
+      'You and {name} are on the exact same wavelength: a nap, then snacks, then a nap.',
+      '{name} has decided you’re the same creature. That’s why neither of you answers the door.'
+    ],
+    clash: [
+      'Today’s energy clashes, so {name} has entered witness-protection mode behind the sofa.',
+      '{name} hears you calling. {name} has chosen silence and one slow ear flick.',
+      'Your schedule and {name}’s differ today. {name} is filing a complaint with the paw council.'
+    ],
+    hyeong: [
+      'Small friction today: {name} is offended by the food bowl’s position, and also by your face.',
+      '{name} is in a mood and you did something. It’s unknown what. It will not be explained.'
+    ],
+    jahyeong: [
+      '{name} is arguing with their own reflection and losing on points.',
+      'Self-friction: {name} is annoyed at the tail that keeps following them around.'
+    ],
+    none: [
+      '{name} is ignoring you because the wall is more interesting — and honestly, the wall is doing great.',
+      'You’re being audited from across the room. The bowl is fine. The bowl is everything.',
+      '{name} has something very important to do that doesn’t involve you, and it’s called “sitting.”'
+    ]
+  };
+  var PET_REL_LABEL = { same: 'Same-branch day', hap: 'Harmony day', trio: 'Trio day', clash: 'Clash day', hyeong: 'Friction day', jahyeong: 'Self-friction day', none: 'Clear day' };
+  var PET_TOYS = {
+    cat: ['Crinkle mouse (the loud one)', 'A box one size too small', 'Red laser dot', 'Feather wand at 11 PM', 'Crumpled receipt ball', 'The plastic ring from a bottle cap', 'A paper bag with a plan'],
+    dog: ['Squeaky chicken (volume 11)', 'The one tennis ball with a history', 'Kong stuffed with peanut butter', 'A rope for tug-of-war diplomacy', 'Your old slipper, officially a toy now', 'Frisbee with a wobble', 'Stuffed duck missing one ear'],
+    other: ['A chew stick with a mystery flavour', 'Tunnels and hidey-holes', 'A bell ball that never stops', 'Cardboard castle, under construction', 'A little mirror to judge the world', 'Wooden chew blocks', 'A foraging snack puzzle']
+  };
+  var PET_SPOTS = {
+    cat: ['Sunny windowsill, 2–4 PM', 'Your freshly washed laundry', 'Top of the fridge (high ground)', 'A cardboard box in the hallway', 'The one chair you want', 'Warm laptop keyboard', 'Under the duvet, middle of the bed'],
+    dog: ['Patch of sun by the front door', 'The sofa cushion that’s legally theirs', 'Just inside the front door, on patrol', 'Under the dining table, waiting', 'Your feet, exactly on top', 'Cool kitchen tiles', 'Couch corner with the best view of the door'],
+    other: ['Warm spot under the lamp', 'A cosy hideaway in the corner', 'Bedding rearranged exactly right', 'Inside the hood of your hoodie', 'The quietest shelf in the house', 'Near the radiator', 'A tiny house with a soft blanket']
+  };
+
+  function computePet(species, name, dateStr, today) {
+    var sp = PET_SPECIES[species] ? species : 'cat';
+    var p = parseYmdInput(dateStr);
+    var tp = NG.termPillars(p.y, p.m, p.d, null);
+    var stem = tp.dayStem, branch = tp.dayBranch;
+    var el = STEM_EL[stem];
+    var core = NG.analyzeCore({ y: p.y, m: p.m, d: p.d }, null);
+    var ymd = ymdFromStr(today);
+    var tToday = NG.termPillars(ymd.y, ymd.m, ymd.d, null);
+    var relKo = branchRel(branch, tToday.dayBranch);
+    var hy = branchHyeong(branch, tToday.dayBranch);
+    var relKey = REL_MAP[relKo] || (hy === '형' ? 'hyeong' : (hy === '자형' ? 'jahyeong' : 'none'));
+    var seed = 'cat-sage-pet-v1|' + sp + '|' + name + '|' + ymdToStr(p) + '|' + today;
+    var rng = mulberry32(fnv1a(seed));
+    var roast = pickR(rng, PET_ROAST[sp][el]).replace(/\{name\}/g, name);
+    var ignore = pickR(rng, PET_IGNORE[relKey]).replace(/\{name\}/g, name);
+    var relAdj = relKey === 'hap' ? 20 : relKey === 'trio' ? 12 : relKey === 'same' ? 6 : relKey === 'clash' ? -18 : relKey === 'hyeong' ? -9 : relKey === 'jahyeong' ? -7 : 0;
+    var elBonus = STEM_EL[tToday.dayStem] === core.luckyEl ? 8 : 0;
+    var treat = clamp(Math.round(46 + relAdj + elBonus + (rng() * 2 - 1) * 9), 3, 99);
+    var toy = pickR(rng, PET_TOYS[sp]);
+    var nap = pickR(rng, PET_SPOTS[sp]);
+    return {
+      species: sp, speciesLabel: PET_SPECIES[sp], name: name, dateStr: ymdToStr(p),
+      pillarHanja: NG.STEMS[stem] + NG.BRANCHES[branch], pillarEn: pillarEn(stem, branch),
+      animal: BRANCH_ANIMAL[branch], elName: ELEMENT_NAMES[el],
+      roast: roast, ignore: ignore, relKey: relKey, relLabel: PET_REL_LABEL[relKey],
+      treat: treat, toy: toy, nap: nap,
+      receiptNo: 'PET-' + today.replace(/-/g, '') + '-' + hash4(seed),
+      dateKey: today, dateShort: datePillOf(today), dateLong: LONG_DATE(today), y: ymd.y
+    };
+  }
+
+  /* ---------------- mode 3 · Red Flag / Green Flag content ---------------- */
+  var FLAG_GREEN = {
+    Wood: [
+      'Spotting the fix before anyone else does — you’re the group’s quiet mechanic today.',
+      'Your ideas are sprouting. Water the good one before noon.',
+      'Patience looks good on you: you let people finish their sentence.',
+      'You grew past an old grudge and didn’t announce it. Respect.',
+      'Curiosity is your superpower today — ask the second question.',
+      'You’re the friend who brings snacks and a plan. Rare combo.'
+    ],
+    Fire: [
+      'Your laugh is contagious — use it as a negotiation tactic.',
+      'Big main-character energy that somehow still leaves room for others.',
+      'You hyped someone up and meant it. It showed.',
+      'Spontaneous plan, great results: today your “yes” is the right answer.',
+      'You’re glowing without trying. People will copy your jacket.',
+      'Courage is on your side: say the brave, simple sentence.'
+    ],
+    Earth: [
+      'You’re the calm one everyone’s calling for. Answer, but take your time.',
+      'A steady habit pays off today — the boring thing is now the winning thing.',
+      'Your taste is spot-on: the comfort food, the good chair, the right call.',
+      'Reliability is your love language and it’s being noticed.',
+      'You finish what you start, and you started the right thing.',
+      'Slow morning, solid afternoon. Your pace is the correct pace.'
+    ],
+    Metal: [
+      'Clean lines, clear answer. You’ll cut through today’s nonsense in one sentence.',
+      'Your standards just caught a huge mistake — quietly, like a pro.',
+      'Boundaries look great on you. Say the polite “no” without a footnote.',
+      'You’ll pick the right option fast and stop second-guessing.',
+      'A tidy inbox, a tidy head. Your polish is showing.',
+      'Fair, firm, and funny — your best combination today.'
+    ],
+    Water: [
+      'Your intuition is loud and correct today — trust the first feeling.',
+      'Deep listening is your superpower: people will open up in one minute.',
+      'Soft power wins: a kind message gets you further than a strong argument.',
+      'You’ll read the room and say exactly the thing that helps.',
+      'Creativity flows in quietly. Keep a notebook nearby.',
+      'Calm is contagious, and you’re the one spreading it.'
+    ]
+  };
+  var FLAG_RED = {
+    Wood: [
+      'You’ll try to fix a problem nobody asked you to fix. Again.',
+      'One “quick” text is about to become a 40-minute tab in your to-do list.',
+      'You’ve got big ideas and zero patience for step one.',
+      'Saying “I’m fine” while watering someone else’s garden.',
+      'Your “just checking in” is secretly a plot to grow into their weekend.',
+      'You’ll start three new things and call it self-improvement.'
+    ],
+    Fire: [
+      'One slow checkout line away from a public service announcement.',
+      'You replied “sounds good” to something you will absolutely not do.',
+      'Your inside voice is losing the race to your outside voice.',
+      'Drama comes at you today, and you’re just competitive enough to answer.',
+      'You’ll reheat yesterday’s argument for flavour.',
+      'Posting the rant is not the same as letting it go.'
+    ],
+    Earth: [
+      'Your stubbornness just collided with someone else’s plan.',
+      'You’ll redo the thing you already finished. Twice.',
+      'Comfort is calling, and it’s starting to look like procrastination.',
+      'You’ll eat your feelings and then wonder whose feelings they were.',
+      'You said “no rush” and meant “please hurry.”',
+      'The couch has convinced you that it’s a strategy.'
+    ],
+    Metal: [
+      'Your “honest feedback” is about to land on someone’s birthday.',
+      'You’ll edit the email six times and still send “per my last message.”',
+      'Perfectionism has entered the chat in full armour.',
+      'You’ll judge a person by their choice of lunch. Out loud.',
+      'The sharp remark is loaded. Put it down slowly.',
+      'You’re right, and you’re about to say it in the wrong tone.'
+    ],
+    Water: [
+      'You’ll read one text six different ways before lunch.',
+      'Your mood is copying everyone else’s. Close the tab on that.',
+      'You’ll go quiet when you feel off, then wonder why no one asked.',
+      'Nostalgia is calling the ex. Don’t answer.',
+      'You’ll drown a small problem in a very deep feeling.',
+      'A “mood” arrives at 3 PM and wants to drive the whole day.'
+    ]
+  };
+  var FLAG_WARN = [
+    'May contain unsolicited opinions and one very loud sigh.',
+    'Do not operate heavy decisions before 2 PM.',
+    'Side effects include overthinking a two-word text.',
+    'Contents under pressure. Open with snacks.',
+    'Your honesty may be sharper than advertised.',
+    'Keep away from group projects and 11 PM online shopping.',
+    'Flammable when asked “what’s wrong?”',
+    'May start a sentence with “No offense, but…”',
+    'Batteries not included. Energy level is your problem.',
+    'In case of drama, hydrate and mute the chat.',
+    'This product knows what you did. It’s fine. Sort of.',
+    'Refunds accepted only within 24 hours of overreacting.'
+  ];
+
+  function computeFlags(dateStr) {
+    var today = kstTodayStr();
+    var p = parseYmdInput(dateStr);
+    var core = NG.analyzeCore({ y: p.y, m: p.m, d: p.d }, null);
+    var ymd = ymdFromStr(today);
+    var tToday = NG.termPillars(ymd.y, ymd.m, ymd.d, null);
+    var elName = ELEMENT_NAMES[STEM_EL[tToday.dayStem]];
+    var relKo = branchRel(core.p.dayBranch, tToday.dayBranch);
+    var hy = branchHyeong(core.p.dayBranch, tToday.dayBranch);
+    var seed = 'cat-sage-flags-v1|' + ymdToStr(p) + '|' + today;
+    var rng = mulberry32(fnv1a(seed));
+    var greens = pickN(rng, FLAG_GREEN[elName], 3);
+    var reds = pickN(rng, FLAG_RED[elName], 3);
+    var warn = pickR(rng, FLAG_WARN);
+    var chaos = clamp(Math.round(30 + rng() * 55 + (relKo === '충' ? 14 : (hy ? 8 : (relKo === '육합' ? -8 : 0)))), 12, 99);
+    return {
+      greens: greens, reds: reds, warn: warn, chaos: chaos, elName: elName,
+      todayPillar: NG.STEMS[tToday.dayStem] + NG.BRANCHES[tToday.dayBranch] + ' · ' + pillarEn(tToday.dayStem, tToday.dayBranch),
+      relLabel: relKo === '충' ? 'Clash day' : (relKo === '육합' ? 'Harmony day' : (hy ? 'Friction day' : 'Clear day')),
+      receiptNo: 'CS-' + today.replace(/-/g, '') + '-' + String(1000 + (fnv1a(seed) % 9000)),
+      dateKey: today, dateShort: datePillOf(today), dateLong: LONG_DATE(today), y: ymd.y,
+      birth: ymdToStr(p)
+    };
+  }
+
+  /* ---------------- mode 4 · Roast My Crush / Friend content ---------------- */
+  var CRUSH_VIBES = {
+    crush: {
+      hi: ['Main-character slow burn with a great soundtrack', 'Two people laughing at the same bad joke — dangerous', 'A rom-com montage waiting for a budget'],
+      mid: ['Weekend plans and three unanswered texts — classic', 'A situationship with excellent banter', 'Crushing hard, communicating… moderately'],
+      low: ['One text away from a group-chat intervention', 'Love the tension. The calendar says no.', 'A mystery novel where you keep skipping to the end']
+    },
+    bestie: {
+      hi: ['One brain cell, shared custody', 'Knows your order and your trauma — dual threat', 'Chaotic brunch duo, award-winning'],
+      mid: ['Great for karaoke, risky for budgeting', 'Ride or die, except one of you is always late', 'Same jokes since day one, still funny'],
+      low: ['Best friends, worst influence on your sleep schedule', 'Loyal to the end, late to every dinner', 'You’re the adult in this friendship, and it shows']
+    },
+    partner: {
+      hi: ['Old married couple energy — even if you’re not', 'Gross. Delightful. Gross.', 'Same grocery list, one shared brain'],
+      mid: ['Love is real, so is the dishes debate', 'Great team, questionable road-trip playlist', 'You finish each other’s sentences and argue about it'],
+      low: ['Separate blankets, shared survival', 'A telenovela with good catering', 'You love each other and your calendars don’t']
+    },
+    coworker: {
+      hi: ['The only person who makes meetings survivable', 'Replies to your 3 AM Slack with “same”', 'An unspoken alliance against the spreadsheet'],
+      mid: ['Lovely at lunch, unpredictable in deadlines', 'Great for brainstorming, dangerous for side quests', 'Two people, one shared “quick question”'],
+      low: ['Lovely at lunch, dangerous in a deadline', 'Brains align, calendars don’t', 'You’re both on the same call and hearing different meetings']
+    }
+  };
+  var CRUSH_ROAST = {
+    crush: {
+      hi: ['You’ve rehearsed the text 14 times. Send the one without the voice memo.', 'They said “haha yeah” and you’ve planned the wedding venue. Breathe.', 'You’re both smiling at your phones. One of you should just say it.'],
+      mid: ['They take four hours to reply. You’ve checked their profile nine times. Be normal once today.', 'You call it “keeping it casual” — your browser history calls it research.', 'The group chat has seen the draft. None of them think it’s subtle.'],
+      low: ['Three “left on read”s and one “seen at 2 AM.” The Sage prescribes dignity and a hobby.', 'You laugh at their jokes before reading them. That’s not chemistry, that’s autopilot.', 'They’re just not that into your schedule. Book something real — or book a nap.']
+    },
+    bestie: {
+      hi: ['You two would get kicked out of a quiet library for laughing at nothing.', 'You share one brain cell and today it’s working overtime.', 'They know exactly which story to tell to ruin your poker face.'],
+      mid: ['You’ve been meaning to hang out for three months. Put it in the calendar, not the group chat.', 'You’d help them move. You’d also complain the whole time.', 'One of you brings the plan, the other brings “running late.”'],
+      low: ['You love them, but they treat your snacks like a community resource.', 'Best friends since forever — that’s also why they know where the buttons are.', 'You text “I miss you” at midnight and answer their reply at noon.']
+    },
+    partner: {
+      hi: ['You fight over the thermostat like it’s a national border, then split dessert.', 'They steal the blanket. You steal the last bite. True love.', 'You’ve had this same conversation since 2021. It’s your language now.'],
+      mid: ['One of you says “we should do something” and means “you plan it.”', 'Love is loading the dishwasher “correctly” while muttering.', 'You two are perfect in the group chat, slightly less so in traffic.'],
+      low: ['Your love languages are quality time and “I’ll get to it later.”', 'You’re both right. That’s the problem.', 'The Sage recommends a real date night and one honest chat, in that order.']
+    },
+    coworker: {
+      hi: ['Together you’d run the company. Separately, you can’t find the unmute button.', 'You two have a sixth sense for when the meeting could’ve been an email.', 'The dynamic duo of “quick sync” and “still talking 45 minutes later.”'],
+      mid: ['Great in a brainstorm, chaotic in a deadline.', 'You share a calendar and a healthy fear of the spreadsheet.', 'One of you asks the question everyone else was too polite to ask.'],
+      low: ['They’re lovely at lunch and a plot twist in the deadline.', 'Two people who “align” in very different directions.', 'The Sage says: put the boundaries in writing, and the snacks on the table.']
+    }
+  };
+  var CRUSH_DEFAULT_NAME = { crush: 'Your Crush', bestie: 'Bestie', partner: 'Your Partner', coworker: 'Coworker' };
+  var CRUSH_LABEL = { crush: 'Crush', bestie: 'Bestie', partner: 'Partner', coworker: 'Coworker' };
+
+  function computeCrush(aDateStr, bNameRaw, bDateStr, rel, today) {
+    var rk = CRUSH_LABEL[rel] ? rel : 'crush';
+    var pa = parseYmdInput(aDateStr), pb = parseYmdInput(bDateStr);
+    var coreA = NG.analyzeCore({ y: pa.y, m: pa.m, d: pa.d }, null);
+    var coreB = NG.analyzeCore({ y: pb.y, m: pb.m, d: pb.d }, null);
+    var aStem = coreA.p.dayStem, aBranch = coreA.p.dayBranch, bStem = coreB.p.dayStem, bBranch = coreB.p.dayBranch;
+    var el = elRelation(coreA.dmEl, coreB.dmEl);
+    var br = branchRel(aBranch, bBranch);
+    var bh = branchHyeong(aBranch, bBranch);
+    var brAdj = br === '육합' ? 16 : (br === '삼합' ? 12 : (br === '같음' ? 6 : (br === '충' ? -16 : (bh === '형' ? -8 : (bh === '자형' ? -6 : 0)))));
+    var brLabel = br === '육합' ? 'Harmony branch' : (br === '삼합' ? 'Trio branch' : (br === '충' ? 'Clash branch' : (br === '같음' ? 'Same branch' : (bh === '형' ? 'Friction branch' : (bh === '자형' ? 'Self-friction branch' : 'Clear branch')))));
+    var hap = stemIsHap(aStem, bStem);
+    var zA = zodiacOf(pa.m, pa.d), zB = zodiacOf(pb.m, pb.d);
+    var zAdj = zodiacElCompat(ZODIAC_X[zA.name].element, ZODIAC_X[zB.name].element);
+    var nameB = String(bNameRaw || '').trim().slice(0, 18) || CRUSH_DEFAULT_NAME[rk];
+    var seed = 'cat-sage-crush-v1|' + ymdToStr(pa) + '|' + ymdToStr(pb) + '|' + rk;
+    var rng = mulberry32(fnv1a(seed));
+    var jit = Math.round((rng() * 2 - 1) * 6);
+    var pct = clamp(Math.round(46 + el.adj + brAdj + (hap ? 8 : 0) + (aStem === bStem ? 2 : 0) + zAdj + jit), 18, 98);
+    var band = pct >= 72 ? 'hi' : (pct >= 50 ? 'mid' : 'low');
+    var argue = clamp(Math.round(100 - pct * 0.8 + (br === '충' ? 10 : 0) + ((el.key === 'over' || el.key === 'cut') ? 8 : 0) + Math.round((rng() * 2 - 1) * 5)), 5, 96);
+    var apology;
+    if (br === '충' || el.key === 'over') apology = pickR(rng, ['Nobody. It simmers for three days, then someone sends a meme.', 'Both of you — separately, at the same time, then never mention it.']);
+    else if (br === '육합' || hap) apology = pickR(rng, ['You both apologize at once and argue about who said it first.', nameB + ' — but only after you say it first.']);
+    else if (el.key === 'gives') apology = pickR(rng, ['You — you always fold first.', 'You, with a snack as a peace treaty.']);
+    else if (el.key === 'gets') apology = pickR(rng, [nameB + ' — eventually, after a dramatic pause.', nameB + ' — with a peace-offering snack.']);
+    else if (br === '삼합') apology = nameB + ' — but they’ll make it look like your idea.';
+    else apology = pickR(rng, ['Whoever’s pride blinks first. Usually you.', 'You — this time.']);
+    var vibe = pickR(rng, CRUSH_VIBES[rk][band]);
+    var roast = pickR(rng, CRUSH_ROAST[rk][band]);
+    var ymd = ymdFromStr(today);
+    return {
+      rel: rk, relLabel: CRUSH_LABEL[rk], nameB: nameB, pct: pct, band: band, argue: argue,
+      apology: apology, vibe: vibe, roast: roast,
+      aPillar: NG.STEMS[aStem] + NG.BRANCHES[aBranch] + ' · ' + pillarEn(aStem, aBranch),
+      bPillar: NG.STEMS[bStem] + NG.BRANCHES[bBranch] + ' · ' + pillarEn(bStem, bBranch),
+      aZodiac: zA.glyph + ' ' + zA.name, bZodiac: zB.glyph + ' ' + zB.name,
+      aEl: ELEMENT_NAMES[coreA.dmEl], bEl: ELEMENT_NAMES[coreB.dmEl],
+      note: el.label + ' · ' + brLabel,
+      aDate: ymdToStr(pa), bDate: ymdToStr(pb),
+      receiptNo: 'CR-' + today.replace(/-/g, '') + '-' + hash4(seed),
+      dateKey: today, dateShort: datePillOf(today), dateLong: LONG_DATE(today), y: ymd.y
+    };
+  }
+
+  function LONG_DATE(dateStr) {
+    var p = ymdFromStr(dateStr);
+    var wd = WD_LONG[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
+    return wd + ', ' + MON_LONG[p.m - 1] + ' ' + p.d + ', ' + p.y;
+  }
+
+  /* ---------------- bonus state + meta ---------------- */
+  var bonusInputs = {
+    battleDate: null,
+    pet: { species: 'cat', name: 'Mochi', date: '2024-06-01' },
+    flagsDate: null,
+    crush: { aDate: null, nameB: '', dateB: '1999-05-21', rel: 'crush' }
+  };
+  var BONUS_META = {
+    battle: { pill: '⚔️ Battle', title: '⚔️ K-Saju vs Zodiac Battle', sub: 'Your Four Pillars score vs your Western sign score — today. The cat judges both.', file: 'cat-sage-battle.png', toast: 'Battle card saved — 1080×1350 PNG 📸' },
+    pet: { pill: '🐾 Pet', title: '🐾 Pet Saju', sub: 'Your cat, dog (or mysterious other) has a day pillar too. Get the roast, the ignoring report and the treat odds.', file: 'cat-sage-pet.png', toast: 'Pet receipt saved — 1080×1350 PNG 📸' },
+    flags: { pill: '🚩 Flags', title: '🚩 Today’s Red Flag / Green Flag', sub: 'A daily receipt: 3 green flags working for you, 3 red flags to watch, one warning label and a chaos score.', file: 'cat-sage-flags.png', toast: 'Flag receipt saved — 1080×1350 PNG 📸' },
+    crush: { pill: '💥 Crush', title: '💥 Roast My Crush / Friend', sub: 'Two day pillars, two star signs, one brutally honest compatibility receipt.', file: 'cat-sage-crush.png', toast: 'Compatibility receipt saved — 1080×1350 PNG 📸' }
+  };
+  function bonusAdHtml() {
+    return adSlotHtml('adSlotBonus', 'ad-320x100', '🍜', 'Seoul street-food kit', '10-minute tteokbokki · first box 30% off');
+  }
+  function bonusFootHtml(line) {
+    return '<p class="r-foot">For cultural &amp; entertainment purposes only. Free viral mini-mode · 100% local · 0 external requests.<br>' + esc(line) + '</p>';
+  }
+  function bonusDlHtml(mode, id) {
+    return '<div class="dl-wrap"><button type="button" class="btn-dl" id="' + id + '" data-dl="' + mode + '">📸 Download Share Card (1080×1350 PNG) <span class="arrow">↓</span></button></div>';
+  }
+  function bonusChipsHtml() {
+    return '<section class="viral-chips" id="viralChips" aria-label="Viral mini-modes">'
+      + '<span class="vc-lab">🔥 Viral Mini-Modes (4 FREE)</span>'
+      + '<button type="button" data-bonus-mode="battle">⚔️ Battle</button>'
+      + '<button type="button" data-bonus-mode="pet">🐾 Pet</button>'
+      + '<button type="button" data-bonus-mode="flags">🚩 Flags</button>'
+      + '<button type="button" data-bonus-mode="crush">💥 Crush</button>'
+      + '</section>';
+  }
+
+  /* ---------------- bonus forms ---------------- */
+  function bonusFormHtml(mode) {
+    if (mode === 'battle') {
+      return '<div class="mini-form" id="btForm">'
+        + '<div class="mf-field"><label class="mf-lab" for="btDate">Your birthday</label>'
+        + '<input class="mf-date" id="btDate" type="date" min="1940-01-01" max="2026-12-31" value="' + esc(bonusInputs.battleDate) + '"></div>'
+        + '<div class="mf-err" id="btErr" role="alert" hidden></div>'
+        + '<button type="button" class="btn-run" id="btRun">⚔️ Run the battle</button></div>';
+    }
+    if (mode === 'pet') {
+      return '<div class="mini-form" id="petForm">'
+        + '<div class="mf-field"><span class="mf-lab">Pet type</span>'
+        + '<div class="mf-seg" id="petSpecies" role="group" aria-label="Pet type">'
+        + '<button type="button" data-sp="cat" class="' + (bonusInputs.pet.species === 'cat' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.pet.species === 'cat') + '">🐱 Cat</button>'
+        + '<button type="button" data-sp="dog" class="' + (bonusInputs.pet.species === 'dog' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.pet.species === 'dog') + '">🐶 Dog</button>'
+        + '<button type="button" data-sp="other" class="' + (bonusInputs.pet.species === 'other' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.pet.species === 'other') + '">🐾 Other</button>'
+        + '</div></div>'
+        + '<div class="mf-field"><label class="mf-lab" for="petName">Name (optional)</label>'
+        + '<input class="mf-input" id="petName" type="text" maxlength="18" placeholder="Mochi" value="' + esc(bonusInputs.pet.name) + '" autocomplete="off"></div>'
+        + '<div class="mf-field"><label class="mf-lab" for="petDate">Birthday or gotcha day</label>'
+        + '<input class="mf-date" id="petDate" type="date" min="1980-01-01" max="2026-12-31" value="' + esc(bonusInputs.pet.date) + '"></div>'
+        + '<div class="mf-err" id="petErr" role="alert" hidden></div>'
+        + '<button type="button" class="btn-run" id="petRun">🐾 Read my pet’s chart</button></div>';
+    }
+    if (mode === 'flags') {
+      return '<div class="mini-form" id="fgForm">'
+        + '<div class="mf-field"><label class="mf-lab" for="fgDate">Your birthday</label>'
+        + '<input class="mf-date" id="fgDate" type="date" min="1940-01-01" max="2026-12-31" value="' + esc(bonusInputs.flagsDate) + '"></div>'
+        + '<div class="mf-err" id="fgErr" role="alert" hidden></div>'
+        + '<button type="button" class="btn-run" id="fgRun">🚩 Issue today’s receipt</button></div>';
+    }
+    return '<div class="mini-form" id="crForm">'
+      + '<div class="mf-field"><label class="mf-lab" for="crDateA">You · birthday</label>'
+      + '<input class="mf-date" id="crDateA" type="date" min="1940-01-01" max="2026-12-31" value="' + esc(bonusInputs.crush.aDate) + '"></div>'
+      + '<div class="mf-field"><label class="mf-lab" for="crNameB">Their name (optional)</label>'
+      + '<input class="mf-input" id="crNameB" type="text" maxlength="18" placeholder="e.g. Alex" value="' + esc(bonusInputs.crush.nameB) + '" autocomplete="off"></div>'
+      + '<div class="mf-field"><label class="mf-lab" for="crDateB">Their birthday</label>'
+      + '<input class="mf-date" id="crDateB" type="date" min="1940-01-01" max="2026-12-31" value="' + esc(bonusInputs.crush.dateB) + '"></div>'
+      + '<div class="mf-field"><span class="mf-lab">Relationship</span>'
+      + '<div class="mf-seg" id="crRel" role="group" aria-label="Relationship">'
+      + '<button type="button" data-rel="crush" class="' + (bonusInputs.crush.rel === 'crush' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.crush.rel === 'crush') + '">💘 Crush</button>'
+      + '<button type="button" data-rel="bestie" class="' + (bonusInputs.crush.rel === 'bestie' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.crush.rel === 'bestie') + '">🫶 Bestie</button>'
+      + '<button type="button" data-rel="partner" class="' + (bonusInputs.crush.rel === 'partner' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.crush.rel === 'partner') + '">💞 Partner</button>'
+      + '<button type="button" data-rel="coworker" class="' + (bonusInputs.crush.rel === 'coworker' ? 'on' : '') + '" aria-pressed="' + (bonusInputs.crush.rel === 'coworker') + '">💼 Coworker</button>'
+      + '</div></div>'
+      + '<div class="mf-err" id="crErr" role="alert" hidden></div>'
+      + '<button type="button" class="btn-run" id="crRun">💥 Roast us</button></div>';
+  }
+
+  /* ---------------- bonus result HTML ---------------- */
+  function battleResultHtml(d) {
+    var side = state.bonusSide;
+    var html = '<div class="bres" id="btResult" data-bonus-result="battle">';
+    html += '<div class="vs-board">'
+      + '<div class="vs-side east">'
+      + '<div class="vs-lab">EAST · K-SAJU</div>'
+      + '<div class="vs-score" id="btKScore">' + d.kScore + '<small> /100</small></div>'
+      + '<div class="vs-name">' + esc(d.kPillarHanja + ' · ' + d.kPillarEn) + '</div>'
+      + '<div class="vs-sub">' + esc(d.kEnergy) + ' · ' + esc(d.kGrade) + '</div>'
+      + '</div>'
+      + '<div class="vs-mid"><div class="vs-badge">VS</div><div class="vs-gap">GAP<br>' + d.gap + '</div></div>'
+      + '<div class="vs-side west">'
+      + '<div class="vs-lab">WEST · ZODIAC</div>'
+      + '<div class="vs-score" id="btZScore">' + d.zScore + '<small> /100</small></div>'
+      + '<div class="vs-name">' + d.zGlyph + ' ' + esc(d.zName) + '</div>'
+      + '<div class="vs-sub">' + esc(d.zElement) + ' sign · ' + esc(d.zGrade) + '</div>'
+      + '</div>'
+      + '</div>';
+    html += '<div class="verdict-badge ' + d.tier + '">'
+      + '<div class="vb-big" id="btBag">' + esc(d.badge) + '</div>'
+      + '<div class="vb-sub" id="btBagSub">' + esc(d.badgeSub) + ' · gap ' + d.gap + ' pts</div>'
+      + '</div>';
+    html += '<div class="judge"><div class="j-lab">🐾 The Sage judges</div><p id="btJudge">“' + esc(d.judge) + '”</p></div>';
+    html += '<div class="side-pick">'
+      + '<button type="button" data-side="ksaju" id="btSideK" class="' + (side === 'ksaju' ? 'on' : '') + '" aria-pressed="' + (side === 'ksaju') + '">🀄 Team K-Saju</button>'
+      + '<button type="button" data-side="zodiac" id="btSideZ" class="' + (side === 'zodiac' ? 'on' : '') + '" aria-pressed="' + (side === 'zodiac') + '">✨ Team Zodiac</button>'
+      + '</div>';
+    if (side) html += '<div class="side-note" id="btSideNote">' + esc(battleSideNote(side)) + '</div>';
+    html += bonusDlHtml('battle', 'btDl');
+    html += bonusAdHtml();
+    html += bonusFootHtml('K-Saju vs Zodiac Battle · ' + d.dateLong + ' · your chart ' + d.birth);
+    html += '</div>';
+    return html;
+  }
+
+  function petResultHtml(d) {
+    var html = '<div class="bres" id="petResult" data-bonus-result="pet">';
+    html += '<div class="receipt">'
+      + '<div class="rc-top">✦ CAT SAGE · PET SAJU RECEIPT ✦</div>'
+      + '<div class="rc-meta"><span id="petMeta">' + esc(d.name + ' · ' + d.speciesLabel) + '</span><span id="petMetaDate">' + esc(ymdDots(d.dateStr)) + '</span></div>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="rc-lab">DAY PILLAR</div>'
+      + '<div class="rc-title" id="petPillar">' + esc(d.pillarHanja + ' · ' + d.pillarEn) + '</div>'
+      + '<div class="rc-pillrow"><span class="bd-pillar" id="petAnimal">' + esc(d.animal + ' · ' + d.elName + ' day') + '</span>'
+      + '<span class="zchip" id="petRel">' + esc(d.relLabel) + '</span></div>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="rc-lab coral">PERSONALITY ROAST</div>'
+      + '<p class="rc-quote" id="petRoast">“' + esc(d.roast) + '”</p>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="rc-lab">WHY THEY IGNORE YOU TODAY</div>'
+      + '<p class="rc-text" id="petIgnore">' + esc(d.ignore) + '</p>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="rc-treat"><div><div class="rc-lab">TREAT PROBABILITY</div><div class="rc-small" id="petReason">' + esc(d.relLabel) + '</div></div>'
+      + '<div class="rc-treat-num" id="petTreat">' + d.treat + '<small>%</small></div></div>'
+      + '<div class="rc-bar"><i id="petTreatBar" style="width:' + d.treat + '%"></i></div>'
+      + '<div class="rc-grid">'
+      + '<div class="rc-cell"><div class="rc-lab">LUCKY TOY</div><div class="rc-cellv" id="petToy">' + esc(d.toy) + '</div></div>'
+      + '<div class="rc-cell"><div class="rc-lab">LUCKY NAP SPOT</div><div class="rc-cellv" id="petNap">' + esc(d.nap) + '</div></div>'
+      + '</div>'
+      + '<div class="barcode"></div>'
+      + '<div class="rc-no" id="petNo">RECEIPT NO. ' + esc(d.receiptNo) + '</div>'
+      + '</div>';
+    html += bonusDlHtml('pet', 'petDl');
+    html += bonusAdHtml();
+    html += bonusFootHtml('Pet Saju · ' + d.name + ' (' + d.speciesLabel + ') · ' + d.pillarHanja + ' ' + d.pillarEn + ' day · ' + d.dateLong);
+    html += '</div>';
+    return html;
+  }
+
+  function flagsResultHtml(d) {
+    var html = '<div class="bres" id="fgResult" data-bonus-result="flags">';
+    html += '<div class="receipt">'
+      + '<div class="rc-top">✦ TODAY’S RED FLAG / GREEN FLAG ✦</div>'
+      + '<div class="rc-meta"><span id="fgMetaDay">' + esc(d.dateShort) + '</span><span id="fgMetaPillar">' + esc(d.todayPillar) + ' day</span></div>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="rc-lab teal">🟢 3 GREEN FLAGS · what works today</div>'
+      + '<ol class="flag-list green" id="fgGreens">';
+    d.greens.forEach(function (g, i) {
+      html += '<li><span class="fl-num">' + (i + 1) + '</span><p>' + esc(g) + '</p></li>';
+    });
+    html += '</ol><div class="rc-dash"></div>'
+      + '<div class="rc-lab coral">🚩 3 RED FLAGS · handle with care</div>'
+      + '<ol class="flag-list red" id="fgReds">';
+    d.reds.forEach(function (r, i) {
+      html += '<li><span class="fl-num">' + (i + 1) + '</span><p>' + esc(r) + '</p></li>';
+    });
+    html += '</ol><div class="rc-dash"></div>'
+      + '<div class="warn-box" id="fgWarnBox"><span class="warn-tag">⚠ WARNING LABEL</span><p id="fgWarn">' + esc(d.warn) + '</p></div>'
+      + '<div class="chaos-row"><div><div class="rc-lab">TOTAL CHAOS SCORE</div><div class="rc-small">measured in questionable decisions</div></div>'
+      + '<div class="chaos-num" id="fgChaos">' + d.chaos + '<small>/100</small></div></div>'
+      + '<div class="barcode"></div>'
+      + '<div class="rc-no" id="fgNo">RECEIPT NO. ' + esc(d.receiptNo) + '</div>'
+      + '</div>';
+    html += bonusDlHtml('flags', 'fgDl');
+    html += bonusAdHtml();
+    html += bonusFootHtml('Today’s Red Flag / Green Flag · ' + d.dateLong + ' · ' + d.elName + ' day · your chart ' + d.birth);
+    html += '</div>';
+    return html;
+  }
+
+  function crushResultHtml(d) {
+    var html = '<div class="bres" id="crResult" data-bonus-result="crush">';
+    html += '<div class="receipt">'
+      + '<div class="rc-top">✦ COMPATIBILITY RECEIPT · ROAST MY ' + esc(d.relLabel.toUpperCase()) + ' ✦</div>'
+      + '<div class="rc-meta"><span id="crMetaRel">' + esc(d.relLabel.toUpperCase()) + '</span><span id="crMetaDate">' + esc(d.dateShort) + '</span></div>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="cmp-duo">'
+      + '<div class="cmp-person"><div class="cmp-lab">YOU</div><div class="cmp-pillar" id="crPillarA">' + esc(d.aPillar) + '</div><div class="cmp-zod" id="crZodA">' + esc(d.aZodiac) + '</div></div>'
+      + '<div class="cmp-vs" aria-hidden="true">💥</div>'
+      + '<div class="cmp-person"><div class="cmp-lab" id="crResNameB">' + esc(d.nameB) + '</div><div class="cmp-pillar" id="crPillarB">' + esc(d.bPillar) + '</div><div class="cmp-zod" id="crZodB">' + esc(d.bZodiac) + '</div></div>'
+      + '</div>'
+      + '<div class="cmp-score-row">'
+      + '<div class="match-stamp" id="crStamp"><div class="ms-lab">COMPATIBILITY</div><div class="ms-num" id="crPct">' + d.pct + '<small>%</small></div></div>'
+      + '<div class="cmp-bars">'
+      + '<div class="cbar-lab"><span>CHANCE OF ARGUING ON A TRIP</span><b id="crArgue">' + d.argue + '%</b></div>'
+      + '<div class="rc-bar"><i id="crArgueBar" style="width:' + d.argue + '%;background:var(--coral)"></i></div>'
+      + '<div class="cmp-note" id="crNote">' + esc(d.note) + '</div>'
+      + '</div></div>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="cmp-row"><div class="rc-lab">WHO APOLOGIZES FIRST</div><p class="cmp-val" id="crApology">' + esc(d.apology) + '</p></div>'
+      + '<div class="cmp-row"><div class="rc-lab">SHARED VIBE</div><p class="cmp-vibe" id="crVibe">' + esc(d.vibe) + '</p></div>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="rc-lab coral">THE ROAST</div>'
+      + '<p class="rc-quote" id="crRoast">“' + esc(d.roast) + '”</p>'
+      + '<div class="rc-dash"></div>'
+      + '<div class="barcode"></div>'
+      + '<div class="rc-no" id="crNo">RECEIPT NO. ' + esc(d.receiptNo) + '</div>'
+      + '</div>';
+    html += bonusDlHtml('crush', 'crDl');
+    html += bonusAdHtml();
+    html += bonusFootHtml('Roast My ' + d.relLabel + ' · ' + d.nameB + ' · ' + d.dateLong + ' · ' + d.note);
+    html += '</div>';
+    return html;
+  }
+
+  function bonusResultHtml(mode, d) {
+    if (mode === 'battle') return battleResultHtml(d);
+    if (mode === 'pet') return petResultHtml(d);
+    if (mode === 'flags') return flagsResultHtml(d);
+    return crushResultHtml(d);
+  }
+
+  /* ---------------- bonus render + run ---------------- */
+  function renderBonus() {
+    var mode = state.bonusMode;
+    if (!bonusInputs.battleDate) bonusInputs.battleDate = ymdToStr(defaultBirthYmd());
+    if (!bonusInputs.flagsDate) bonusInputs.flagsDate = ymdToStr(defaultBirthYmd());
+    if (!bonusInputs.crush.aDate) bonusInputs.crush.aDate = ymdToStr(defaultBirthYmd());
+
+    var chips = $('modeChips').querySelectorAll('button[data-bonus-mode]');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-bonus-mode') === mode;
+      chips[i].classList.toggle('on', on);
+      chips[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    $('bonusModePill').textContent = BONUS_META[mode].pill;
+
+    var html = '<div class="bonus-body">'
+      + '<div class="bonus-head"><div class="bonus-kicker">🔥 Viral Mini-Mode · Free</div>'
+      + '<h1 class="bonus-title" id="bonusTitle">' + BONUS_META[mode].title + '</h1>'
+      + '<p class="bonus-sub">' + BONUS_META[mode].sub + '</p></div>'
+      + bonusFormHtml(mode)
+      + '<div id="bonusResult"></div>'
+      + '</div>';
+    $('bonusBody').innerHTML = html;
+    runBonus();
+  }
+
+  function readBonusInputs(mode) {
+    if (mode === 'battle') {
+      bonusInputs.battleDate = $('btDate').value;
+    } else if (mode === 'pet') {
+      bonusInputs.pet.name = $('petName').value;
+      bonusInputs.pet.date = $('petDate').value;
+    } else if (mode === 'flags') {
+      bonusInputs.flagsDate = $('fgDate').value;
+    } else {
+      bonusInputs.crush.aDate = $('crDateA').value;
+      bonusInputs.crush.nameB = $('crNameB').value;
+      bonusInputs.crush.dateB = $('crDateB').value;
+    }
+  }
+
+  function runBonus() {
+    var mode = state.bonusMode;
+    readBonusInputs(mode);
+    var errEl = $(mode === 'battle' ? 'btErr' : (mode === 'pet' ? 'petErr' : (mode === 'flags' ? 'fgErr' : 'crErr')));
+    var err = null;
+    var data = null;
+    var today = kstTodayStr();
+    if (mode === 'battle') {
+      if (!parseYmdInput(bonusInputs.battleDate)) err = 'Pick a valid birthday (1940–2026).';
+      else data = computeBattle(bonusInputs.battleDate);
+    } else if (mode === 'pet') {
+      var pname = String(bonusInputs.pet.name || '').trim().slice(0, 18) || 'Mochi';
+      if (!parseYmdInput(bonusInputs.pet.date)) err = 'Pick your pet’s birthday or gotcha day (1980–2026).';
+      else data = computePet(bonusInputs.pet.species, pname, bonusInputs.pet.date, today);
+    } else if (mode === 'flags') {
+      if (!parseYmdInput(bonusInputs.flagsDate)) err = 'Pick a valid birthday (1940–2026).';
+      else data = computeFlags(bonusInputs.flagsDate);
+    } else {
+      if (!parseYmdInput(bonusInputs.crush.aDate)) err = 'Pick your birthday (1940–2026).';
+      else if (!parseYmdInput(bonusInputs.crush.dateB)) err = 'Pick their birthday (1940–2026).';
+      else data = computeCrush(bonusInputs.crush.aDate, bonusInputs.crush.nameB, bonusInputs.crush.dateB, bonusInputs.crush.rel, today);
+    }
+    if (errEl) {
+      if (err) { errEl.textContent = err; errEl.hidden = false; } else { errEl.hidden = true; errEl.textContent = ''; }
+    }
+    if (err) return;
+    state.bonusData = data;
+    var box = $('bonusResult');
+    box.innerHTML = bonusResultHtml(mode, data);
+    hydrateAssets(box);
+  }
+
+  function setBonusSeg(onId, attr, val) {
+    var root = $(onId);
+    if (!root) return;
+    var btns = root.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute(attr) === val;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function goBonus(mode) {
+    state.bonusMode = (mode === 'pet' || mode === 'flags' || mode === 'crush') ? mode : 'battle';
+    state.bonusData = null;
+    renderBonus();
+    showView('bonus');
+  }
+
+  /* ---------------- bonus share cards (canvas 1080 × 1350) ---------------- */
+  var CARD_C = {
+    INK: '#1E1A17', PAPER: '#FAF3E7', WHITE: '#FFFDF8', CORAL: '#E85843', CORAL_DEEP: '#C33F2C',
+    GOLD: '#F2B705', GOLD_SOFT: '#FFF0C2', GOLD_LINE: '#E3BE58', GOLD_INK: '#6B4D00',
+    MUTED: '#8C7D70', INK2: '#4B423B', TEAL: '#3E7C78', TEAL_SOFT: '#DCEFEA', CORAL_SOFT: '#FFE5DC', LINE: '#E7D6C0'
+  };
+
+  function drawBonusBase(ctx, dateShort, year) {
+    var W = 1080, H = 1350, P = 56, C = CARD_C;
+    ctx.fillStyle = C.PAPER; ctx.fillRect(0, 0, W, H);
+    var g1 = ctx.createRadialGradient(W, 0, 10, W, 0, 640);
+    g1.addColorStop(0, 'rgba(255,221,182,.95)'); g1.addColorStop(1, 'rgba(255,221,182,0)');
+    ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+    var g2 = ctx.createRadialGradient(0, H, 10, 0, H, 640);
+    g2.addColorStop(0, 'rgba(255,230,206,.95)'); g2.addColorStop(1, 'rgba(255,230,206,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+    for (var yy = 24; yy < H; yy += 38) {
+      var a = yy < 330 ? 0.11 * (1 - yy / 330) : (yy > 1030 ? 0.09 * ((yy - 1030) / 320) : 0);
+      if (a <= 0.006) continue;
+      for (var xx = 24 + ((Math.floor(yy / 38) % 2) ? 19 : 0); xx < W; xx += 38) {
+        ctx.fillStyle = 'rgba(232,88,67,' + a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(xx, yy, 2.1, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.fillStyle = 'rgba(255,231,191,.85)'; circlePath(ctx, 980, 70, 290); ctx.fill();
+    ctx.save(); ctx.strokeStyle = 'rgba(232,88,67,.32)'; ctx.lineWidth = 4; ctx.setLineDash([18, 18]);
+    circlePath(ctx, 966, 96, 200); ctx.stroke(); ctx.restore();
+    sparkle(ctx, 621, 71, 17, C.GOLD);
+    sparkle(ctx, 663, 107, 9, C.CORAL);
+
+    var ax = P + 46, ay = 44 + 46, ar = 46;
+    ctx.fillStyle = C.INK; circlePath(ctx, ax + 5, ay + 5, ar); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = C.GOLD_SOFT; ctx.fillRect(ax - ar, ay - ar, ar * 2, ar * 2);
+    if (imgHead.naturalWidth) ctx.drawImage(imgHead, ax - ar, ay - ar, ar * 2, ar * 2);
+    ctx.restore();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; circlePath(ctx, ax, ay, ar); ctx.stroke();
+
+    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.fillStyle = C.INK; setFont(ctx, 900, 54, SERIF); ctx.fillText('Cat Sage', P + 92 + 18, 94);
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.6); ctx.fillStyle = C.MUTED;
+    ctx.fillText('DAILY K-SAJU · VIRAL MINI-MODE', P + 92 + 18, 124); setLS(ctx, 0);
+
+    var dateTxt = '☀ ' + dateShort + ' · ' + year;
+    setFont(ctx, 700, 18, MONO); setLS(ctx, 1.5);
+    var tw = ctx.measureText(dateTxt).width;
+    var pw = Math.ceil(tw) + 46, ph = 56, px = W - P - pw, py = 62;
+    ctx.fillStyle = C.INK; rr(ctx, px + 4, py + 4, pw, ph, 28); ctx.fill();
+    ctx.fillStyle = C.WHITE; rr(ctx, px, py, pw, ph, 28); ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = C.INK; ctx.stroke();
+    ctx.fillStyle = C.INK; ctx.textAlign = 'center'; ctx.fillText(dateTxt, px + pw / 2, py + 36);
+    ctx.textAlign = 'left'; setLS(ctx, 0);
+
+    /* footer */
+    try { ctx.setLineDash([]); } catch (e) { /* ignore */ }
+    ctx.fillStyle = C.INK; ctx.fillRect(0, 1192, W, H - 1192);
+    setFont(ctx, 900, 37, SERIF); ctx.fillStyle = C.PAPER;
+    var footA = 'Your day, read by a ';
+    ctx.fillText(footA, 56, 1258);
+    var footAW = ctx.measureText(footA).width;
+    setFont(ctx, 900, 37, SERIF, true); ctx.fillStyle = C.GOLD;
+    ctx.fillText('cat.', 56 + footAW, 1258);
+    setFont(ctx, 700, 12.5, MONO); setLS(ctx, 1.2); ctx.fillStyle = 'rgba(250,243,231,.72)';
+    ctx.fillText('CAT SAGE · FREE VIRAL MINI-MODE · NO SIGNUP', 56, 1300); setLS(ctx, 0);
+    ctx.textAlign = 'right';
+    setFont(ctx, 700, 16, MONO); ctx.fillStyle = C.PAPER;
+    ctx.fillText('Free → Cat Sage', 1024, 1246);
+    setFont(ctx, 400, 12, MONO); setLS(ctx, 0.5); ctx.fillStyle = 'rgba(250,243,231,.62)';
+    ctx.fillText('#CatSage #DailyKSaju #KoreanSaju', 1024, 1276); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+  }
+
+  function cardTag(ctx, x, y, text, bg, border, color, shadow) {
+    var C = CARD_C;
+    setFont(ctx, 700, 17, MONO); setLS(ctx, 1.2);
+    var w = Math.ceil(ctx.measureText(text).width) + 44;
+    var h = 50;
+    if (shadow) { ctx.fillStyle = C.INK; rr(ctx, x + 3, y + 3, w, h, 25); ctx.fill(); }
+    ctx.fillStyle = bg; rr(ctx, x, y, w, h, 25); ctx.fill();
+    ctx.lineWidth = 2.5; ctx.strokeStyle = border; ctx.stroke();
+    ctx.fillStyle = color; ctx.fillText(text, x + 22, y + 33);
+    setLS(ctx, 0);
+    return w;
+  }
+
+  function cardDashed(ctx, x1, y, x2) {
+    ctx.save(); ctx.strokeStyle = CARD_C.LINE; ctx.lineWidth = 3; ctx.setLineDash([10, 10]);
+    ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); ctx.restore();
+  }
+
+  function receiptShape(ctx, x, y, w, h, tooth) {
+    var n = Math.max(20, Math.floor(w / tooth));
+    var step = w / n;
+    ctx.beginPath();
+    ctx.moveTo(x, y + tooth);
+    for (var i = 0; i < n; i++) {
+      var x0 = x + i * step;
+      ctx.lineTo(x0 + step / 2, y);
+      ctx.lineTo(x0 + step, y + tooth);
+    }
+    ctx.lineTo(x + w, y + h - tooth);
+    for (var j = n - 1; j >= 0; j--) {
+      var a0 = x + (j + 1) * step;
+      ctx.lineTo(a0 - step / 2, y + h);
+      ctx.lineTo(a0 - step, y + h - tooth);
+    }
+    ctx.closePath();
+  }
+
+  function drawReceiptPaper(ctx) {
+    var C = CARD_C;
+    var x = 86, y = 166, w = 908, h = 1002;
+    ctx.fillStyle = C.INK; receiptShape(ctx, x + 8, y + 8, w, h, 18); ctx.fill();
+    ctx.fillStyle = C.WHITE; receiptShape(ctx, x, y, w, h, 18); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; ctx.lineJoin = 'round'; ctx.stroke();
+    return { x: x, y: y, w: w, h: h, left: x + 58, right: x + w - 58, inner: w - 116, top: y + 40 };
+  }
+
+  function drawWrappedLines(ctx, text, x, y, maxW, font, lineH, maxLines, color, align) {
+    ctx.save(); ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left';
+    var lines = wrapText(ctx, text, maxW);
+    if (maxLines && lines.length > maxLines) lines = lines.slice(0, maxLines);
+    for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], x, y + i * lineH);
+    ctx.restore();
+    return lines.length;
+  }
+
+  function drawBarcode(ctx, x, y, w, h, seedStr) {
+    var C = CARD_C;
+    ctx.fillStyle = C.INK;
+    var rng = mulberry32(fnv1a(seedStr || 'barcode'));
+    var cx = x;
+    while (cx < x + w) {
+      var bw = 2 + Math.floor(rng() * 5);
+      var gap = 2 + Math.floor(rng() * 4);
+      if (cx + bw > x + w) bw = x + w - cx;
+      ctx.fillRect(cx, y, bw, h);
+      cx += bw + gap;
+    }
+  }
+
+  function drawBattleCard(d) {
+    var C = CARD_C, W = 1080;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = 1350;
+    var ctx = cv.getContext('2d');
+    drawBonusBase(ctx, d.dateShort, d.y);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    var w1 = cardTag(ctx, 56, 166, '⚔️ K-SAJU vs ZODIAC BATTLE', C.GOLD_SOFT, C.GOLD_LINE, C.GOLD_INK, false);
+    cardTag(ctx, 56 + w1 + 12, 166, 'DAY SCORE · ' + d.gap + ' PT GAP', C.WHITE, C.INK, C.INK, false);
+
+    /* two score panels */
+    var py = 244, ph = 336, pw = 448;
+    var panels = [
+      { x: 56, bg: C.GOLD_SOFT, lab: 'EAST · K-SAJU', score: d.kScore, name: d.kPillarHanja + ' · ' + d.kPillarEn, sub: d.kEnergy + ' · ' + d.kGrade },
+      { x: 576, bg: C.TEAL_SOFT, lab: 'WEST · ZODIAC', score: d.zScore, name: d.zGlyph + ' ' + d.zName, sub: d.zElement + ' sign · ' + d.zGrade }
+    ];
+    for (var i = 0; i < panels.length; i++) {
+      var q = panels[i];
+      ctx.fillStyle = C.INK; rr(ctx, q.x + 8, py + 8, pw, ph, 36); ctx.fill();
+      ctx.fillStyle = q.bg; rr(ctx, q.x, py, pw, ph, 36); ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = C.INK; ctx.stroke();
+      ctx.textAlign = 'center';
+      setFont(ctx, 700, 17, MONO); setLS(ctx, 1.6); ctx.fillStyle = C.INK2;
+      ctx.fillText(q.lab, q.x + pw / 2, py + 52); setLS(ctx, 0);
+      setFont(ctx, 900, 148, SERIF); ctx.fillStyle = C.INK;
+      var sw = ctx.measureText(String(q.score)).width;
+      ctx.textAlign = 'left';
+      var sx = q.x + (pw - sw) / 2 - 14;
+      ctx.fillText(String(q.score), sx, py + 208);
+      setFont(ctx, 700, 20, MONO); ctx.fillStyle = C.MUTED;
+      ctx.fillText('/100', sx + sw + 6, py + 206);
+      ctx.textAlign = 'center';
+      setFont(ctx, 850, 30, SERIF); ctx.fillStyle = C.INK;
+      var plain = wrapText(ctx, q.name, pw - 56);
+      ctx.fillText(plain[0] || q.name, q.x + pw / 2, py + 264);
+      setFont(ctx, 650, 19, SANS); ctx.fillStyle = C.INK2;
+      ctx.fillText(q.sub, q.x + pw / 2, py + 302);
+    }
+    /* VS badge */
+    ctx.save(); ctx.translate(540, py + ph / 2);
+    ctx.fillStyle = C.INK; circlePath(ctx, 5, 5, 54); ctx.fill();
+    ctx.fillStyle = C.GOLD; circlePath(ctx, 0, 0, 54); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; circlePath(ctx, 0, 0, 54); ctx.stroke();
+    ctx.fillStyle = C.INK; ctx.textAlign = 'center'; setFont(ctx, 900, 34, SERIF);
+    ctx.fillText('VS', 0, 12); ctx.restore();
+
+    /* verdict badge */
+    var by = 620, bh = 132, bx = 90, bw = 900;
+    var bg = d.tier === 'agree' ? C.TEAL_SOFT : (d.tier === 'mild' ? C.GOLD_SOFT : C.CORAL);
+    var fg = d.tier === 'war' ? '#FFFFFF' : C.INK;
+    ctx.fillStyle = C.INK; rr(ctx, bx + 8, by + 8, bw, bh, 30); ctx.fill();
+    ctx.fillStyle = bg; rr(ctx, bx, by, bw, bh, 30); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.fillStyle = fg;
+    var bSize = 46;
+    setFont(ctx, 900, bSize, SERIF);
+    while (ctx.measureText(d.badge).width > bw - 60 && bSize > 28) { bSize -= 2; setFont(ctx, 900, bSize, SERIF); }
+    ctx.fillText(d.badge, 540, by + 64);
+    setFont(ctx, 700, 17, MONO); setLS(ctx, 1.4);
+    ctx.fillStyle = d.tier === 'war' ? 'rgba(255,253,248,.86)' : C.INK2;
+    ctx.fillText((d.badgeSub + ' · GAP ' + d.gap + ' PTS').toUpperCase(), 540, by + 102); setLS(ctx, 0);
+
+    /* judge bubble */
+    var jy = 780, jw = 968, jx = 56, jpad = 40;
+    var quote = '“' + d.judge + '”';
+    var jSize = 38, jLines = [];
+    for (var si = 0; si < 6; si++) {
+      setFont(ctx, 800, jSize, SERIF);
+      jLines = wrapText(ctx, quote, jw - jpad * 2);
+      if (jLines.length <= 4) break;
+      jSize -= 3;
+    }
+    var jlh = Math.round(jSize * 1.2);
+    var jh = 70 + jLines.length * jlh + 26;
+    ctx.fillStyle = C.INK; rr(ctx, jx + 8, jy + 8, jw, jh, 36); ctx.fill();
+    ctx.fillStyle = C.WHITE; rr(ctx, jx, jy, jw, jh, 36); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; ctx.stroke();
+    ctx.textAlign = 'left';
+    setFont(ctx, 700, 16, MONO); setLS(ctx, 1.6); ctx.fillStyle = C.CORAL_DEEP;
+    ctx.fillText('🐾 THE SAGE JUDGES', jx + jpad, jy + 44); setLS(ctx, 0);
+    setFont(ctx, 800, jSize, SERIF); ctx.fillStyle = C.INK;
+    for (var li = 0; li < jLines.length; li++) ctx.fillText(jLines[li], jx + jpad, jy + 70 + Math.round(jSize * 0.82) + li * jlh);
+
+    /* side line */
+    var sy = jy + jh + 52;
+    var sideTxt = state.bonusSide === 'ksaju' ? 'YOU PICKED · TEAM K-SAJU' : (state.bonusSide === 'zodiac' ? 'YOU PICKED · TEAM ZODIAC' : 'PICK YOUR SIDE · K-SAJU OR ZODIAC?');
+    setFont(ctx, 700, 21, MONO); setLS(ctx, 1.4);
+    var stw = ctx.measureText(sideTxt).width + 64;
+    if (stw > 968) { setLS(ctx, 0); setFont(ctx, 700, 16, MONO); stw = ctx.measureText(sideTxt).width + 64; }
+    var stx = (W - stw) / 2;
+    ctx.fillStyle = C.INK; rr(ctx, stx + 4, sy - 30 + 4, stw, 56, 28); ctx.fill();
+    ctx.fillStyle = state.bonusSide ? C.INK : C.WHITE; rr(ctx, stx, sy - 30, stw, 56, 28); ctx.fill();
+    if (!state.bonusSide) { ctx.lineWidth = 3; ctx.strokeStyle = C.INK; ctx.stroke(); }
+    ctx.fillStyle = state.bonusSide ? C.GOLD : C.INK; ctx.textAlign = 'center';
+    ctx.fillText(sideTxt, W / 2, sy + 7); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+    return cv;
+  }
+
+  function drawPetCard(d) {
+    var C = CARD_C, W = 1080;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = 1350;
+    var ctx = cv.getContext('2d');
+    drawBonusBase(ctx, d.dateShort, d.y);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var R = drawReceiptPaper(ctx);
+    var cx = R.x + R.w / 2;
+
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 17, MONO); setLS(ctx, 1.8); ctx.fillStyle = C.INK2;
+    ctx.fillText('✦ CAT SAGE · PET SAJU RECEIPT ✦', cx, 224); setLS(ctx, 0);
+    setFont(ctx, 900, 58, SERIF); ctx.fillStyle = C.INK;
+    ctx.fillText(d.name, cx, 292);
+    setFont(ctx, 700, 17, MONO); setLS(ctx, 1.4); ctx.fillStyle = C.MUTED;
+    ctx.fillText((d.speciesLabel + ' · ' + ymdDots(d.dateStr)).toUpperCase(), cx, 324); setLS(ctx, 0);
+    cardDashed(ctx, R.left, 346, R.right);
+
+    ctx.textAlign = 'left';
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.MUTED;
+    ctx.fillText('DAY PILLAR', R.left, 380); setLS(ctx, 0);
+    setFont(ctx, 900, 42, SERIF); ctx.fillStyle = C.INK;
+    ctx.fillText(d.pillarHanja + ' · ' + d.pillarEn, R.left, 428);
+    ctx.textAlign = 'right';
+    setFont(ctx, 700, 17, MONO); ctx.fillStyle = C.TEAL;
+    ctx.fillText(d.relLabel.toUpperCase(), R.right, 424);
+    ctx.textAlign = 'left';
+    cardDashed(ctx, R.left, 458, R.right);
+
+    /* personality roast */
+    var y = 492;
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.CORAL_DEEP;
+    ctx.fillText('PERSONALITY ROAST', R.left, y); setLS(ctx, 0);
+    var rSize = 32, rLines;
+    for (var i = 0; i < 5; i++) {
+      setFont(ctx, 800, rSize, SERIF);
+      rLines = wrapText(ctx, '“' + d.roast + '”', R.inner);
+      if (rLines.length <= 3) break;
+      rSize -= 2;
+    }
+    var rlh = Math.round(rSize * 1.2);
+    var rTop = y + 36;
+    setFont(ctx, 800, rSize, SERIF); ctx.fillStyle = C.INK;
+    for (var a = 0; a < rLines.length && a < 3; a++) ctx.fillText(rLines[a], R.left, rTop + a * rlh);
+    y = rTop + Math.min(rLines.length, 3) * rlh + 10;
+    cardDashed(ctx, R.left, y, R.right); y += 32;
+
+    /* why they ignore you today */
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.MUTED;
+    ctx.fillText('WHY THEY IGNORE YOU TODAY', R.left, y); setLS(ctx, 0);
+    var igSize = 24, igLines;
+    for (var j = 0; j < 4; j++) {
+      setFont(ctx, 650, igSize, SANS);
+      igLines = wrapText(ctx, d.ignore, R.inner);
+      if (igLines.length <= 2) break;
+      igSize -= 2;
+    }
+    var iglh = Math.round(igSize * 1.3);
+    var igTop = y + 36;
+    setFont(ctx, 650, igSize, SANS); ctx.fillStyle = C.INK2;
+    for (var b = 0; b < igLines.length && b < 2; b++) ctx.fillText(igLines[b], R.left, igTop + b * iglh);
+    y = igTop + Math.min(igLines.length, 2) * iglh + 8;
+    cardDashed(ctx, R.left, y, R.right); y += 30;
+
+    /* treat probability */
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.MUTED;
+    ctx.fillText('TREAT PROBABILITY', R.left, y + 14); setLS(ctx, 0);
+    ctx.textAlign = 'right';
+    setFont(ctx, 900, 68, SERIF); ctx.fillStyle = C.CORAL;
+    ctx.fillText(d.treat + '%', R.right, y + 24);
+    ctx.textAlign = 'left';
+    var barY = y + 44, barW = R.inner;
+    ctx.fillStyle = '#EEE1CF'; rr(ctx, R.left, barY, barW, 16, 8); ctx.fill();
+    ctx.fillStyle = C.CORAL; rr(ctx, R.left, barY, Math.max(16, barW * d.treat / 100), 16, 8); ctx.fill();
+    y = barY + 16 + 34;
+
+    /* lucky toy / nap spot boxes fill the remaining space, barcode pinned above the teeth */
+    var BC_Y = 1066;
+    var boxH = Math.max(112, Math.min(150, BC_Y - 20 - y));
+    var colW = (R.inner - 30) / 2;
+    var cols = [
+      { x: R.left, lab: 'LUCKY TOY', val: d.toy },
+      { x: R.left + colW + 30, lab: 'LUCKY NAP SPOT', val: d.nap }
+    ];
+    for (var c = 0; c < cols.length; c++) {
+      var col = cols[c];
+      ctx.fillStyle = C.PAPER; rr(ctx, col.x, y, colW, boxH, 20); ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = C.LINE; ctx.stroke();
+      setFont(ctx, 700, 14, MONO); setLS(ctx, 1.4); ctx.fillStyle = C.MUTED;
+      ctx.fillText(col.lab, col.x + 24, y + 38); setLS(ctx, 0);
+      var vLines = wrapWithFont(ctx, col.val, colW - 48, '800 26px ' + SERIF);
+      setFont(ctx, 800, 26, SERIF); ctx.fillStyle = C.INK;
+      for (var k = 0; k < vLines.length && k < 2; k++) ctx.fillText(vLines[k], col.x + 24, y + 74 + k * 32);
+    }
+
+    drawBarcode(ctx, R.left, BC_Y, R.inner, 34, d.receiptNo);
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.8); ctx.fillStyle = C.MUTED;
+    ctx.fillText('RECEIPT NO. ' + d.receiptNo, cx, BC_Y + 58); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+    return cv;
+  }
+
+  function drawFlagsCard(d) {
+    var C = CARD_C, W = 1080;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = 1350;
+    var ctx = cv.getContext('2d');
+    drawBonusBase(ctx, d.dateShort, d.y);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var R = drawReceiptPaper(ctx);
+    var cx = R.x + R.w / 2;
+
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 16, MONO); setLS(ctx, 1.8); ctx.fillStyle = C.INK2;
+    ctx.fillText('✦ TODAY’S RED FLAG / GREEN FLAG ✦', cx, 218); setLS(ctx, 0);
+    setFont(ctx, 900, 38, SERIF); ctx.fillStyle = C.INK;
+    ctx.fillText(d.dateShort, cx, 262);
+    setFont(ctx, 700, 16, MONO); setLS(ctx, 1.2); ctx.fillStyle = C.MUTED;
+    ctx.fillText((d.todayPillar + ' DAY').toUpperCase(), cx, 292); setLS(ctx, 0);
+    cardDashed(ctx, R.left, 312, R.right);
+
+    var y = 340;
+    var FLAG_BC_Y = 1064;
+    function flagBlock(label, color, items) {
+      var C2 = CARD_C;
+      ctx.textAlign = 'left';
+      setFont(ctx, 700, 15, MONO); setLS(ctx, 1.4); ctx.fillStyle = color;
+      var lab = wrapText(ctx, label, R.inner);
+      ctx.fillText(lab[0], R.left, y); setLS(ctx, 0); y += 24;
+      for (var i = 0; i < items.length; i++) {
+        ctx.fillStyle = color; circlePath(ctx, R.left + 15, y - 6, 15); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center';
+        setFont(ctx, 700, 14, MONO); ctx.fillText(String(i + 1), R.left + 15, y);
+        ctx.textAlign = 'left';
+        var tSize = 26, tLines;
+        for (var k = 0; k < 4; k++) {
+          setFont(ctx, 750, tSize, SERIF);
+          tLines = wrapText(ctx, items[i], R.inner - 46);
+          if (tLines.length <= 2) break;
+          tSize -= 2;
+        }
+        var tlh = Math.round(tSize * 1.18);
+        setFont(ctx, 750, tSize, SERIF); ctx.fillStyle = C2.INK;
+        for (var l = 0; l < tLines.length && l < 2; l++) ctx.fillText(tLines[l], R.left + 46, y + l * tlh);
+        y += Math.min(tLines.length, 2) * tlh + 6;
+      }
+    }
+    flagBlock('🟢 3 GREEN FLAGS · WHAT WORKS TODAY', C.TEAL, d.greens);
+    y += 2; cardDashed(ctx, R.left, y, R.right); y += 26;
+    flagBlock('🚩 3 RED FLAGS · HANDLE WITH CARE', C.CORAL, d.reds);
+    y += 4; cardDashed(ctx, R.left, y, R.right); y += 26;
+
+    /* warning box (slightly rotated) */
+    var wLines; var wSize = 28;
+    for (var q = 0; q < 3; q++) {
+      setFont(ctx, 800, wSize, SERIF);
+      wLines = wrapText(ctx, d.warn, R.inner - 64);
+      if (wLines.length <= 2) break;
+      wSize -= 2;
+    }
+    var wlh = Math.round(wSize * 1.2);
+    var wh = 56 + wLines.length * wlh + 16;
+    ctx.save(); ctx.translate(cx, y + wh / 2); ctx.rotate(-1.4 * Math.PI / 180);
+    var wx = -(R.inner) / 2, wy = -wh / 2;
+    ctx.fillStyle = C.INK; rr(ctx, wx + 7, wy + 7, R.inner, wh, 20); ctx.fill();
+    ctx.fillStyle = C.GOLD_SOFT; rr(ctx, wx, wy, R.inner, wh, 20); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; ctx.stroke();
+    ctx.textAlign = 'left';
+    setFont(ctx, 700, 14, MONO); setLS(ctx, 1.6); ctx.fillStyle = C.CORAL_DEEP;
+    ctx.fillText('⚠ WARNING LABEL', wx + 30, wy + 36); setLS(ctx, 0);
+    setFont(ctx, 800, wSize, SERIF); ctx.fillStyle = C.INK;
+    for (var wl = 0; wl < wLines.length; wl++) ctx.fillText(wLines[wl], wx + 30, wy + 56 + Math.round(wSize * 0.82) + wl * wlh);
+    ctx.restore();
+    y += wh + 14;
+
+    /* chaos score */
+    ctx.textAlign = 'left';
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.MUTED;
+    ctx.fillText('TOTAL CHAOS SCORE', R.left, y + 24); setLS(ctx, 0);
+    setFont(ctx, 650, 17, SANS); ctx.fillStyle = C.MUTED;
+    ctx.fillText('measured in questionable decisions', R.left, y + 48);
+    ctx.textAlign = 'right';
+    setFont(ctx, 900, 84, SERIF); ctx.fillStyle = C.CORAL;
+    ctx.fillText(String(d.chaos), R.right - 66, y + 58);
+    setFont(ctx, 700, 19, MONO); ctx.fillStyle = C.MUTED;
+    ctx.fillText('/100', R.right, y + 58);
+    ctx.textAlign = 'left';
+
+    drawBarcode(ctx, R.left, FLAG_BC_Y, R.inner, 34, d.receiptNo);
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.8); ctx.fillStyle = C.MUTED;
+    ctx.fillText('RECEIPT NO. ' + d.receiptNo, cx, FLAG_BC_Y + 56); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+    return cv;
+  }
+
+  function drawCrushCard(d) {
+    var C = CARD_C, W = 1080;
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = 1350;
+    var ctx = cv.getContext('2d');
+    drawBonusBase(ctx, d.dateShort, d.y);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var R = drawReceiptPaper(ctx);
+    var cx = R.x + R.w / 2;
+
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 16, MONO); setLS(ctx, 1.8); ctx.fillStyle = C.INK2;
+    ctx.fillText('✦ COMPATIBILITY RECEIPT · ROAST MY ' + d.relLabel.toUpperCase() + ' ✦', cx, 218); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+
+    /* duo */
+    var duoY = 258, half = R.inner / 2;
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.4); ctx.fillStyle = C.CORAL_DEEP;
+    ctx.fillText('YOU', R.left + half / 2, duoY); setLS(ctx, 0);
+    ctx.fillStyle = C.INK; setFont(ctx, 900, 30, SERIF);
+    var aParts = d.aPillar.split(' · ');
+    ctx.fillText(aParts[0] + ' · ' + aParts[1], R.left + half / 2, duoY + 40);
+    setFont(ctx, 700, 17, MONO); ctx.fillStyle = C.INK2; ctx.fillText(d.aZodiac, R.left + half / 2, duoY + 68);
+
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.4); ctx.fillStyle = C.CORAL_DEEP;
+    ctx.fillText(d.nameB.toUpperCase(), R.right - half / 2, duoY); setLS(ctx, 0);
+    ctx.fillStyle = C.INK; setFont(ctx, 900, 30, SERIF);
+    var bParts = d.bPillar.split(' · ');
+    ctx.fillText(bParts[0] + ' · ' + bParts[1], R.right - half / 2, duoY + 40);
+    setFont(ctx, 700, 17, MONO); ctx.fillStyle = C.INK2; ctx.fillText(d.bZodiac, R.right - half / 2, duoY + 68);
+
+    setFont(ctx, 900, 38, SERIF); ctx.fillStyle = C.INK; ctx.fillText('💥', cx, duoY + 46);
+    ctx.textAlign = 'left';
+    cardDashed(ctx, R.left, duoY + 92, R.right);
+
+    /* score stamp + argue bar */
+    var sy = duoY + 118;
+    ctx.save(); ctx.translate(R.left + 108, sy + 88); ctx.rotate(-4 * Math.PI / 180);
+    ctx.fillStyle = C.INK; circlePath(ctx, 5, 5, 88); ctx.fill();
+    ctx.fillStyle = C.GOLD_SOFT; circlePath(ctx, 0, 0, 88); ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = C.INK; circlePath(ctx, 0, 0, 88); ctx.stroke();
+    ctx.textAlign = 'center'; setFont(ctx, 700, 12, MONO); setLS(ctx, 1.1); ctx.fillStyle = C.GOLD_INK;
+    ctx.fillText('COMPATIBILITY', 0, -46); setLS(ctx, 0);
+    setFont(ctx, 900, 66, SERIF); ctx.fillStyle = C.INK;
+    var pTxt = String(d.pct), pw2 = ctx.measureText(pTxt).width;
+    ctx.textAlign = 'left'; ctx.fillText(pTxt, -pw2 / 2 - 8, 20);
+    setFont(ctx, 700, 22, MONO); ctx.fillText('%', pw2 / 2 - 8, 20);
+    ctx.restore();
+
+    var bx = R.left + 240, bw = R.right - bx;
+    ctx.textAlign = 'left';
+    setFont(ctx, 700, 14, MONO); setLS(ctx, 1.1); ctx.fillStyle = C.MUTED;
+    ctx.fillText('CHANCE OF ARGUING ON A TRIP', bx, sy + 24); setLS(ctx, 0);
+    ctx.textAlign = 'right'; setFont(ctx, 900, 50, SERIF); ctx.fillStyle = C.CORAL;
+    ctx.fillText(d.argue + '%', R.right, sy + 30); ctx.textAlign = 'left';
+    ctx.fillStyle = '#EEE1CF'; rr(ctx, bx, sy + 46, bw, 18, 9); ctx.fill();
+    ctx.fillStyle = C.CORAL; rr(ctx, bx, sy + 46, Math.max(18, bw * d.argue / 100), 18, 9); ctx.fill();
+    var nLines = wrapWithFont(ctx, d.note, bw, '650 18px ' + SANS);
+    setFont(ctx, 650, 18, SANS); ctx.fillStyle = C.INK2;
+    for (var nl = 0; nl < nLines.length && nl < 2; nl++) ctx.fillText(nLines[nl], bx, sy + 94 + nl * 24);
+    sy += 186;
+    cardDashed(ctx, R.left, sy, R.right);
+
+    /* apology */
+    var y = sy + 34;
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.MUTED;
+    ctx.fillText('WHO APOLOGIZES FIRST', R.left, y); setLS(ctx, 0);
+    var apSize = 31, apLines, apTop = y + 38;
+    for (var i = 0; i < 4; i++) {
+      setFont(ctx, 800, apSize, SERIF);
+      apLines = wrapText(ctx, d.apology, R.inner);
+      if (apLines.length <= 1 || apSize <= 27) break;
+      apSize -= 2;
+    }
+    var aplh = Math.round(apSize * 1.2);
+    setFont(ctx, 800, apSize, SERIF); ctx.fillStyle = C.INK;
+    for (var a = 0; a < apLines.length && a < 2; a++) ctx.fillText(apLines[a], R.left, apTop + a * aplh);
+    y = apTop + Math.min(apLines.length, 2) * aplh + 8;
+
+    /* shared vibe */
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.MUTED;
+    ctx.fillText('SHARED VIBE', R.left, y); setLS(ctx, 0);
+    var vSize = 38, vLines, vTop = y + 40;
+    for (var j = 0; j < 4; j++) {
+      setFont(ctx, 900, vSize, SERIF);
+      vLines = wrapText(ctx, d.vibe, R.inner);
+      if (vLines.length <= 2) break;
+      vSize -= 3;
+    }
+    var vlh = Math.round(vSize * 1.16);
+    setFont(ctx, 900, vSize, SERIF); ctx.fillStyle = C.CORAL_DEEP;
+    for (var b = 0; b < vLines.length && b < 2; b++) ctx.fillText(vLines[b], R.left, vTop + b * vlh);
+    y = vTop + Math.min(vLines.length, 2) * vlh + 8;
+    cardDashed(ctx, R.left, y, R.right); y += 30;
+
+    /* roast */
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.5); ctx.fillStyle = C.CORAL_DEEP;
+    ctx.fillText('THE ROAST', R.left, y); setLS(ctx, 0);
+    var rSize = 31, rLines, rTop = y + 38;
+    for (var k = 0; k < 4; k++) {
+      setFont(ctx, 800, rSize, SERIF);
+      rLines = wrapText(ctx, '“' + d.roast + '”', R.inner);
+      if (rLines.length <= 2) break;
+      rSize -= 2;
+    }
+    var rlh = Math.round(rSize * 1.2);
+    setFont(ctx, 800, rSize, SERIF); ctx.fillStyle = C.INK;
+    for (var r = 0; r < rLines.length && r < 2; r++) ctx.fillText(rLines[r], R.left, rTop + r * rlh);
+    y = rTop + Math.min(rLines.length, 2) * rlh;
+
+    /* barcode + receipt no pinned above the bottom teeth */
+    var bcY = 1040;
+    cardDashed(ctx, R.left, Math.min(y + 10, bcY - 22), R.right);
+    drawBarcode(ctx, R.left, bcY, R.inner, 34, d.receiptNo);
+    ctx.textAlign = 'center';
+    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.8); ctx.fillStyle = C.MUTED;
+    ctx.fillText('RECEIPT NO. ' + d.receiptNo, cx, bcY + 56); setLS(ctx, 0);
+    ctx.textAlign = 'left';
+    return cv;
+  }
+
+  function drawBonusCard(mode, d) {
+    if (mode === 'battle') return drawBattleCard(d);
+    if (mode === 'pet') return drawPetCard(d);
+    if (mode === 'flags') return drawFlagsCard(d);
+    return drawCrushCard(d);
+  }
+
+  function downloadBonusCard(mode) {
+    if (!state.bonusData || state.bonusMode !== mode) return;
+    var ready = assetsReady ? Promise.resolve() : initCardAssets();
+    ready.then(function () {
+      try {
+        var cv = drawBonusCard(mode, state.bonusData);
+        var url = cv.toDataURL('image/png');
+        var a = $('dlCard');
+        a.href = url;
+        a.download = BONUS_META[mode].file;
+        a.click();
+        showToast(BONUS_META[mode].toast);
+      } catch (e) {
+        showToast('Could not build the share card.');
+      }
+    });
+  }
+
   /* ---------------- wiring ---------------- */
   function init() {
     hydrateAssets(document);
@@ -2980,6 +4570,53 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     $('btnZodiacHome').addEventListener('click', openZodiac);
     $('btnHome').addEventListener('click', goHome);
     $('btnEdit').addEventListener('click', goHome);
+    $('btnBonusHome').addEventListener('click', goHome);
+
+    $('viralSection').addEventListener('click', function (ev) {
+      var vc = ev.target.closest('[data-bonus-mode]');
+      if (vc) goBonus(vc.getAttribute('data-bonus-mode'));
+    });
+    $('modeChips').addEventListener('click', function (ev) {
+      var mc = ev.target.closest('button[data-bonus-mode]');
+      if (!mc) return;
+      var m = mc.getAttribute('data-bonus-mode');
+      if (m === state.bonusMode && state.bonusData) return;
+      goBonus(m);
+    });
+    $('bonusBody').addEventListener('click', function (ev) {
+      var ad = ev.target.closest('[data-ad]');
+      if (ad) { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); return; }
+      var sp = ev.target.closest('[data-sp]');
+      if (sp) {
+        bonusInputs.pet.species = sp.getAttribute('data-sp');
+        setBonusSeg('petSpecies', 'data-sp', bonusInputs.pet.species);
+        runBonus();
+        return;
+      }
+      var rl = ev.target.closest('[data-rel]');
+      if (rl) {
+        bonusInputs.crush.rel = rl.getAttribute('data-rel');
+        setBonusSeg('crRel', 'data-rel', bonusInputs.crush.rel);
+        runBonus();
+        return;
+      }
+      var sd = ev.target.closest('[data-side]');
+      if (sd) {
+        state.bonusSide = sd.getAttribute('data-side');
+        if (state.bonusData) {
+          var bx = $('bonusResult');
+          bx.innerHTML = bonusResultHtml('battle', state.bonusData);
+          hydrateAssets(bx);
+        }
+        return;
+      }
+      if (ev.target.closest('#btRun') || ev.target.closest('#petRun') || ev.target.closest('#fgRun') || ev.target.closest('#crRun')) {
+        runBonus();
+        return;
+      }
+      var dl = ev.target.closest('[data-dl]');
+      if (dl) { downloadBonusCard(dl.getAttribute('data-dl')); return; }
+    });
 
     $('resTabs').addEventListener('click', function (ev) {
       var btn = ev.target.closest('button[data-tab]');
@@ -3006,6 +4643,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     });
 
     $('resBody').addEventListener('click', function (ev) {
+      var bm = ev.target.closest('[data-bonus-mode]');
+      if (bm) { goBonus(bm.getAttribute('data-bonus-mode')); return; }
       var zb = ev.target.closest('[data-zidx]');
       if (zb) {
         state.zodiacIdx = +zb.getAttribute('data-zidx');
@@ -3025,9 +4664,18 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     state: state,
     computeDaily: computeDaily,
     computeZodiac: computeZodiac,
+    computeBattle: computeBattle,
+    computePet: computePet,
+    computeFlags: computeFlags,
+    computeCrush: computeCrush,
+    bonusInputs: bonusInputs,
+    bonusResultHtml: bonusResultHtml,
+    goBonus: goBonus,
     zodiacOrder: ZODIAC_ORDER,
     drawShareCard: drawShareCard,
+    drawBonusCard: drawBonusCard,
     cardDataURL: function () { return state.daily ? drawShareCard(state.daily).toDataURL('image/png') : ''; },
+    bonusCardDataURL: function (mode) { return state.bonusData ? drawBonusCard(mode, state.bonusData).toDataURL('image/png') : ''; },
     pillarEn: pillarEn,
     zodiacOf: zodiacOf,
     dates: { kstTodayStr: kstTodayStr, shiftYmdStr: shiftYmdStr }
