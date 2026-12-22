@@ -77,18 +77,19 @@ i, em { font-style: normal; }
 .pill-date { display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 10px; border-radius: 999px; background: var(--white); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-family: var(--mono); font-size: 8.6px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
 
 /* ---------- home hero ---------- */
-.hero { position: relative; height: 308px; padding: 10px 18px 0; z-index: 2; }
+.hero { position: relative; height: 292px; padding: 10px 18px 0; z-index: 2; }
 .hero-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--coral-soft); color: var(--coral-deep); border: 1.3px solid var(--coral); border-radius: 999px; padding: 4px 10px 4px 8px; font-family: var(--mono); font-size: 7.9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.hero-bubble { width: 228px; margin-top: 11px; padding: 15px 15px 13px 16px; border-radius: 21px; z-index: 3; }
-.hero-bubble .bubble-tail { width: 24px; height: 24px; right: -22px; bottom: 22px; }
-.hero-bubble .big { font-family: var(--serif); font-size: 32px; font-weight: 900; line-height: 1.04; letter-spacing: -.9px; }
+/* Hero A (compact bubble left, smaller cat right): 0px overlap over eyes/face/whiskers/gat at rest and at breathing peak */
+.hero-bubble { width: 178px; margin: 9px 0 0 -4px; padding: 11px 12px 11px 13px; border-radius: 19px; box-shadow: 3px 3px 0 var(--ink); z-index: 3; }
+.hero-bubble .bubble-tail { width: 15px; height: 15px; right: -12px; bottom: 18px; }
+.hero-bubble .big { font-family: var(--serif); font-size: 26px; font-weight: 900; line-height: 1.04; letter-spacing: -.55px; }
 .hero-bubble .big .hl { position: relative; color: var(--coral); display: inline-block; font-style: italic; }
 .hero-bubble .big .hl::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 8px; background: var(--gold); opacity: .65; z-index: -1; border-radius: 3px; transform: rotate(-1.6deg); }
-.hero-bubble .sub { margin-top: 9px; font-size: 10.4px; font-weight: 550; line-height: 1.46; color: var(--ink-2); letter-spacing: -.05px; }
-.hero-cat { right: 0; bottom: -4px; height: 262px; width: 235.8px; z-index: 2; }
+.hero-bubble .sub { margin-top: 6px; font-size: 9.7px; font-weight: 550; line-height: 1.4; color: var(--ink-2); letter-spacing: -.05px; text-wrap: balance; }
+.hero-cat { right: 0; bottom: -2px; height: 228.9px; width: 206px; z-index: 2; }
 .hero-cat .sage-img { filter: drop-shadow(0 8px 8px rgba(120, 70, 30, .20)); }
-.hero-spark { position: absolute; right: 132px; top: 10px; width: 21px; height: 21px; z-index: 1; color: var(--gold); transform-origin: 50% 50%; animation: sageTwinkle 3.4s ease-in-out infinite; }
-.hero-spark.s2 { right: 12px; top: 4px; width: 14px; height: 14px; color: var(--coral); animation-duration: 4.3s; animation-delay: .9s; }
+.hero-spark { position: absolute; right: 122px; top: 14px; width: 21px; height: 21px; z-index: 1; color: var(--gold); transform-origin: 50% 50%; animation: sageTwinkle 3.4s ease-in-out infinite; }
+.hero-spark.s2 { right: 14px; top: 8px; width: 14px; height: 14px; color: var(--coral); animation-duration: 4.3s; animation-delay: .9s; }
 
 .feats { display: flex; gap: 7px; padding: 0 18px; margin-top: 12px; position: relative; z-index: 4; }
 .feat { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; border-radius: 10px; background: rgba(255, 253, 248, .85); border: 1.3px solid var(--line); font-size: 9.6px; font-weight: 700; color: var(--ink-2); letter-spacing: -.05px; white-space: nowrap; }
@@ -506,9 +507,9 @@ i, em { font-style: normal; }
 
 @media (max-width: 350px) {
   .brand-sub { white-space: normal; line-height: 1.12; letter-spacing: 0; }
+  /* Hero A kept compact on narrow phones (320px): bubble 172px so it still clears the left eye */
   .hero-cat { height: 226px; width: 203.4px; }
-  .hero-bubble { width: 204px; }
-  .hero-bubble .big { font-size: 28px; }
+  .hero-bubble { width: 172px; }
   .hero { height: 276px; }
   .feat { font-size: 8.8px; }
 }
@@ -536,7 +537,7 @@ i, em { font-style: normal; }
       <svg class="hero-spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4L12 20.5l-2.4-7.1L2.5 11l7.1-2.4L12 1.5z"/></svg>
       <div class="bubble hero-bubble">
         <h1 class="big">Your stars,<br>with <span class="hl">claws</span>.</h1>
-        <p class="sub">Korean Four Pillars, translated into English you can actually use. No incense, no jargon.</p>
+        <p class="sub">Korean Four Pillars in plain English.</p>
         <svg class="bubble-tail" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 1 L23 12 L0 23 Z" fill="#FFFDF8"/><path d="M0.8 1.8 L21.5 12 L0.8 22.2" fill="none" stroke="#1E1A17" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
       </div>
       <span class="sage-art hero-cat" id="sageHero" role="button" tabindex="0" aria-label="Boop the Cat Sage">

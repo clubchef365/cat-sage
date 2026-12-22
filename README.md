@@ -28,13 +28,34 @@
 - 각 모드 결과 하단: `AD · Sample Banner` 1슬롯(320×100) + `Download Share Card (1080×1350 PNG)` 버튼 + 면책.
 - 공유 카드는 기존 스토리 카드(`drawShareCard`)와 같은 해상도(1080×1350)·팔레트·고양이 에셋을 쓰는 별도 Canvas 렌더러(`drawBonusCard`)로 생성합니다.
 
+## 🎨 히어로 A안 — 작은 말풍선 왼쪽 · 고양이 우측 (2026-12-22)
+
+사용자 승인 **A안 (`A안 · 작은 말풍선 왼쪽`)** 을 라이브 히어로에 적용했습니다. 말풍선이 왼쪽 눈을 가리던 기존 구도를 없애고, 얼굴·수염·갓을 100% 노출합니다.
+
+| 요소 | 기존 | **A안 (적용)** |
+| --- | --- | --- |
+| 히어로 높이 | 308px | **292px** |
+| 말풍선 | 228px · `margin-top: 11px` · 패딩 15/15/13/16 · 반경 21 | **178px** · `margin: 9px 0 0 -4px` (x=14) · 패딩 11/12/11/13 · 반경 19 · `box-shadow: 3px 3px 0` |
+| 제목 `.big` | 32px · letter-spacing −.9 | **26px** · letter-spacing −.55 |
+| 서브 `.sub` | 10.4px 3줄 ("Korean Four Pillars, translated into English you can actually use. No incense, no jargon.") | **9.7px 2줄** `"Korean Four Pillars in plain English."` · `text-wrap: balance` · margin-top 6 |
+| 말풍선 꼬리 | 24×24 (`right:-22, bottom:22`) | **15×15** (`right:-12, bottom:18`) |
+| 고양이 `.hero-cat` | 235.8×262 (`right:0, bottom:-4`) | **206×228.9** (`right:0, bottom:-2`) |
+| 별 장식 `.hero-spark` | right 132 / top 10 · `.s2` right 12 / top 4 | **right 122 / top 14** · **`.s2` right 14 / top 8** |
+| 좁은 화면 `≤350px` | 말풍선 204 · 제목 28 · 고양이 203.4×226 · 히어로 276 | 말풍선 **172** · 제목 26 유지 · 고양이 203.4×226 · 히어로 276 |
+
+- 375×812 DPR2 검증: UI footprint ∩ 고양이 알파 = **0 px** (정지·호흡 최고점 모두) — 왼쪽/오른쪽 눈 · 얼굴(수염밴드) · 갓 · 부채 · 수정구 · 꼬리 모두 가림 0. CTA 725~779 · 안내문 789~800 으로 **812px 접힘선 위**에 여유 있게 들어오고, Viral 섹션은 815~.
+- 320px 폭에서도 말풍선(172px)이 왼쪽 눈을 가리지 않음(0 px) · 가로 넘침 0 · 제목 2줄 유지.
+- 애니메이션은 기존 그대로: 숨쉬기 3.8s · 꼬리 4.2s (+8°↔−18°) · 눈깜빡임 8.4s(첫 완전 감김 ~1000ms) · 수정구 glow 3.6s · 금빛 별 3개 · glint 3개 · boop 0.95s ease-in-out. 꼬리 `transform-origin: 24.6% 80.71%`는 새 크기에서 (50.68px, 184.74px)로 자동 스케일.
+- **눈꺼풀 오버레이 스케일**: `.sage-fx` 는 `viewBox="0 0 504 560"` · `preserveAspectRatio="xMidYMid meet"` · `aspect-ratio: 504/560` (0.9) — 206×228.9 도 정확히 0.9 비율이라 강제 감김 프레임에서 양쪽 눈동자가 털색 `rgb(251,240,218)` 로 덮이고 속눈썹 잉크만 남음(변화 bbox 250.5~313.0 × 192.5~207.5 = 스케일된 눈 영역 250.3~313.7 × 191.7~208.5 와 일치).
+- `prefers-reduced-motion: reduce` 정지 유지 · 외부 요청 0 · 콘솔/페이지 에러 0 · 가로 넘침 0.
+
 ## 🐱 고양이 도사 살아있는 애니메이션 (2026-12-22)
 
 홈 히어로(`#sageHero`)와 K-Saju·Zodiac 결과(`.result-cat`)의 고양이 도사 일러스트에 **순수 CSS 키프레임 + 인라인 SVG 오버레이만으로** 초경량 살아있는 움직임을 입혔습니다. 외부 라이브러리·이미지·동영상 0건, `index.html` 용량 722,411 → 732,090 B(살아있는 애니메이션 +9,679 B) → 839,062 B(꼬리 레이어 +106,972 B) → 843,892 B(꼬리 탁탁 썸프 v2 +4,830 B) → 843,338 B(꼬리 부드러운 위아래 파동 v3 + 숨쉬기 강화 −554 B) → **843,240 B**(boop 부드럽게 완화 −98 B).
 
 | 효과 | 구현 |
 | --- | --- |
-| 부드러운 숨쉬기 | `.sage-art` — `transform-origin: 50% 95%`(돗자리·발은 거의 고정, 상체·머리·갓이 부풀며 오름), **3.8s** ease-in-out 무한 반복 `translateY(0 → −6px)` + `scale(1, 1 → 1.018, 1.038)` + `rotate(0 → 0.5deg)`. 실측(홈 236×262): 상단 16.52px 상승 · 얼굴 12.60px 상승 · 높이 +12.08px · 하단 4.43px |
+| 부드러운 숨쉬기 | `.sage-art` — `transform-origin: 50% 95%`(돗자리·발은 거의 고정, 상체·머리·갓이 부풀며 오름), **3.8s** ease-in-out 무한 반복 `translateY(0 → −6px)` + `scale(1, 1 → 1.018, 1.038)` + `rotate(0 → 0.5deg)`. 실측(구 홈 236×262): 상단 16.52px 상승 · 얼굴 12.60px 상승 · 높이 +12.08px · 하단 4.43px (A안 206×228.9에서는 같은 비율 ×0.874 → 상단 ≈14.4px · 얼굴 ≈11.0px) |
 | 자연스러운 눈 깜빡임 | `cat-sage-cutout.webp`(504×560)와 같은 비율의 래퍼에 같은 `viewBox="0 0 504 560"` 인라인 SVG — 측정한 눈 좌표(왼쪽 눈 199~264 × 172~204 · 오른쪽 눈 302~354 × 163~195)에 털색(`#fbf0da`) 눈꺼풀과 잉크(`#332313`) 속눈썹 선. 8.4s 주기 키프레임에 첫 감김을 **~1.0초**(11.9% = 999.6ms)로 앞당기고, 0.14s 감김 2회(단일 → 이어서 더블 블링크, 1.00s · 1.57s) |
 | 수정구 반짝임 · 금빛 별 | 수정구(`cx 433 cy 468`) 위 `sageGlow` 3.6s glow pulse + 유리구 안 glint 3개 · 주변 금빛 별 3개 `sageTwinkle` |
 | 탭(boop) 반응 | 고양이 도사를 톡 누르면(클릭 / Enter·Space) `.boop` → `sageBoop` **0.95s ease-in-out** 부드러운 쿠션 리프트 + 살짝 끄덕임(`0% → 45% translateY(-4px) scale(1.022, .992) rotate(-1deg) → 100%`) — 스쿼시·바운스 없음, 960ms 타이머로 클래스 제거 후 숨쉬기(3.8s)로 매끄럽게 복귀 |
@@ -47,7 +68,7 @@
 
 | 파일 | 내용 |
 | --- | --- |
-| `index.html` | **단일 파일 앱** (843,240 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)·고양이 도사 애니메이션(CSS 키프레임 + 인라인 SVG + 꼬리 분리 레이어 3종)이 모두 인라인. **외부 요청 0건** |
+| `index.html` | **단일 파일 앱** (843,428 B · `cat-sage/src/build.py`가 생성). 만세력 엔진(KARI 기준 음력 테이블 + 24절기)·영문 콘텐츠·UI·폰트(Fraunces/Inter/Space Mono, OFL)·이미지(`webp` → base64)·고양이 도사 애니메이션(CSS 키프레임 + 인라인 SVG + 꼬리 분리 레이어 3종)이 모두 인라인. **외부 요청 0건** |
 | `vercel.json` | 정적 배포 설정 + 보안 헤더 6종 |
 | `.gitignore` | 소스(`src/`)·환경 파일 제외 |
 
@@ -106,4 +127,6 @@
 - **기존 회귀(구 스위트 재실행)** `reports/cat-sage-viral/verify_regression_ksaju_zodiac.py`: **88/88 PASS** (`regression/local-verify-zodiac_result.json`)
 - 라이브 https://cat-sage-tau.vercel.app/ Playwright 375×812 DPR2: `reports/cat-sage-viral/verify_viral_live.py` · `live-verify-viral_result.json`
   - 스크린샷: `reports/cat-sage-viral/live-battle-375.png`, `live-pet-375.png`, `live-flags-375.png`, `live-crush-375.png`, `share-crush-1080.png`(라이브 다운로드)
-- `curl -sI https://cat-sage-tau.vercel.app/` → HTTP/2 200 · 843,240 B (md5 `65e7eeec227109b35b481bc4697a2ca5`, `reports/cat-sage-boop-soft/NOTES.md`), 보안 헤더 6종 적용.
+- **히어로 A안 로컬** `reports/cat-sage-hero-a/verify_hero_a_local.py`: **37/37 PASS** (`local-verify-hero-a_result.json`) — 375×812 DPR2: 말풍선 178px@x14·제목 26px·서브 2줄·고양이 206×228.9·히어로 292px, UI∩고양이 0px(정지·호흡 최고점), CTA 725~779·안내문 789~800(접힘선 위), 강제 감김 눈꺼풀 정렬(양눈 털색 덮임·속눈썹선 유지·bbox 일치), 숨쉬기 3.8s 실측 −6.0px/1.038, 꼬리 4.2s 실측 −18.0°~+8.0°·origin 스케일, 첫 눈감김 1000.0ms, boop 0.95s 실측 −4.0px/1.022/.992/−0.97°·963.9ms 후 숨쉬기 복귀, reduced-motion 정지, 320px 눈 겹침 0·넘침 0, 콘솔 에러 0·외부 요청 0
+  - 스크린샷: `local-home-375.png` · `local-breathe-peak-375.png` · `local-blink-open-375.png` / `local-blink-closed-375.png` · `local-blink-check.png`(위=뜬 눈, 아래=감은 눈 확대) · `local-home-320.png`
+- `curl -sI https://cat-sage-tau.vercel.app/` → HTTP/2 200 · **843,428 B (md5 `c219b0cbffb7aa0b017407c745740676`)**, 보안 헤더 6종 적용.
