@@ -76,6 +76,32 @@ i, em { font-style: normal; }
 .brand-sub { font-family: var(--mono); font-size: 7.1px; font-weight: 700; color: var(--muted); letter-spacing: .015em; text-transform: uppercase; white-space: nowrap; }
 .pill-date { display: inline-flex; align-items: center; gap: 4px; height: 27px; padding: 0 10px; border-radius: 999px; background: var(--white); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); font-family: var(--mono); font-size: 8.6px; font-weight: 700; letter-spacing: .03em; white-space: nowrap; }
 
+/* ---------- BGM toggle (gayageum lo-fi): corner ink pill beside the date pill ---------- */
+.head-tools { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+.bgm-toggle { position: relative; width: 34px; height: 34px; flex: none; padding: 0; border-radius: 50%; background: var(--white); border: 1.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); display: inline-flex; align-items: center; justify-content: center; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, box-shadow .16s ease, background .2s ease; }
+.bgm-toggle .bgm-ico { display: block; font-size: 15px; line-height: 1; filter: grayscale(1); opacity: .55; transform-origin: 50% 50%; transition: opacity .2s ease, filter .2s ease; }
+.bgm-toggle:hover { background: var(--gold-soft); }
+.bgm-toggle:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.bgm-toggle.is-playing { background: linear-gradient(135deg, var(--coral-soft) 0%, var(--gold-soft) 100%); box-shadow: 2px 2px 0 var(--ink), 0 0 0 3px rgba(242, 183, 5, .32), 0 0 13px rgba(232, 88, 67, .45); }
+.bgm-toggle.is-playing .bgm-ico { filter: none; opacity: 1; animation: bgmIconPulse 2.4s ease-in-out infinite; }
+.bgm-toggle.is-playing::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgba(232, 88, 67, .55); pointer-events: none; animation: bgmRing 2.4s ease-out infinite; }
+.bgm-toggle-sm { width: 27px; height: 27px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+.bgm-toggle-sm .bgm-ico { font-size: 12px; }
+.bgm-toggle-sm.is-playing { box-shadow: 1.5px 1.5px 0 var(--ink), 0 0 0 2.5px rgba(242, 183, 5, .30), 0 0 10px rgba(232, 88, 67, .42); }
+.bgm-toggle-sm.is-playing::after { inset: -3px; }
+@keyframes bgmIconPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes bgmRing { 0% { transform: scale(.92); opacity: .65; } 70% { transform: scale(1.24); opacity: 0; } 100% { transform: scale(1.24); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bgm-toggle { transition: none !important; }
+  .bgm-toggle.is-playing .bgm-ico { animation: none !important; }
+  .bgm-toggle.is-playing::after { animation: none !important; display: none; }
+}
+@media (max-width: 380px) {
+  .appbar { gap: 4px; }
+  .pill-date { padding: 0 7px; }
+  .head-tools { gap: 3px; }
+}
+
 /* ---------- home hero (duo sages: bubble above, full 3:2 duo below) ---------- */
 .hero { position: relative; padding: 1px 18px 0; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .hero-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--coral-soft); color: var(--coral-deep); border: 1.3px solid var(--coral); border-radius: 999px; padding: 2px 10px 2px 8px; font-family: var(--mono); font-size: 7.9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
@@ -645,6 +671,11 @@ i, em { font-style: normal; }
   .share-ov, .share-card, .share-badge.show { transition: none !important; animation: none !important; }
 }
 
+@media (max-width: 374px) {
+  /* narrow phones: the brand sub-line may wrap instead of pushing the date pill */
+  .brand-sub { white-space: normal; line-height: 1.12; letter-spacing: 0; }
+}
+
 @media (max-width: 350px) {
   .brand-sub { white-space: normal; line-height: 1.12; letter-spacing: 0; }
   /* duo hero on narrow phones (320px): both mini bubbles shrink a touch, duo fills the 300px content column */
@@ -660,10 +691,19 @@ i, em { font-style: normal; }
   .feat { font-size: 8.8px; }
   .share-opt { gap: 8px; }
   .share-opt .so-copy b { font-size: 12.6px; }
+  /* BGM toggle + date pill on 320px-class phones: compact enough to stay on one row */
+  .pill-date { padding: 0 6px; font-size: 8.2px; letter-spacing: .01em; }
+  .head-tools { gap: 3px; }
+  #btnBgmToggle { width: 27px; height: 27px; }
+  #btnBgmToggle .bgm-ico { font-size: 12px; }
+  .result-bar .brand { gap: 5px; }
+  .result-bar .brand-name { white-space: nowrap; }
+  .result-bar .pill-top { padding: 0 7px; }
 }
 </style>
 </head>
 <body>
+<audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none" aria-hidden="true"></audio>
 <main id="app">
 
   <!-- ============================ HOME ============================ -->
@@ -676,7 +716,10 @@ i, em { font-style: normal; }
           <div class="brand-sub">Daily K-Saju · Korean Four Pillars</div>
         </div>
       </div>
-      <div class="pill-date" id="homeDatePill">☀ TUE · DEC 22</div>
+      <div class="head-tools">
+        <div class="pill-date" id="homeDatePill">☀ TUE · DEC 22</div>
+        <button type="button" class="bgm-toggle" id="btnBgmToggle" data-bgm-toggle aria-pressed="false" aria-label="Play background music" title="Play background music"><span class="bgm-ico" aria-hidden="true">🔇</span></button>
+      </div>
     </header>
 
     <section class="hero">
@@ -840,7 +883,10 @@ i, em { font-style: normal; }
         <div class="avatar sm"><img data-asset="avatar" alt="Cat Sage duo avatar"></div>
         <div class="brand-name">Cat Sage</div>
       </div>
-      <button type="button" class="pill-top edit" id="btnEdit">Edit Birthday</button>
+      <div class="head-tools">
+        <button type="button" class="pill-top edit" id="btnEdit">Edit Birthday</button>
+        <button type="button" class="bgm-toggle bgm-toggle-sm" data-bgm-toggle aria-pressed="false" aria-label="Play background music" title="Play background music"><span class="bgm-ico" aria-hidden="true">🔇</span></button>
+      </div>
     </header>
 
     <div class="date-switch" id="dateSwitch" role="group" aria-label="Pick a day">
@@ -871,7 +917,10 @@ i, em { font-style: normal; }
         <div class="avatar sm"><img data-asset="avatar" alt="Cat Sage duo avatar"></div>
         <div class="brand-name">Cat Sage</div>
       </div>
-      <div class="pill-top" id="bonusModePill">⚔️ Battle</div>
+      <div class="head-tools">
+        <div class="pill-top" id="bonusModePill">⚔️ Battle</div>
+        <button type="button" class="bgm-toggle bgm-toggle-sm" data-bgm-toggle aria-pressed="false" aria-label="Play background music" title="Play background music"><span class="bgm-ico" aria-hidden="true">🔇</span></button>
+      </div>
     </header>
 
     <div class="modechips" id="modeChips" role="tablist" aria-label="Viral mini-modes">
@@ -5254,6 +5303,152 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     });
   }
 
+  /* ---------------- BGM · cozy gayageum lo-fi loop --------------
+     <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none">
+     · softly starts on the first pointerdown / click / keydown (unless muted before)
+     · volume ramps 0 → 0.25 over ~1.2s so it never bursts in
+     · #btnBgmToggle + [data-bgm-toggle] pause / resume; pref in localStorage['catsage_bgm_muted']
+     · audio.play() rejections are swallowed silently (zero console errors) */
+  var BGM_VOLUME = 0.25;
+  var BGM_FADE_MS = 1200;
+  var BGM_MUTED_KEY = 'catsage_bgm_muted';
+
+  var bgm = (function () {
+    var audio = $('bgmAudio');
+    var playing = false;
+    var raf = 0;
+    var fallbackTimer = 0;
+    var autoArmed = true;
+
+    function clampVol(v) { return Math.max(0, Math.min(1, v)); }
+    function mutedPref() {
+      try { return window.localStorage.getItem(BGM_MUTED_KEY) === '1'; } catch (e) { return false; }
+    }
+    function saveMuted(m) {
+      try { window.localStorage.setItem(BGM_MUTED_KEY, m ? '1' : '0'); } catch (e) {}
+    }
+    function buttons() {
+      return document.querySelectorAll('#btnBgmToggle, [data-bgm-toggle]');
+    }
+    function render() {
+      var list = buttons();
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i];
+        if (b.classList && b.classList.toggle) b.classList.toggle('is-playing', playing);
+        b.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        var lab = playing ? 'Pause background music' : 'Play background music';
+        b.setAttribute('aria-label', lab);
+        b.setAttribute('title', lab);
+        var ico = b.querySelector('.bgm-ico');
+        if (ico) ico.textContent = playing ? '🔊' : '🔇';
+      }
+    }
+    function stopFade() {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = 0; }
+    }
+    function ramp(from, to, ms, done) {
+      stopFade();
+      if (!audio) { if (done) done(); return; }
+      try { audio.volume = clampVol(from); } catch (e) {}
+      var t0 = null;
+      if (window.requestAnimationFrame) {
+        var step = function (now) {
+          if (t0 === null) t0 = now;
+          var k = ms > 0 ? Math.min(1, (now - t0) / ms) : 1;
+          try { audio.volume = clampVol(from + (to - from) * k); } catch (e) {}
+          if (k < 1) { raf = requestAnimationFrame(step); }
+          else { raf = 0; if (done) done(); }
+        };
+        raf = requestAnimationFrame(step);
+      } else {
+        fallbackTimer = setTimeout(function () {
+          fallbackTimer = 0;
+          try { audio.volume = clampVol(to); } catch (e) {}
+          if (done) done();
+        }, ms);
+      }
+    }
+    function fadeIn(ms) {
+      ramp(0, BGM_VOLUME, ms, null);
+    }
+    function start(ms) {
+      if (!audio || playing) return;
+      playing = true;
+      render();
+      stopFade();
+      try { audio.volume = 0; } catch (e) {}
+      var p;
+      try { p = audio.play(); } catch (e) { playing = false; render(); return; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          if (playing) fadeIn(ms || BGM_FADE_MS);
+        }, function () {
+          /* autoplay blocked / interrupted — stay quiet, never throw */
+          stopFade();
+          if (playing) { playing = false; render(); }
+        });
+      } else {
+        fadeIn(ms || BGM_FADE_MS);
+      }
+    }
+    function pause(rememberMuted) {
+      if (!audio) return;
+      var from = audio.volume;
+      playing = false;
+      if (rememberMuted) saveMuted(true);
+      render();
+      ramp(from, 0, 220, function () {
+        if (!playing) { try { audio.pause(); } catch (e) {} }
+      });
+    }
+    function toggle() {
+      if (playing) { pause(true); return; }
+      saveMuted(false);
+      start(450);
+    }
+    function onFirstGesture(ev) {
+      if (!autoArmed) return;
+      autoArmed = false;
+      disarm();
+      var t = ev && ev.target;
+      if (t && t.closest && t.closest('#btnBgmToggle, [data-bgm-toggle]')) return; // the button's own click handles it
+      if (!mutedPref()) start(BGM_FADE_MS);
+    }
+    function disarm() {
+      document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('touchstart', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
+      document.removeEventListener('keydown', onFirstGesture, true);
+    }
+    function arm() {
+      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('touchstart', onFirstGesture, true);
+      document.addEventListener('click', onFirstGesture, true);
+      document.addEventListener('keydown', onFirstGesture, true);
+    }
+
+    if (audio) {
+      audio.addEventListener('error', function () {
+        if (!playing) return;
+        stopFade();
+        playing = false;
+        render();
+      });
+    }
+
+    return {
+      arm: arm,
+      render: render,
+      start: start,
+      toggle: toggle,
+      isPlaying: function () { return playing; },
+      isAutoArmed: function () { return autoArmed; },
+      targetVolume: BGM_VOLUME,
+      fadeMs: BGM_FADE_MS
+    };
+  })();
+
   /* ---------------- wiring ---------------- */
   function init() {
     hydrateAssets(document);
@@ -5341,6 +5536,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     $('btnHome').addEventListener('click', goHome);
     $('btnEdit').addEventListener('click', goHome);
     $('btnBonusHome').addEventListener('click', goHome);
+
+    /* BGM toggle — home header (beside the date pill) + result / bonus headers */
+    $('app').addEventListener('click', function (ev) {
+      var tb = ev.target && ev.target.closest ? ev.target.closest('#btnBgmToggle, [data-bgm-toggle]') : null;
+      if (tb) { ev.preventDefault(); bgm.toggle(); }
+    });
 
     /* home share sheet — Share Link · Copy Link · Save Intro Card */
     $('shareUrlInput').value = SHARE_URL;
@@ -5486,6 +5687,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (sg) { ev.preventDefault(); boopSage(sg); }
     });
 
+    bgm.arm();
+    bgm.render();
     initCardAssets();
   }
 
@@ -5508,6 +5711,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     shareUrl: SHARE_URL,
     openShare: openShare,
     closeShare: closeShare,
+    bgm: bgm,
     cardDataURL: function () { return state.daily ? drawShareCard(state.daily).toDataURL('image/png') : ''; },
     bonusCardDataURL: function (mode) { return state.bonusData ? drawBonusCard(mode, state.bonusData).toDataURL('image/png') : ''; },
     pillarEn: pillarEn,
