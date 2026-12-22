@@ -251,6 +251,43 @@ i, em { font-style: normal; }
 .r-foot { padding: 10px 2px 16px; text-align: center; font-size: 7.6px; font-weight: 550; line-height: 1.55; color: var(--faint); letter-spacing: .01em; }
 .r-foot b { color: var(--muted); font-weight: 700; }
 
+/* ---------- home zodiac launcher (right under the hero, above the form) ---------- */
+.zlaunch { display: flex; align-items: center; gap: 9px; width: calc(100% - 36px); margin: 8px 18px 0; padding: 7px 10px 7px 8px; background: var(--white); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); text-align: left; position: relative; z-index: 4; }
+.zlaunch:active { transform: translateY(2px); box-shadow: 1px 1px 0 var(--ink); }
+.zl-glyph { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--gold-soft); border: 1.5px solid var(--ink); box-shadow: 1.5px 1.5px 0 var(--ink); display: grid; place-items: center; font-size: 16px; line-height: 1; }
+.zl-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.zl-copy b { font-family: var(--serif); font-size: 15px; font-weight: 900; letter-spacing: -.2px; line-height: 1.1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zl-copy span { font-size: 8.8px; font-weight: 600; color: var(--ink-2); line-height: 1.3; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zl-arrow { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--coral); color: var(--white); display: grid; place-items: center; font-size: 13px; font-weight: 800; line-height: 1; }
+
+/* ---------- K-Saju | Zodiac tab switch (result view, right above the K-Saju card) ---------- */
+.tabseg { display: flex; gap: 3px; margin: 8px 14px 0; padding: 3px; background: var(--white); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); position: relative; z-index: 5; }
+.tabseg button { flex: 1; min-width: 0; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; gap: 5px; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+.tabseg button .tb-ico { font-size: 11px; line-height: 1; }
+.tabseg button.on { background: var(--ink); color: var(--paper); }
+
+/* ---------- zodiac view ---------- */
+.zselect { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 8px 14px 0; position: relative; z-index: 5; }
+.zbtn { display: flex; align-items: center; justify-content: center; gap: 2.5px; min-width: 0; height: 27px; padding: 0 3px; border-radius: 9px; background: var(--white); border: 1.3px solid var(--line); font-family: var(--mono); font-size: 7.3px; font-weight: 700; color: var(--ink-2); letter-spacing: -.01em; white-space: nowrap; }
+.zbtn .zg { font-size: 11px; line-height: 1; flex: none; }
+.zbtn .zn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.zbtn.on { background: var(--ink); border-color: var(--ink); color: var(--paper); box-shadow: 2px 2px 0 var(--gold); }
+.zhero { height: 218px; }
+.zhero .fact-text { font-size: 14.6px; }
+.zmeta { margin-top: 5px; font-size: 9.6px; font-weight: 500; line-height: 1.55; color: var(--ink-2); letter-spacing: -.005em; }
+.zmeta b { font-weight: 750; color: var(--ink); }
+.zmeta .elbadge { display: inline-block; font-family: var(--mono); font-size: 7.6px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--white); padding: 2px 6px; border-radius: 5px; margin-right: 5px; vertical-align: 1px; }
+.k-tag.best { background: var(--teal); }
+.k-tag.warn { background: var(--coral); }
+.zchem p { font-size: 10px; font-weight: 600; line-height: 1.35; color: var(--ink-2); }
+.zchem p b { font-family: var(--serif); font-size: 12px; font-weight: 850; color: var(--ink); }
+
+@media (max-width: 350px) {
+  .zl-copy b { font-size: 13.5px; }
+  .zl-copy span { font-size: 8.2px; }
+  .zbtn { font-size: 6.8px; }
+}
+
 /* ---------- toast ---------- */
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px); max-width: min(340px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 10.5px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: 3px 3px 0 rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 99; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -291,6 +328,12 @@ i, em { font-style: normal; }
       </div>
       <img class="hero-cat" data-asset="cutout" alt="Cat Sage — a cat in a gat and robe">
     </section>
+
+    <button type="button" class="zlaunch" id="btnZodiacHome" aria-label="Open Daily Zodiac Horoscope">
+      <span class="zl-glyph" aria-hidden="true">✨</span>
+      <span class="zl-copy"><b>Daily Zodiac Horoscope</b><span>All 12 signs · today’s read — no birthday needed</span></span>
+      <span class="zl-arrow" aria-hidden="true">→</span>
+    </button>
 
     <div class="feats">
       <div class="feat">⚡ 5-sec chart</div>
@@ -395,6 +438,11 @@ i, em { font-style: normal; }
         <button type="button" data-off="1" aria-pressed="false">Tomorrow ▶</button>
       </div>
       <button type="button" class="ds-arrow" id="btnNextDay" aria-label="Next day">▶</button>
+    </div>
+
+    <div class="tabseg" id="resTabs" role="tablist" aria-label="Fortune mode">
+      <button type="button" role="tab" data-tab="ksaju" id="tabKsaju" aria-selected="true" aria-controls="resBody" class="on"><span class="tb-ico" aria-hidden="true">🐾</span>K-Saju</button>
+      <button type="button" role="tab" data-tab="zodiac" id="tabZodiac" aria-selected="false" aria-controls="resBody"><span class="tb-ico" aria-hidden="true">✨</span>Zodiac</button>
     </div>
 
     <div id="resBody"></div>
@@ -1319,6 +1367,187 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     return ZODIACS[0];
   }
 
+  /* ---------------- Zodiac Horoscope content (deterministic per sign × date) ---------------- */
+  var ZODIAC_ORDER = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
+  function zodiacByName(name) {
+    for (var i = 0; i < ZODIACS.length; i++) if (ZODIACS[i].name === name) return ZODIACS[i];
+    return ZODIACS[0];
+  }
+  function zodiacByIndex(i) { return zodiacByName(ZODIAC_ORDER[((i % 12) + 12) % 12]); }
+  function zodiacIndexOf(name) {
+    for (var i = 0; i < ZODIAC_ORDER.length; i++) if (ZODIAC_ORDER[i] === name) return i;
+    return 0;
+  }
+
+  var ZODIAC_EL = {
+    Fire: { color: '#E85843', colors: [['Coral red', '#E85843'], ['Tangerine', '#E8843A'], ['Plum', '#8E4B8B']] },
+    Earth: { color: '#C99A4B', colors: [['Honey gold', '#F2B705'], ['Oat beige', '#D9C4A3'], ['Cocoa brown', '#8B5E3C']] },
+    Air: { color: '#3E7C78', colors: [['Sky teal', '#3E7C78'], ['Cloud blue', '#6FA8DC'], ['Fresh mint', '#8FD3C1']] },
+    Water: { color: '#4E7FA8', colors: [['Cobalt blue', '#4A7EC0'], ['Deep navy', '#2E4A8B'], ['Sea glass', '#6FB7B0']] }
+  };
+  var ZODIAC_TIMES = ['7–9 AM', '9–11 AM', '11 AM–1 PM', '1–3 PM', '3–5 PM', '5–7 PM', '7–9 PM', '9–11 PM', '11 PM–1 AM'];
+  var CHEM_BEST = ['easy chemistry, zero small talk.', 'they match your pace without a translator.', 'the sign that says yes before you ask.', 'same wavelength, different playlist.', 'your element’s favourite dance partner.'];
+  var CHEM_WATCH = ['great spark, frequent small fires.', 'they know exactly which button to press.', 'love the honesty, plan for the debate.', 'opposites attract, then argue about dinner.', 'same room, different instruction manual.'];
+
+  var ZODIAC_X = {
+    Aries: {
+      element: 'Fire', ruler: 'Mars', range: 'Mar 21 – Apr 19', epithet: 'the Ram', base: 64,
+      best: ['Leo', 'Sagittarius'], watch: ['Cancer', 'Capricorn'],
+      lines: [
+        'You woke up ready to fight a calendar. Pick a better opponent: your to-do list.',
+        'Your first idea is the loudest — and usually right. Sprint before you second-guess.',
+        'Light a fire today, not a bridge. The bridge has your contacts.',
+        'You can start anything. Finish one thing before you start four more.',
+        'If it feels slow, the rest of the world is just catching up. Wait — briefly.'
+      ],
+      dos: ['Start the bold email first.', 'Move your body before noon.', 'Claim the first slot on the schedule.'],
+      donts: ['Don’t argue with the checkout line.', 'Don’t hit send while still angry.', 'Don’t skip the warm-up.']
+    },
+    Taurus: {
+      element: 'Earth', ruler: 'Venus', range: 'Apr 20 – May 20', epithet: 'the Bull', base: 66,
+      best: ['Virgo', 'Capricorn'], watch: ['Leo', 'Aquarius'],
+      lines: [
+        'Slow is a strategy, not a flaw. Keep the pace — just don’t dig a trench.',
+        'Comfort is on your side: good food, good chair, good call. In that order.',
+        'Your stubbornness just saved someone time. Make sure it was the right someone.',
+        'The wallet opens once, carefully, and gets exactly what it wanted.',
+        'You don’t need to be sold twice. Trust the rumble in your gut.'
+      ],
+      dos: ['Invest in the good chair.', 'Cook the real meal tonight.', 'Finish one small thing slowly.'],
+      donts: ['Don’t move furniture at midnight.', 'Don’t lend what you’ll miss.', 'Don’t confuse comfort with progress.']
+    },
+    Gemini: {
+      element: 'Air', ruler: 'Mercury', range: 'May 21 – Jun 20', epithet: 'the Twins', base: 62,
+      best: ['Libra', 'Aquarius'], watch: ['Virgo', 'Pisces'],
+      lines: [
+        'Two thoughts, one mouth. Give the better one the microphone today.',
+        'Three tabs open in your head and none is the one you need. Close one.',
+        'The group chat needs your wit; the deadline needs your cursor.',
+        'Say the clever thing once. Twice turns a spark into a lecture.',
+        'Your brain is fast enough to be patient — a rare superpower. Use it once today.'
+      ],
+      dos: ['Write the idea down now.', 'Ask one curious question.', 'Text two people, not twenty.'],
+      donts: ['Don’t start five books at once.', 'Don’t gossip for sport.', 'Don’t flip the plan at 11 PM.']
+    },
+    Cancer: {
+      element: 'Water', ruler: 'Moon', range: 'Jun 21 – Jul 22', epithet: 'the Crab', base: 61,
+      best: ['Scorpio', 'Pisces'], watch: ['Aries', 'Libra'],
+      lines: [
+        'Your shell is for sleeping, not living. Peek out — the day planned something nice.',
+        'The moon gives good instincts today. The first feeling is right; the fourth is anxiety.',
+        'Cozy snacks, honest words, and a door you’re allowed to close.',
+        'You remember what everyone forgot. Put one of those on your own calendar.',
+        'Care for people like you mean it — and accept the help that’s circling you.'
+      ],
+      dos: ['Make the comfort meal.', 'Call the family member.', 'Trust the first feeling.'],
+      donts: ['Don’t reread old messages tonight.', 'Don’t take the mood personally.', 'Don’t go quiet when you feel off.']
+    },
+    Leo: {
+      element: 'Fire', ruler: 'Sun', range: 'Jul 23 – Aug 22', epithet: 'the Lion', base: 68,
+      best: ['Aries', 'Sagittarius'], watch: ['Taurus', 'Scorpio'],
+      lines: [
+        'The spotlight finds you anyway. Today, share it — it grows.',
+        'We love the confidence. Pay someone a compliment and watch it double.',
+        'You don’t need to win the meeting. Win the room, then give the room a snack.',
+        'Your warmth is the real talent. The drama is just a bonus track.',
+        'Do the bold thing, wear the nice shirt, let the day talk about you afterwards.'
+      ],
+      dos: ['Take the lead for ten minutes.', 'Give a loud compliment.', 'Share the credit — widely.'],
+      donts: ['Don’t wait to be asked twice.', 'Don’t sulk if the plan changes.', 'Don’t steal someone’s toast.']
+    },
+    Virgo: {
+      element: 'Earth', ruler: 'Mercury', range: 'Aug 23 – Sep 22', epithet: 'the Maiden', base: 63,
+      best: ['Taurus', 'Capricorn'], watch: ['Gemini', 'Sagittarius'],
+      lines: [
+        'Detail is your gift. Today perfectionism is the boss fight — snack and finish anyway.',
+        'The list is a map, not the destination. Pick one item and actually go there.',
+        'Fixing one small thing fixes your whole mood. Choose a very small thing.',
+        'You saw the typo first. The polite move is to fix it, not mention it.',
+        'A tidy desk, an honest calendar, and one meeting that isn’t real: cancel it.'
+      ],
+      dos: ['Tidy one corner of the desk.', 'Double-check the big email.', 'Say the helpful thing kindly.'],
+      donts: ['Don’t fix what wasn’t asked.', 'Don’t rewrite the whole plan.', 'Don’t criticize the mirror.']
+    },
+    Libra: {
+      element: 'Air', ruler: 'Venus', range: 'Sep 23 – Oct 22', epithet: 'the Scales', base: 65,
+      best: ['Gemini', 'Aquarius'], watch: ['Cancer', 'Capricorn'],
+      lines: [
+        'You see both sides perfectly. Today, pick one and commit. It’s allowed.',
+        'Balance isn’t standing still — it’s walking. Step off the fence.',
+        'Pretty things, polite people, and one decision you’ve delayed for a week.',
+        'Your charm opens the door; your follow-up keeps it open. Use both.',
+        'A nicer outfit won’t decide for you. Put it on and go anyway.'
+      ],
+      dos: ['Make the decision by noon.', 'Beautify your workspace.', 'Say the gracious thing first.'],
+      donts: ['Don’t ask for a fifth opinion.', 'Don’t agree just for peace.', 'Don’t redo the whole room.']
+    },
+    Scorpio: {
+      element: 'Water', ruler: 'Pluto', range: 'Oct 23 – Nov 21', epithet: 'the Scorpion', base: 60,
+      best: ['Cancer', 'Pisces'], watch: ['Leo', 'Aquarius'],
+      lines: [
+        'Quiet intensity is your brand. One deep breath keeps it classy — and lethal.',
+        'You already know what’s going on. Let the day confess first.',
+        'Deep water, steady hands. Save the reveal for the right chapter.',
+        'Your loyalty is a vault. Let the right person peek inside today.',
+        'Trust the gut, check the facts. The plot twist hides in the fine print.'
+      ],
+      dos: ['Go one level deeper.', 'Keep the secret, beautifully.', 'Read the fine print.'],
+      donts: ['Don’t test anyone today.', 'Don’t keep the grudge past lunch.', 'Don’t scroll their profile.']
+    },
+    Sagittarius: {
+      element: 'Fire', ruler: 'Jupiter', range: 'Nov 22 – Dec 21', epithet: 'the Archer', base: 69,
+      best: ['Aries', 'Leo'], watch: ['Virgo', 'Pisces'],
+      lines: [
+        'Passport in hand, arrow on fun — today’s detour is the destination.',
+        'Your optimism is a public service. The day needs one cheerful, honest sentence.',
+        'Big plans, light bags, and a snack you’ve never tried before.',
+        'Say the plan out loud — a friend may book it with you.',
+        'The truth with a grin travels farther than the speech. One arrow, one target.'
+      ],
+      dos: ['Say yes to one detour.', 'Book the small adventure.', 'Tell the joke — it lands.'],
+      donts: ['Don’t promise the whole weekend.', 'Don’t skip the details.', 'Don’t open ten map tabs.']
+    },
+    Capricorn: {
+      element: 'Earth', ruler: 'Saturn', range: 'Dec 22 – Jan 19', epithet: 'the Goat', base: 64,
+      best: ['Taurus', 'Virgo'], watch: ['Aries', 'Libra'],
+      lines: [
+        'You’re the adult in the group chat — use that power for good, and for a nap.',
+        'Climb steadily, glance up now and then. The view is part of the reward.',
+        'You’re the boss of boundaries too. Clock out on time today.',
+        'Your plan will work. Add one fun thing that doesn’t have a deadline.',
+        'Even Saturn drinks the coffee break. Sit down and finish the cup.'
+      ],
+      dos: ['Finish the big rock first.', 'Say the realistic no.', 'Log off on time.'],
+      donts: ['Don’t answer the after-hours email.', 'Don’t overwork a small deadline.', 'Don’t skip the coffee break.']
+    },
+    Aquarius: {
+      element: 'Air', ruler: 'Uranus', range: 'Jan 20 – Feb 18', epithet: 'the Water Bearer', base: 67,
+      best: ['Gemini', 'Libra'], watch: ['Taurus', 'Scorpio'],
+      lines: [
+        'Your weird idea is about to become the group’s favourite plan. Say it early.',
+        'A little detached, a lot brilliant. Come down from orbit for lunch.',
+        'Three steps ahead of the room: send a postcard, not a lecture.',
+        'Every rule is just a habit someone repeated. Ask whose, today.',
+        'Humanity is wonderful; people are harder. Be nice to individuals too.'
+      ],
+      dos: ['Share the strange idea.', 'Try the new tool.', 'Make the plan with a friend.'],
+      donts: ['Don’t argue for sport online.', 'Don’t ghost the group chat.', 'Don’t skip the practical step.']
+    },
+    Pisces: {
+      element: 'Water', ruler: 'Neptune', range: 'Feb 19 – Mar 20', epithet: 'the Fish', base: 62,
+      best: ['Cancer', 'Scorpio'], watch: ['Gemini', 'Sagittarius'],
+      lines: [
+        'Big feelings, bigger imagination — put one on paper before it swims away.',
+        'The daydream is a draft, not a distraction. Write one line down.',
+        'Empathy is your power; a boundary is the cape. Wear both today.',
+        'Not everything needs fixing. Some things need a nap, a bath, or a song.',
+        'The music knows first. Pick the playlist that matches tomorrow’s mood.'
+      ],
+      dos: ['Sketch the dream on paper.', 'Make the playlist.', 'Say no to one small drain.'],
+      donts: ['Don’t absorb their mood.', 'Don’t promise what you can’t schedule.', 'Don’t lose the receipts.']
+    }
+  };
+
   /* ---------------- daily K-Saju content (ten gods × branch relations) ---------------- */
   var GODS = {
     '비견': {
@@ -1665,7 +1894,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
 
   /* ---------------- birth input state ---------------- */
   function emptyBirth() { return { y: null, m: null, d: null, cal: 'solar', leap: false, time: null, gender: 'M' }; }
-  var state = { birth: emptyBirth(), offset: 0, daily: null, view: 'home' };
+  var state = { birth: emptyBirth(), offset: 0, daily: null, view: 'home', tab: 'ksaju', zodiacIdx: null, zodiac: null };
 
   function readControls() {
     var b = state.birth;
@@ -1896,6 +2125,60 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     };
   }
 
+  /* ---------------- daily Zodiac Horoscope computation (sign × date, deterministic) ---------------- */
+  function computeZodiac(signIdx, dateStr) {
+    var idx = ((signIdx % 12) + 12) % 12;
+    var z = zodiacByIndex(idx);
+    var x = ZODIAC_X[z.name];
+    var el = ZODIAC_EL[x.element];
+    var ymd = ymdFromStr(dateStr) || ymdFromStr(kstTodayStr());
+    var dateKey = ymd.y + '-' + pad2(ymd.m) + '-' + pad2(ymd.d);
+    var dayNum = Math.floor(Date.UTC(ymd.y, ymd.m - 1, ymd.d) / 86400000);
+    var seed = 'cat-sage-zodiac-v1|' + z.name + '|' + dateKey;
+    var rng = mulberry32(fnv1a(seed));
+    function pick(arr) { return arr[Math.floor(rng() * arr.length) % arr.length]; }
+
+    var score = clamp(Math.round(x.base + (rng() * 2 - 1) * 15), 24, 98);
+    var grade = gradeOf(score);
+    var defs = [
+      { key: 'love', label: 'Love', color: '#E85843' },
+      { key: 'money', label: 'Money', color: '#F2B705' },
+      { key: 'work', label: 'Work', color: '#3E7C78' },
+      { key: 'energy', label: 'Energy', color: '#1E1A17' }
+    ];
+    var gauges = defs.map(function (gd) {
+      var v = clamp(Math.round(score + (rng() * 2 - 1) * 24), 10, 99);
+      var band = v >= 72 ? 'hi' : (v >= 48 ? 'mid' : 'low');
+      return { key: gd.key, label: gd.label, color: gd.color, score: v, band: band, note: pick(GAUGE_NOTES[gd.key][band]) };
+    });
+
+    var li = x.lines.length, di = x.dos.length, xi = x.donts.length;
+    var line = x.lines[((dayNum + idx) % li + li) % li];
+    var doLine = x.dos[((dayNum + idx * 2) % di + di) % di];
+    var dontLine = x.donts[((dayNum * 2 + idx) % xi + xi) % xi];
+
+    var col = el.colors[Math.floor(rng() * el.colors.length) % el.colors.length];
+    var num = Math.floor(rng() * 99) + 1;
+    var time = pick(ZODIAC_TIMES);
+    var bestZ = zodiacByName(pick(x.best));
+    var watchZ = zodiacByName(pick(x.watch));
+
+    var wdIdx = new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d)).getUTCDay();
+    var dateShort = WD_SHORT[wdIdx] + ' · ' + MON_SHORT[ymd.m - 1] + ' ' + ymd.d;
+    var dateLong = WD_LONG[wdIdx] + ', ' + MON_LONG[ymd.m - 1] + ' ' + ymd.d + ', ' + ymd.y;
+
+    return {
+      idx: idx, name: z.name, glyph: z.glyph, epithet: x.epithet,
+      element: x.element, elementColor: el.color, ruler: x.ruler, range: x.range,
+      dateKey: dateKey, dateShort: dateShort, dateLong: dateLong, isToday: dateKey === kstTodayStr(),
+      score: score, grade: grade, gauges: gauges,
+      line: line, doLine: doLine, dontLine: dontLine,
+      best: { name: bestZ.name, glyph: bestZ.glyph, note: pick(CHEM_BEST) },
+      watch: { name: watchZ.name, glyph: watchZ.glyph, note: pick(CHEM_WATCH) },
+      lucky: { colorName: col[0], colorHex: col[1], num: num, time: time }
+    };
+  }
+
   /* ---------------- result rendering ---------------- */
   var TAIL_SVG = '<svg class="bubble-tail" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 1 L23 12 L0 23 Z" fill="#FFFDF8"/><path d="M0.8 1.8 L21.5 12 L0.8 22.2" fill="none" stroke="#1E1A17" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 
@@ -1995,6 +2278,92 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     hydrateAssets(box);
   }
 
+  function zodiacSignsHtml(selIdx) {
+    var html = '';
+    for (var i = 0; i < ZODIAC_ORDER.length; i++) {
+      var z = zodiacByName(ZODIAC_ORDER[i]);
+      var on = i === selIdx;
+      html += '<button type="button" class="zbtn' + (on ? ' on' : '') + '" data-zidx="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + '<span class="zg" aria-hidden="true">' + z.glyph + '</span><span class="zn">' + esc(z.name) + '</span></button>';
+    }
+    return html;
+  }
+
+  function renderZodiac(d) {
+    var html = '';
+    html += '<div class="profile-strip">'
+      + '<span class="pchip date" id="zDatePill">' + esc(d.dateShort) + '</span>'
+      + '<span class="pchip mirror" id="zSignPill">' + d.glyph + ' ' + esc(d.name) + '</span>'
+      + '<span class="pchip pillar" id="zElementPill">' + esc(d.element) + '</span>'
+      + '<span class="pchip" id="zRulerPill">Ruler · ' + esc(d.ruler) + '</span>'
+      + '</div>';
+
+    html += '<div class="zselect" id="zSelect" role="group" aria-label="Pick a zodiac sign">' + zodiacSignsHtml(d.idx) + '</div>';
+
+    html += '<section class="result-hero zhero">'
+      + '<div class="bubble fact-bubble">'
+      + '<div class="fact-label">✨ The Zodiac says</div>'
+      + '<p class="fact-text" id="zLine">“' + esc(d.line) + '”</p>' + TAIL_SVG + '</div>'
+      + '<div class="hero-stamp" id="zStamp" aria-label="Daily zodiac score ' + d.score + ' out of 100">'
+      + '<div class="hs-top">' + (d.isToday ? 'TODAY’S SCORE' : 'DAY SCORE') + '</div>'
+      + '<div class="hs-num">' + d.score + '<small> / 100</small></div>'
+      + '<div class="hs-cap">' + esc(d.grade.label) + '</div></div>'
+      + '<img class="result-cat" data-asset="cutout" alt="Cat Sage">'
+      + '</section>';
+
+    html += '<div class="result-body">';
+
+    html += '<section class="verdict">'
+      + '<div class="overline">Zodiac sign · ' + esc(d.element) + '</div>'
+      + '<h1 class="verdict-title" id="zTitle">' + d.glyph + ' ' + esc(d.name) + ' <em>' + esc(d.epithet) + '</em></h1>'
+      + '<p class="zmeta" id="zMeta"><span class="elbadge" style="background:' + d.elementColor + '">' + esc(d.element) + '</span><b>Season:</b> ' + esc(d.range) + ' · <b>Ruling Planet:</b> ' + esc(d.ruler) + '</p>'
+      + '</section>';
+
+    html += '<section class="gauges-card" id="zGauges">'
+      + '<div class="g-head"><span class="g-title">' + esc(d.name) + '’s vibe check</span><span class="g-sub">4 gauges</span></div>'
+      + '<div class="gauges">';
+    d.gauges.forEach(function (g) {
+      html += '<div class="gauge"><div class="g-name">' + esc(g.label) + '</div>'
+        + '<div class="g-num">' + g.score + '</div>'
+        + '<div class="g-track"><i style="width:' + g.score + '%;background:' + g.color + '"></i></div>'
+        + '<div class="g-note">' + esc(g.note) + '</div></div>';
+    });
+    html += '</div></section>';
+
+    html += '<section class="dodont" id="zDoDont">'
+      + '<div class="dd do"><span class="dd-lab">DO</span><p id="zDo">' + esc(d.doLine) + '</p></div>'
+      + '<div class="dd dont"><span class="dd-lab">DON’T</span><p id="zDont">' + esc(d.dontLine) + '</p></div>'
+      + '</section>';
+
+    html += '<section class="kcard zchem" id="zChem">'
+      + '<div class="k-head"><span class="k-title">Chemistry</span><span class="k-sub">Best match · Watch out</span></div>'
+      + '<div class="k-row"><span class="k-tag best">BEST MATCH</span><p id="zBest"><b>' + d.best.glyph + ' ' + esc(d.best.name) + '</b> <span>— ' + esc(d.best.note) + '</span></p></div>'
+      + '<div class="k-row"><span class="k-tag warn">WATCH OUT</span><p id="zWatch"><b>' + d.watch.glyph + ' ' + esc(d.watch.name) + '</b> <span>— ' + esc(d.watch.note) + '</span></p></div>'
+      + '</section>';
+
+    html += '<section class="lucky-row" id="zLucky">'
+      + '<div class="lucky-title">Lucky 3<b>for today</b></div>'
+      + '<div class="lucky-items">'
+      + '<span class="lchip" id="zLuckyColor"><span class="sw" style="background:' + d.lucky.colorHex + '"></span>' + esc(d.lucky.colorName) + '</span>'
+      + '<span class="lchip" id="zLuckyNum">🔢 ' + d.lucky.num + '</span>'
+      + '<span class="lchip" id="zLuckyTime">⏰ ' + esc(d.lucky.time) + '</span>'
+      + '</div></section>';
+
+    html += adSlotHtml('adSlotZMid', 'ad-infeed', '🔮', 'Your full birth chart, decoded', 'Love · money · work — one free reading a day');
+
+    html += adSlotHtml('adSlotZBottom', 'ad-320x100', '☕', 'Cozy cafés near you', '5 local spots · a free map guide');
+
+    html += '<p class="r-foot" id="zFoot">For entertainment purposes only. Free daily Zodiac Horoscope.<br>'
+      + '<b>Calc:</b> ' + d.glyph + ' ' + esc(d.name) + ' × ' + esc(d.dateLong) + ' · KST date · deterministic daily read · 0 external requests.<br>'
+      + 'Same day, same read. A new one tomorrow.</p>';
+
+    html += '</div>';
+
+    var box = $('resBody');
+    box.innerHTML = html;
+    hydrateAssets(box);
+  }
+
   function updateDateSwitch() {
     var btns = $('dateSwitch').querySelectorAll('.ds-seg button');
     for (var i = 0; i < btns.length; i++) {
@@ -2003,13 +2372,40 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
   }
-  function updateResult() {
+  function currentZodiacIdx() {
+    if (state.zodiacIdx !== null && state.zodiacIdx !== undefined) return state.zodiacIdx;
     var b = state.birth;
+    if (b.y && b.m && b.d && !validateBirth(b)) {
+      var s = solarOf(b);
+      state.zodiacIdx = zodiacIndexOf(zodiacOf(s.m, s.d).name);
+    } else {
+      var t = ymdFromStr(kstTodayStr());
+      state.zodiacIdx = zodiacIndexOf(zodiacOf(t.m, t.d).name);
+    }
+    return state.zodiacIdx;
+  }
+  function updateTabs() {
+    var btns = $('resTabs').querySelectorAll('button[data-tab]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-tab') === state.tab;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+  function updateResult() {
     var dateStr = shiftYmdStr(kstTodayStr(), state.offset);
-    var d = computeDaily(b, dateStr);
-    state.daily = d;
-    renderResult(d);
+    if (state.tab === 'zodiac') {
+      var zd = computeZodiac(currentZodiacIdx(), dateStr);
+      state.zodiac = zd;
+      renderZodiac(zd);
+    } else {
+      var b = state.birth;
+      var d = computeDaily(b, dateStr);
+      state.daily = d;
+      renderResult(d);
+    }
     updateDateSwitch();
+    updateTabs();
   }
 
   function showView(name) {
@@ -2025,6 +2421,24 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     showFormError(null);
     saveBirth();
     state.offset = 0;
+    state.tab = 'ksaju';
+    state.zodiacIdx = null;
+    updateResult();
+    showView('result');
+  }
+  function openZodiac() {
+    var b = readControls();
+    var valid = b.y && b.m && b.d && !validateBirth(b);
+    if (valid) {
+      var s = solarOf(b);
+      state.zodiacIdx = zodiacIndexOf(zodiacOf(s.m, s.d).name);
+      saveBirth();
+    } else {
+      state.zodiacIdx = null;
+    }
+    showFormError(null);
+    state.offset = 0;
+    state.tab = 'zodiac';
     updateResult();
     showView('result');
   }
@@ -2563,8 +2977,19 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     });
 
     $('btnGetSaju').addEventListener('click', goResult);
+    $('btnZodiacHome').addEventListener('click', openZodiac);
     $('btnHome').addEventListener('click', goHome);
     $('btnEdit').addEventListener('click', goHome);
+
+    $('resTabs').addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-tab]');
+      if (!btn) return;
+      var t = btn.getAttribute('data-tab');
+      if (t === state.tab) return;
+      state.tab = t;
+      if (t === 'zodiac') currentZodiacIdx();
+      updateResult();
+    });
 
     function stepDay(delta) {
       var next = state.offset + delta;
@@ -2581,6 +3006,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     });
 
     $('resBody').addEventListener('click', function (ev) {
+      var zb = ev.target.closest('[data-zidx]');
+      if (zb) {
+        state.zodiacIdx = +zb.getAttribute('data-zidx');
+        updateResult();
+        return;
+      }
       var dl = ev.target.closest('#btnDownload');
       if (dl) { downloadCard(); return; }
       var ad = ev.target.closest('[data-ad]');
@@ -2593,6 +3024,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
   window.__catSage = {
     state: state,
     computeDaily: computeDaily,
+    computeZodiac: computeZodiac,
+    zodiacOrder: ZODIAC_ORDER,
     drawShareCard: drawShareCard,
     cardDataURL: function () { return state.daily ? drawShareCard(state.daily).toDataURL('image/png') : ''; },
     pillarEn: pillarEn,
