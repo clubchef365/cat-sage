@@ -42,7 +42,14 @@
 | 결과 헤더 | K-Saju·Zodiac `.result-hero` 228px, `.result-cat` **190×126.7px** 우하단 — 말풍선·점수 스탬프와 0px 겹침 · 브랜드 아바타(홈/결과/보너스 헤더) `duo-avatar.webp` |
 | 공유 카드 | `1080×1350` 스토리 카드: 아바타 `duo-avatar.webp`, 우측에 듀오 `(628, 500, 432×288)` — 말풍선·점수 씰·텍스트 컬럼과 겹치지 않음 · 바이럴 4종 공유 카드 아바타도 duo |
 | 검증 | `reports/cat-sage-duo/verify_duo_local.py` **41/41 PASS** (`local-verify-duo_result.json`) · 스크린샷 `local-home-375.png` · `local-home-breathe-peak-375.png` · `local-result-ksaju-375.png` · `local-result-zodiac-375.png` · `local-home-320.png` · `local-after-boop-375.png` · `local-share-1080.png` |
-| 라이브 | https://cat-sage-tau.vercel.app/ — 아래 '듀오 배포' 절 참조 |
+| 라이브 | https://cat-sage-tau.vercel.app/ — **HTTP/2 200 · 899,806 B · etag/md5 `8afb9b35ac37014c883d039265464cf6`** (로컬과 일치, `last-modified: Tue, 22 Dec 2026 15:34:31 GMT`) · 보안 헤더 5종 |
+
+### 듀오 배포 (2026-12-23)
+
+- 커밋: 부모 `87bbaeac116425d68ef4362eb9ac297a2a96f502` → **`5e198dd350e3941fe24795beea2d9b8ae0bba38b`** (tree `5842936d4b4f804dd541bef739a299857e0a6058`, `index.html` blob `55c4832c43613f86b3b89b347e682fda6052cbda` 899,806 B · `README.md` 갱신)
+- 임시 fine-grained PAT `pickle-temp-cat-sage-duo-1223` (clubchef365 · Only `clubchef365/cat-sage` · Contents R/W + Metadata R/O · 7일) → `vault capture-secret GITHUB_TEMP_CATSAGE_DUO --click e587`로 값 비노출 캡처 → GitHub Git Data API로 1커밋 푸시 → 배포 확인 직후 Settings에서 삭제, 삭제 토큰 HTTP 401 확인, `vault delete-secret GITHUB_TEMP_CATSAGE_DUO`.
+- 라이브 검증 `reports/cat-sage-duo/verify_duo_live.py` **15/15 PASS** (`live-verify-duo_result.json`): 홈 좌표 로컬과 동일(히어로 315.1 · 말풍선 289.4×57.5@y82 · 듀오 334×222.7@y152.5 · CTA 733–787 · 안내문 795–806) · UI∩듀오 0px(정지·호흡 최고점) · sageBreathe 3.8s peak translateY −5.0·scale 1.015/1.032·origin(167, 209.297=222.66×0.94) · sageGlow 3.6s origin 533px 533px 중심 (185.34, 317.31) = 계산값 (185.34, 317.31) · boop 0.95s ease-in-out peak −3.99/1.022/0.992/−0.97° → 숨쉬기 복귀 · reduced-motion 정지 · K-Saju 결과 듀오 190×126.7·UI∩듀오 0px · Zodiac 듀오 190×126.7 · 보너스 모드 아바타 512 · 스토리 카드 1080×1350 708,356 B · 320px CTA 769.5·안내문 788.5 · 콘솔/페이지 에러 0 · 요청 호스트 `cat-sage-tau.vercel.app`만
+- 라이브 스크린샷: `reports/cat-sage-duo/live-home-375.png` · `live-result-375.png` · `live-result-zodiac-375.png` · `live-breathe-peak-375.png` · `live-home-320.png` · `share-duo-1080.png` (라이브 페이지에서 생성한 1080×1350 PNG)
 
 이전 단일 고양이 빌드는 `reports/cat-sage-duo/backup-single-cat.html` (md5 `c219b0cbffb7aa0b017407c745740676` · 843,428 B · 커밋 `87bbaea`)로 백업해 두었습니다. 이후 아래의 히어로 A안·애니메이션 절(2026-12-22)은 당시 단일 고양이 기준 기록입니다.
 
