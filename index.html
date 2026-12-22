@@ -469,10 +469,10 @@ i, em { font-style: normal; }
 .sg-mouth { transform-box: view-box; transform: scaleY(0); opacity: 0; will-change: transform, opacity; }
 .sg-mouth-k { transform-origin: 397.5px 365.5px; animation: sageMeowK 13s linear infinite; }
 .sg-mouth-t { transform-origin: 695.5px 284px; animation: sageMeowT 16s linear infinite; }
-/* crystal orb — multi-layer glow centred on (533, 533) · whisper-soft rose-coral blush (normal blend so the
-   warm tint reads on the cream paper instead of washing out to white like screen did) */
-.sg-halo { transform-box: view-box; transform-origin: 533px 533px; opacity: .24; animation: sageHalo 3.2s ease-in-out infinite; }
-.sg-rim { transform-box: view-box; transform-origin: 533px 533px; opacity: .22; animation: sageRim 3.2s ease-in-out infinite; }
+/* crystal orb — multi-layer glow centred on (533, 533) · rich ruby-coral crystal (normal blend so the
+   ruby tint reads on the cream paper instead of washing out to white like screen did) */
+.sg-halo { transform-box: view-box; transform-origin: 533px 533px; opacity: .34; animation: sageHalo 3.2s ease-in-out infinite; }
+.sg-rim { transform-box: view-box; transform-origin: 533px 533px; opacity: .32; animation: sageRim 3.2s ease-in-out infinite; }
 .sg-core { transform-box: view-box; transform-origin: 533px 533px; opacity: .6; animation: sageCore 3.2s ease-in-out infinite; }
 .sg-sparkle { transform-box: fill-box; transform-origin: 50% 50%; fill: #FFF6DE; opacity: .2; animation: sageSparkle 2.6s ease-in-out infinite; }
 .sg-sparkle.p2 { animation-duration: 3.0s; animation-delay: .65s; }
@@ -498,19 +498,19 @@ i, em { font-style: normal; }
   50% { opacity: .95; transform: scale(1.09); }
 }
 @keyframes sageHalo {
-  /* whisper-soft rose-coral blush breathing beyond the glass rim (opacity .12 ↔ .36, scale .92 ↔ 1.24) */
-  0%, 100% { opacity: .12; transform: scale(.92); }
-  50% { opacity: .36; transform: scale(1.24); }
+  /* rich ruby-coral aura breathing beyond the glass rim (opacity .22 ↔ .56, scale .92 ↔ 1.24) */
+  0%, 100% { opacity: .22; transform: scale(.92); }
+  50% { opacity: .56; transform: scale(1.24); }
 }
 @keyframes sageCore {
-  /* warm pearl-cream & soft-gold core shimmer (blush-coral only at the edge) inside the sphere */
+  /* warm pearl-gold center → coral-amber → ruby-rose inner edge shimmer inside the sphere */
   0%, 100% { opacity: .36; transform: scale(.95); }
   50% { opacity: .95; transform: scale(1.07); }
 }
 @keyframes sageRim {
-  /* delicate coral-rose-gold rim (opacity .12 ↔ .34) */
-  0%, 100% { opacity: .12; transform: scale(.985); }
-  50% { opacity: .34; transform: scale(1.03); }
+  /* ruby-crimson rim (opacity .22 ↔ .52) */
+  0%, 100% { opacity: .22; transform: scale(.985); }
+  50% { opacity: .52; transform: scale(1.03); }
 }
 @keyframes sageSparkle {
   0%, 100% { opacity: .12; transform: scale(.42) rotate(0deg); }
@@ -596,9 +596,9 @@ i, em { font-style: normal; }
   .sg-mouth { opacity: 0 !important; transform: scaleY(0) !important; }
   .sg-star, .sg-glint, .sg-sparkle { opacity: .85; }
   .sg-glow { opacity: .56; }
-  .sg-halo { opacity: .24; }
+  .sg-halo { opacity: .44; }
   .sg-core { opacity: .72; }
-  .sg-rim { opacity: .22; }
+  .sg-rim { opacity: .38; }
 }
 
 /* ---------- toast ---------- */
@@ -697,7 +697,7 @@ i, em { font-style: normal; }
       <span class="sage-art hero-cat" id="sageHero" role="button" tabindex="0" aria-label="Boop the Cat Sage">
         <img class="sage-img" data-asset="duo" alt="Cat Sage — two cat sages in gat and robes, sharing a fan and a glowing crystal orb">
         <svg class="sage-fx" viewBox="0 0 1080 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
-          <defs><radialGradient id="sgGlow-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E8" stop-opacity=".88"/><stop offset="32%" stop-color="#FFEECB" stop-opacity=".56"/><stop offset="62%" stop-color="#FFE1AF" stop-opacity=".30"/><stop offset="82%" stop-color="#FFCFA8" stop-opacity=".14"/><stop offset="100%" stop-color="#FFB8A2" stop-opacity="0"/></radialGradient><radialGradient id="sgHalo-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F6B0A4" stop-opacity=".72"/><stop offset="26%" stop-color="#EE7866" stop-opacity=".58"/><stop offset="52%" stop-color="#EE7866" stop-opacity=".42"/><stop offset="74%" stop-color="#F6B0A4" stop-opacity=".24"/><stop offset="88%" stop-color="#F6B0A4" stop-opacity=".10"/><stop offset="100%" stop-color="#F6B0A4" stop-opacity="0"/></radialGradient><radialGradient id="sgCore-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF9EC" stop-opacity=".94"/><stop offset="26%" stop-color="#FFF3D4" stop-opacity=".88"/><stop offset="50%" stop-color="#FFE9BC" stop-opacity=".72"/><stop offset="70%" stop-color="#FFDCAA" stop-opacity=".54"/><stop offset="84%" stop-color="#FFC9A6" stop-opacity=".36"/><stop offset="94%" stop-color="#F5A692" stop-opacity=".18"/><stop offset="100%" stop-color="#EE9A86" stop-opacity="0"/></radialGradient><linearGradient id="sgRim-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F09A88" stop-opacity=".9"/><stop offset="30%" stop-color="#F4B9A6" stop-opacity=".92"/><stop offset="60%" stop-color="#FFE2BC" stop-opacity=".88"/><stop offset="82%" stop-color="#F7BCA6" stop-opacity=".85"/><stop offset="100%" stop-color="#EE8E7C" stop-opacity=".88"/></linearGradient></defs>
+          <defs><radialGradient id="sgGlow-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF8E8" stop-opacity=".88"/><stop offset="32%" stop-color="#FFEFD6" stop-opacity=".60"/><stop offset="62%" stop-color="#FFD9C2" stop-opacity=".36"/><stop offset="82%" stop-color="#FFC2B0" stop-opacity=".20"/><stop offset="100%" stop-color="#FF9A84" stop-opacity="0"/></radialGradient><radialGradient id="sgHalo-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF6A57" stop-opacity=".84"/><stop offset="26%" stop-color="#E85843" stop-opacity=".72"/><stop offset="52%" stop-color="#E85843" stop-opacity=".52"/><stop offset="74%" stop-color="#F49A8A" stop-opacity=".30"/><stop offset="88%" stop-color="#F49A8A" stop-opacity=".12"/><stop offset="100%" stop-color="#F49A8A" stop-opacity="0"/></radialGradient><radialGradient id="sgCore-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFF6E6" stop-opacity=".96"/><stop offset="22%" stop-color="#FFF0D2" stop-opacity=".90"/><stop offset="46%" stop-color="#FFD3A4" stop-opacity=".78"/><stop offset="66%" stop-color="#FFA48B" stop-opacity=".62"/><stop offset="84%" stop-color="#F07C66" stop-opacity=".40"/><stop offset="94%" stop-color="#E85B49" stop-opacity=".22"/><stop offset="100%" stop-color="#D94A3A" stop-opacity="0"/></radialGradient><linearGradient id="sgRim-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E04838" stop-opacity=".95"/><stop offset="32%" stop-color="#F06A56" stop-opacity=".95"/><stop offset="62%" stop-color="#FFAE94" stop-opacity=".9"/><stop offset="82%" stop-color="#F06A56" stop-opacity=".9"/><stop offset="100%" stop-color="#DC4636" stop-opacity=".95"/></linearGradient></defs>
           <g class="sg-live"></g>
           <g class="sg-eyes"></g>
           <g class="sg-mouths"></g>
@@ -2755,34 +2755,34 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     return '<svg class="sage-fx" viewBox="0 0 1080 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
       + '<defs><radialGradient id="' + gid + '" cx="50%" cy="50%" r="50%">'
       + '<stop offset="0%" stop-color="#FFF8E8" stop-opacity=".88"/>'
-      + '<stop offset="32%" stop-color="#FFEECB" stop-opacity=".56"/>'
-      + '<stop offset="62%" stop-color="#FFE1AF" stop-opacity=".30"/>'
-      + '<stop offset="82%" stop-color="#FFCFA8" stop-opacity=".14"/>'
-      + '<stop offset="100%" stop-color="#FFB8A2" stop-opacity="0"/>'
+      + '<stop offset="32%" stop-color="#FFEFD6" stop-opacity=".60"/>'
+      + '<stop offset="62%" stop-color="#FFD9C2" stop-opacity=".36"/>'
+      + '<stop offset="82%" stop-color="#FFC2B0" stop-opacity=".20"/>'
+      + '<stop offset="100%" stop-color="#FF9A84" stop-opacity="0"/>'
       + '</radialGradient>'
       + '<radialGradient id="' + hid + '" cx="50%" cy="50%" r="50%">'
-      + '<stop offset="0%" stop-color="#F6B0A4" stop-opacity=".72"/>'
-      + '<stop offset="26%" stop-color="#EE7866" stop-opacity=".58"/>'
-      + '<stop offset="52%" stop-color="#EE7866" stop-opacity=".42"/>'
-      + '<stop offset="74%" stop-color="#F6B0A4" stop-opacity=".24"/>'
-      + '<stop offset="88%" stop-color="#F6B0A4" stop-opacity=".10"/>'
-      + '<stop offset="100%" stop-color="#F6B0A4" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="#FF6A57" stop-opacity=".84"/>'
+      + '<stop offset="26%" stop-color="#E85843" stop-opacity=".72"/>'
+      + '<stop offset="52%" stop-color="#E85843" stop-opacity=".52"/>'
+      + '<stop offset="74%" stop-color="#F49A8A" stop-opacity=".30"/>'
+      + '<stop offset="88%" stop-color="#F49A8A" stop-opacity=".12"/>'
+      + '<stop offset="100%" stop-color="#F49A8A" stop-opacity="0"/>'
       + '</radialGradient>'
       + '<radialGradient id="' + cid + '" cx="50%" cy="50%" r="50%">'
-      + '<stop offset="0%" stop-color="#FFF9EC" stop-opacity=".94"/>'
-      + '<stop offset="26%" stop-color="#FFF3D4" stop-opacity=".88"/>'
-      + '<stop offset="50%" stop-color="#FFE9BC" stop-opacity=".72"/>'
-      + '<stop offset="70%" stop-color="#FFDCAA" stop-opacity=".54"/>'
-      + '<stop offset="84%" stop-color="#FFC9A6" stop-opacity=".36"/>'
-      + '<stop offset="94%" stop-color="#F5A692" stop-opacity=".18"/>'
-      + '<stop offset="100%" stop-color="#EE9A86" stop-opacity="0"/>'
+      + '<stop offset="0%" stop-color="#FFF6E6" stop-opacity=".96"/>'
+      + '<stop offset="22%" stop-color="#FFF0D2" stop-opacity=".90"/>'
+      + '<stop offset="46%" stop-color="#FFD3A4" stop-opacity=".78"/>'
+      + '<stop offset="66%" stop-color="#FFA48B" stop-opacity=".62"/>'
+      + '<stop offset="84%" stop-color="#F07C66" stop-opacity=".40"/>'
+      + '<stop offset="94%" stop-color="#E85B49" stop-opacity=".22"/>'
+      + '<stop offset="100%" stop-color="#D94A3A" stop-opacity="0"/>'
       + '</radialGradient>'
       + '<linearGradient id="' + rid + '" x1="0" y1="0" x2="1" y2="1">'
-      + '<stop offset="0%" stop-color="#F09A88" stop-opacity=".9"/>'
-      + '<stop offset="30%" stop-color="#F4B9A6" stop-opacity=".92"/>'
-      + '<stop offset="60%" stop-color="#FFE2BC" stop-opacity=".88"/>'
-      + '<stop offset="82%" stop-color="#F7BCA6" stop-opacity=".85"/>'
-      + '<stop offset="100%" stop-color="#EE8E7C" stop-opacity=".88"/>'
+      + '<stop offset="0%" stop-color="#E04838" stop-opacity=".95"/>'
+      + '<stop offset="32%" stop-color="#F06A56" stop-opacity=".95"/>'
+      + '<stop offset="62%" stop-color="#FFAE94" stop-opacity=".9"/>'
+      + '<stop offset="82%" stop-color="#F06A56" stop-opacity=".9"/>'
+      + '<stop offset="100%" stop-color="#DC4636" stop-opacity=".95"/>'
       + '</linearGradient></defs>'
       + sageLiveHtml()
       + '<g class="sg-ball">'
