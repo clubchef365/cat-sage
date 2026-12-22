@@ -85,9 +85,10 @@ i, em { font-style: normal; }
 .hero-bubble .big .hl { position: relative; color: var(--coral); display: inline-block; font-style: italic; }
 .hero-bubble .big .hl::after { content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 8px; background: var(--gold); opacity: .65; z-index: -1; border-radius: 3px; transform: rotate(-1.6deg); }
 .hero-bubble .sub { margin-top: 9px; font-size: 10.4px; font-weight: 550; line-height: 1.46; color: var(--ink-2); letter-spacing: -.05px; }
-.hero-cat { position: absolute; right: 0; bottom: -4px; height: 262px; width: auto; z-index: 2; filter: drop-shadow(0 8px 8px rgba(120, 70, 30, .20)); }
-.hero-spark { position: absolute; right: 132px; top: 10px; width: 21px; height: 21px; z-index: 1; color: var(--gold); }
-.hero-spark.s2 { right: 12px; top: 4px; width: 14px; height: 14px; color: var(--coral); }
+.hero-cat { right: 0; bottom: -4px; height: 262px; width: 235.8px; z-index: 2; }
+.hero-cat .sage-img { filter: drop-shadow(0 8px 8px rgba(120, 70, 30, .20)); }
+.hero-spark { position: absolute; right: 132px; top: 10px; width: 21px; height: 21px; z-index: 1; color: var(--gold); transform-origin: 50% 50%; animation: sageTwinkle 3.4s ease-in-out infinite; }
+.hero-spark.s2 { right: 12px; top: 4px; width: 14px; height: 14px; color: var(--coral); animation-duration: 4.3s; animation-delay: .9s; }
 
 .feats { display: flex; gap: 7px; padding: 0 18px; margin-top: 12px; position: relative; z-index: 4; }
 .feat { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; border-radius: 10px; background: rgba(255, 253, 248, .85); border: 1.3px solid var(--line); font-size: 9.6px; font-weight: 700; color: var(--ink-2); letter-spacing: -.05px; white-space: nowrap; }
@@ -189,7 +190,8 @@ i, em { font-style: normal; }
 .hero-stamp .hs-num { font-family: var(--serif); font-size: 26px; font-weight: 900; line-height: .98; letter-spacing: -1px; margin-top: 2px; }
 .hero-stamp .hs-num small { font-family: var(--mono); font-size: 7.4px; font-weight: 700; letter-spacing: 0; }
 .hero-stamp .hs-cap { font-size: 7.3px; font-weight: 750; color: var(--ink-2); margin-top: 2px; }
-.result-cat { position: absolute; right: 0; bottom: -6px; height: 190px; width: auto; z-index: 2; filter: drop-shadow(0 7px 7px rgba(120, 70, 30, .20)); }
+.result-cat { right: 0; bottom: -6px; height: 190px; width: 171px; z-index: 2; }
+.result-cat .sage-img { filter: drop-shadow(0 7px 7px rgba(120, 70, 30, .20)); }
 
 .result-body { flex: 1; display: flex; flex-direction: column; gap: 7px; padding: 8px 14px 0; position: relative; z-index: 3; }
 .verdict { padding: 0 2px; }
@@ -432,13 +434,73 @@ i, em { font-style: normal; }
   .bonus-title { font-size: 21px; }
 }
 
+/* ---------- Cat Sage living animation (pure CSS + inline SVG · 0 external requests) ---------- */
+.sage-art { position: absolute; display: block; aspect-ratio: 504 / 560; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; transform-origin: 50% 92%; animation: sageBreathe 3.6s ease-in-out infinite; will-change: transform; }
+.sage-art:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 16px; }
+.sage-img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.sage-fx { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sg-lid { transform-box: view-box; transform: scaleY(0); opacity: 0; animation: sageLid 8.4s linear infinite; }
+.sg-lid-l { transform-origin: 231px 173px; }
+.sg-lid-r { transform-origin: 328px 163px; }
+.sg-lid-fill { fill: #fbf0da; }
+.sg-lash { fill: none; stroke: #332313; stroke-width: 2.6; stroke-linecap: round; }
+.sg-glow { transform-box: view-box; transform-origin: 433px 468px; mix-blend-mode: screen; opacity: .5; animation: sageGlow 3.6s ease-in-out infinite; }
+.sg-glint { transform-box: fill-box; transform-origin: 50% 50%; opacity: .25; animation: sageTwinkle 2.8s ease-in-out infinite; }
+.sg-glint.g2 { animation-duration: 3.4s; animation-delay: .9s; }
+.sg-glint.g3 { animation-duration: 3.1s; animation-delay: 1.7s; }
+.sg-star { transform-box: fill-box; transform-origin: 50% 50%; opacity: .25; animation: sageTwinkle 3.6s ease-in-out infinite; }
+.sg-star.s1 { animation-duration: 3.3s; animation-delay: .2s; }
+.sg-star.s2 { animation-duration: 4.1s; animation-delay: 1.4s; }
+.sg-star.s3 { animation-duration: 3.7s; animation-delay: 2.2s; }
+.sage-art.boop { animation: sageBoop .52s cubic-bezier(.3, .8, .4, 1) both; }
+
+@keyframes sageBreathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.015); }
+}
+@keyframes sageLid {
+  0%, 43.4% { transform: scaleY(0); opacity: 0; }
+  44.2% { transform: scaleY(.55); opacity: 1; }
+  45% { transform: scaleY(1); opacity: 1; }
+  46.7% { transform: scaleY(1); opacity: 1; }
+  47.6% { transform: scaleY(.5); opacity: 1; }
+  48.5%, 50.2% { transform: scaleY(0); opacity: 0; }
+  51% { transform: scaleY(.55); opacity: 1; }
+  51.8% { transform: scaleY(1); opacity: 1; }
+  53.3% { transform: scaleY(1); opacity: 1; }
+  54.1% { transform: scaleY(.5); opacity: 1; }
+  55%, 100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes sageGlow {
+  0%, 100% { opacity: .42; transform: scale(.92); }
+  50% { opacity: .95; transform: scale(1.09); }
+}
+@keyframes sageTwinkle {
+  0%, 100% { opacity: .22; transform: scale(.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.12) rotate(22deg); }
+}
+@keyframes sageBoop {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  22% { transform: translateY(-7px) scale(1.05, .96) rotate(-2.4deg); }
+  45% { transform: translateY(1px) scale(.96, 1.05) rotate(2deg); }
+  66% { transform: translateY(-3px) scale(1.025, .985) rotate(-1deg); }
+  84% { transform: translateY(0) scale(.99, 1.01) rotate(.4deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sage-art, .sage-art.boop, .sg-lid, .sg-glow, .sg-glint, .sg-star, .hero-spark { animation: none !important; }
+  .sg-lid { opacity: 0; transform: scaleY(0); }
+  .sg-star, .sg-glint { opacity: .85; }
+  .sg-glow { opacity: .55; }
+}
+
 /* ---------- toast ---------- */
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 14px); max-width: min(340px, calc(100vw - 32px)); padding: 10px 14px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 10.5px; font-weight: 700; line-height: 1.4; text-align: center; box-shadow: 3px 3px 0 rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; z-index: 99; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 350px) {
   .brand-sub { white-space: normal; line-height: 1.12; letter-spacing: 0; }
-  .hero-cat { height: 226px; }
+  .hero-cat { height: 226px; width: 203.4px; }
   .hero-bubble { width: 204px; }
   .hero-bubble .big { font-size: 28px; }
   .hero { height: 276px; }
@@ -471,7 +533,18 @@ i, em { font-style: normal; }
         <p class="sub">Korean Four Pillars, translated into English you can actually use. No incense, no jargon.</p>
         <svg class="bubble-tail" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 1 L23 12 L0 23 Z" fill="#FFFDF8"/><path d="M0.8 1.8 L21.5 12 L0.8 22.2" fill="none" stroke="#1E1A17" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
       </div>
-      <img class="hero-cat" data-asset="cutout" alt="Cat Sage — a cat in a gat and robe">
+      <span class="sage-art hero-cat" id="sageHero" role="button" tabindex="0" aria-label="Boop the Cat Sage">
+        <img class="sage-img" data-asset="cutout" alt="Cat Sage — a cat in a gat and robe">
+        <svg class="sage-fx" viewBox="0 0 504 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="sgGlow-h" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="32%" stop-color="#c9efff" stop-opacity=".6"/><stop offset="66%" stop-color="#ffe39a" stop-opacity=".3"/><stop offset="100%" stop-color="#ffe39a" stop-opacity="0"/></radialGradient></defs>
+          <g class="sg-ball"><circle class="sg-glow" cx="433" cy="468" r="48" fill="url(#sgGlow-h)"/><g transform="translate(412 452) scale(.7)"><path class="sg-glint g1" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#ffffff"/></g><g transform="translate(450 463) scale(.5)"><path class="sg-glint g2" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#ffffff"/></g><g transform="translate(431 491) scale(.55)"><path class="sg-glint g3" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#ffffff"/></g></g>
+          <g class="sg-stars"><g transform="translate(452 72) scale(1.2)"><path class="sg-star s1" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#F2B705"/></g><g transform="translate(482 300) scale(.95)"><path class="sg-star s2" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#FFC93C"/></g><g transform="translate(44 390) scale(1)"><path class="sg-star s3" d="M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z" fill="#F2B705"/></g></g>
+          <g class="sg-lids">
+            <g class="sg-lid sg-lid-l"><path class="sg-lid-fill" d="M199 178 C205 173.2 220 172.4 238 173.8 C250 175 259 178.6 263.8 186.5 C263.4 192.8 257.5 198 247 200.8 C237 203.8 223 203.4 213 198.8 C204.8 194.6 199.4 186 199 178 Z"/><path class="sg-lash" d="M201 180.5 C207 189.5 218.5 198.2 232 200.6 C245 202.9 256 197.4 261.8 190.3"/></g>
+            <g class="sg-lid sg-lid-r"><path class="sg-lid-fill" d="M302.5 186 C304.5 176.2 313 169.6 327 165.4 C336 162.8 345.5 162.6 353 165.8 C354 170.6 351.4 178 346 184.4 C340 191.2 331.4 195 321.5 194.6 C312.4 194.2 305.6 190.6 302.5 186 Z"/><path class="sg-lash" d="M304 186.6 C309.5 192.2 318 194.6 328.5 193.6 C339 192.4 348 184 351.8 170"/></g>
+          </g>
+        </svg>
+      </span>
     </section>
 
     <button type="button" class="zlaunch" id="btnZodiacHome" aria-label="Open Daily Zodiac Horoscope">
@@ -2399,6 +2472,47 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     }
   }
 
+  /* Cat Sage living art: cut-out + inline SVG overlay (eyelids, crystal-ball glow, gold stars).
+     Same 504×560 viewBox as cat-sage-cutout.webp, so measured eye coordinates map 1:1. */
+  var SAGE_STAR = 'M0 -9 L2.3 -2.3 L9 0 L2.3 2.3 L0 9 L-2.3 2.3 L-9 0 L-2.3 -2.3 Z';
+  var SAGE_LID_L_FILL = 'M199 178 C205 173.2 220 172.4 238 173.8 C250 175 259 178.6 263.8 186.5 C263.4 192.8 257.5 198 247 200.8 C237 203.8 223 203.4 213 198.8 C204.8 194.6 199.4 186 199 178 Z';
+  var SAGE_LID_L_LASH = 'M201 180.5 C207 189.5 218.5 198.2 232 200.6 C245 202.9 256 197.4 261.8 190.3';
+  var SAGE_LID_R_FILL = 'M302.5 186 C304.5 176.2 313 169.6 327 165.4 C336 162.8 345.5 162.6 353 165.8 C354 170.6 351.4 178 346 184.4 C340 191.2 331.4 195 321.5 194.6 C312.4 194.2 305.6 190.6 302.5 186 Z';
+  var SAGE_LID_R_LASH = 'M304 186.6 C309.5 192.2 318 194.6 328.5 193.6 C339 192.4 348 184 351.8 170';
+
+  function sageStar(x, y, s, cls, fill) {
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path class="' + cls + '" d="' + SAGE_STAR + '" fill="' + fill + '"/></g>';
+  }
+
+  function sageArtHtml(cls, alt, uid) {
+    var gid = 'sgGlow-' + uid;
+    return '<span class="sage-art ' + cls + '" role="button" tabindex="0" aria-label="Boop the Cat Sage">'
+      + '<img class="sage-img" data-asset="cutout" alt="' + esc(alt) + '">'
+      + '<svg class="sage-fx" viewBox="0 0 504 560" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">'
+      + '<defs><radialGradient id="' + gid + '" cx="50%" cy="50%" r="50%">'
+      + '<stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>'
+      + '<stop offset="32%" stop-color="#c9efff" stop-opacity=".6"/>'
+      + '<stop offset="66%" stop-color="#ffe39a" stop-opacity=".3"/>'
+      + '<stop offset="100%" stop-color="#ffe39a" stop-opacity="0"/>'
+      + '</radialGradient></defs>'
+      + '<g class="sg-ball">'
+      + '<circle class="sg-glow" cx="433" cy="468" r="48" fill="url(#' + gid + ')"/>'
+      + sageStar(412, 452, 0.7, 'sg-glint g1', '#ffffff')
+      + sageStar(450, 463, 0.5, 'sg-glint g2', '#ffffff')
+      + sageStar(431, 491, 0.55, 'sg-glint g3', '#ffffff')
+      + '</g>'
+      + '<g class="sg-stars">'
+      + sageStar(452, 72, 1.2, 'sg-star s1', '#F2B705')
+      + sageStar(482, 300, 0.95, 'sg-star s2', '#FFC93C')
+      + sageStar(44, 390, 1.0, 'sg-star s3', '#F2B705')
+      + '</g>'
+      + '<g class="sg-lids">'
+      + '<g class="sg-lid sg-lid-l"><path class="sg-lid-fill" d="' + SAGE_LID_L_FILL + '"/><path class="sg-lash" d="' + SAGE_LID_L_LASH + '"/></g>'
+      + '<g class="sg-lid sg-lid-r"><path class="sg-lid-fill" d="' + SAGE_LID_R_FILL + '"/><path class="sg-lash" d="' + SAGE_LID_R_LASH + '"/></g>'
+      + '</g>'
+      + '</svg></span>';
+  }
+
   function renderResult(d) {
     var html = '';
     html += '<div class="profile-strip">'
@@ -2415,7 +2529,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       + '<div class="hs-top">' + (d.isToday ? 'TODAY’S SCORE' : 'DAY SCORE') + '</div>'
       + '<div class="hs-num">' + d.score + '<small> / 100</small></div>'
       + '<div class="hs-cap">' + esc(d.grade.label) + '</div></div>'
-      + '<img class="result-cat" data-asset="cutout" alt="Cat Sage">'
+      + sageArtHtml('result-cat', 'Cat Sage', 'r')
       + '</section>';
 
     html += '<div class="result-body">';
@@ -2511,7 +2625,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       + '<div class="hs-top">' + (d.isToday ? 'TODAY’S SCORE' : 'DAY SCORE') + '</div>'
       + '<div class="hs-num">' + d.score + '<small> / 100</small></div>'
       + '<div class="hs-cap">' + esc(d.grade.label) + '</div></div>'
-      + '<img class="result-cat" data-asset="cutout" alt="Cat Sage">'
+      + sageArtHtml('result-cat', 'Cat Sage', 'r')
       + '</section>';
 
     html += '<div class="result-body">';
@@ -4655,6 +4769,25 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (dl) { downloadCard(); return; }
       var ad = ev.target.closest('[data-ad]');
       if (ad) { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); }
+    });
+
+    /* Cat Sage boop — tap the sage for a quick CSS bounce (0.5s, then back to breathing) */
+    function boopSage(el) {
+      if (!el) return;
+      el.classList.remove('boop');
+      void el.offsetWidth;
+      el.classList.add('boop');
+      clearTimeout(el._boopTimer);
+      el._boopTimer = setTimeout(function () { el.classList.remove('boop'); }, 560);
+    }
+    $('app').addEventListener('click', function (ev) {
+      var sg = ev.target && ev.target.closest ? ev.target.closest('.sage-art') : null;
+      if (sg) boopSage(sg);
+    });
+    $('app').addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      var sg = ev.target && ev.target.closest ? ev.target.closest('.sage-art') : null;
+      if (sg) { ev.preventDefault(); boopSage(sg); }
     });
 
     initCardAssets();
