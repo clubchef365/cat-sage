@@ -798,7 +798,7 @@ html.s-intro-open, html.s-intro-open body { overflow: hidden !important; }
 </head>
 <body>
 <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="auto" playsinline webkit-playsinline aria-hidden="true"></audio>
-<!-- Samsung Internet only: every-visit mystical intro curtain (revealed by the inline gate right below; hidden for everyone else) -->
+<!-- Mystical intro curtain (revealed by the inline gate right below; scope set in /admin · default Samsung Internet only) -->
 <div id="samsungIntro" class="s-intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
   <div class="s-intro-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="s-intro-card">
@@ -813,13 +813,24 @@ html.s-intro-open, html.s-intro-open body { overflow: hidden !important; }
   </div>
 </div>
 <script>
-/* Samsung Internet intro gate — runs while the page is still parsing (no home flash).
-   Only /SamsungBrowser/i · every page load / reload · never on file:// (offline mini-app). */
+/* Mystical intro gate — runs while the page is still parsing (no home flash).
+   scope = localStorage['catsage_intro_scope'] (last value from /admin; default 'samsung'):
+     'all'     → every web browser, every page load / reload
+     'samsung' → /SamsungBrowser/i only, every page load / reload
+     'off'     → nobody
+   Never on file:// (offline mini-app). app.js refreshes the cache from DB and opens/closes
+   the curtain if the scope changed since the cached value. */
 (function () {
   try {
-    var ua = navigator.userAgent || '';
-    if (!/SamsungBrowser/i.test(ua)) return;
     if (window.location && window.location.protocol === 'file:') return;
+    var scope = 'samsung';
+    try {
+      var cached = window.localStorage.getItem('catsage_intro_scope');
+      if (cached === 'samsung' || cached === 'all' || cached === 'off') scope = cached;
+    } catch (e) {}
+    var ua = navigator.userAgent || '';
+    var show = scope === 'all' || (scope === 'samsung' && /SamsungBrowser/i.test(ua));
+    if (!show) return;
     var el = document.getElementById('samsungIntro');
     if (!el) return;
     el.hidden = false;
@@ -5485,6 +5496,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     intro_subtitle: 'Your fate awaits in silence and sound.',
     intro_btn_sound: 'Enter with Sound',
     intro_btn_silent: 'Enter silently',
+    intro_scope: 'samsung',
+    intro_image_url: null,
     bgm_url: null,
     bgm_title: '고요한 꿈 (Suno)',
     bgm_volume: 0.25,
@@ -5694,6 +5707,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     if (t) { LIVE.intro_btn_sound = t; if (intro) intro.setBtnSound(t); }
     t = cleanText(cfg.intro_btn_silent, 40);
     if (t) { LIVE.intro_btn_silent = t; if (intro) intro.setBtnSilent(t); }
+    /* Mystical intro exposure scope (samsung | all | off) — updates the localStorage cache and
+       opens/closes the curtain when the DB value differs from the parse-time cached value. */
+    applyIntroScope(cfg.intro_scope);
+    /* Intro circular image (catsage-assets/intro/*) — valid http(s) URL replaces the built-in
+       duo-avatar; empty/invalid URL or a load error keeps/restores the built-in avatar. */
+    applyIntroImage(cfg.intro_image_url);
     if (cfg.bgm_volume != null) {
       var v = parseFloat(cfg.bgm_volume);
       if (!isNaN(v)) { v = Math.max(0.05, Math.min(0.80, v)); LIVE.bgm_volume = v; bgm.setVolume(v); }
@@ -5730,7 +5749,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (typeof window.fetch !== 'function') return;
       if (window.location && window.location.protocol === 'file:') return; /* offline mini-app file: defaults */
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-      var url = SB_URL + '/rest/v1/catsage_settings?id=eq.main&select=hero_title,hero_subtitle,bubble_left,bubble_right,cta_primary,cta_secondary,notice_text,share_tagline,intro_title,intro_subtitle,intro_btn_sound,intro_btn_silent,bgm_url,bgm_title,bgm_volume,ads_config,seo_title,seo_description,seo_keywords,og_title,og_description,og_image_url';
+      var url = SB_URL + '/rest/v1/catsage_settings?id=eq.main&select=hero_title,hero_subtitle,bubble_left,bubble_right,cta_primary,cta_secondary,notice_text,share_tagline,intro_title,intro_subtitle,intro_btn_sound,intro_btn_silent,intro_scope,intro_image_url,bgm_url,bgm_title,bgm_volume,ads_config,seo_title,seo_description,seo_keywords,og_title,og_description,og_image_url';
       window.fetch(url, {
         method: 'GET',
         headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Accept': 'application/json' },
@@ -6082,9 +6101,13 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     };
   })();
 
-  /* ---------------- Samsung Internet intro curtain (every page load) ----------------
-     Markup (#samsungIntro) + the inline gate live in template.html; the gate reveals it for
-     /SamsungBrowser/i on every entry / reload (no sessionStorage gate).
+  /* ---------------- Mystical intro curtain (scope from /admin · default Samsung Internet) ----------------
+     Markup (#samsungIntro) + the inline gate live in template.html. The inline gate reads the cached
+     scope (localStorage['catsage_intro_scope']) at parse time (0ms): 'all' = every web browser,
+     'samsung' = /SamsungBrowser/i only, 'off' = never · file:// (offline mini-app) never shows it.
+     After loadLiveSettings() returns the latest intro_scope, applySettings() → applyIntroScope()
+     refreshes the cache and opens the curtain (if it now applies and the visitor has not interacted
+     yet) or closes it immediately (if 'off' or the browser no longer matches).
      · "Enter with Sound" → bgm.enterWithSound() inside the click's own event stack (audio.play()
        runs synchronously), then fade the curtain out (opacity .35s → hidden).
      · "Enter silently" → bgm.pause(true): remembers the muted preference + disarms first-gesture
@@ -6095,6 +6118,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var isOpen = !!(el && !el.hidden);
     var closing = false;
     var hideTimer = 0;
+    var bound = false;
+    var interacted = false;
 
     function introVisible() { return isOpen && !closing && !!el && !el.hidden; }
     function lockScroll() {
@@ -6102,6 +6127,35 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     }
     function unlockScroll() {
       try { document.documentElement.classList.remove('s-intro-open'); } catch (e) {}
+    }
+    function bind() {
+      if (bound) return;
+      var bs = $('btnIntroSound');
+      var bl = $('btnIntroSilent');
+      if (bs) bs.addEventListener('click', onSound);
+      if (bl) bl.addEventListener('click', onSilent);
+      bound = true;
+    }
+    function open() {
+      if (!el) return;
+      if (isOpen && !closing && !el.hidden) return;
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; }
+      closing = false;
+      isOpen = true;
+      el.hidden = false;
+      el.classList.remove('is-out');
+      el.removeAttribute('aria-hidden');
+      lockScroll();
+      bind();
+      var bs = $('btnIntroSound');
+      if (bs) { try { bs.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function hideNow() {
+      if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; }
+      closing = false;
+      isOpen = false;
+      unlockScroll();
+      if (el) { el.hidden = true; el.classList.remove('is-out'); el.setAttribute('aria-hidden', 'true'); }
     }
     function close() {
       if (!introVisible()) return;
@@ -6152,18 +6206,66 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       t = clean(t);
       if (b && t && b.textContent !== t) b.textContent = t;
     }
+    function markInteracted() { interacted = true; }
     function init() {
       if (!el) return;
+      bind();
+      /* remember any visitor interaction: a DB scope update to 'all' must not pop the curtain
+         over someone who already started using the page */
+      ['touchstart', 'pointerdown', 'click', 'keydown', 'scroll'].forEach(function (evt) {
+        try { document.addEventListener(evt, markInteracted, { capture: true, passive: true }); } catch (e) {}
+      });
       if (!isOpen) return;
       lockScroll();
       var bs = $('btnIntroSound');
-      var bl = $('btnIntroSilent');
-      if (bs) bs.addEventListener('click', onSound);
-      if (bl) bl.addEventListener('click', onSilent);
       if (bs) { try { bs.focus({ preventScroll: true }); } catch (e) {} }
     }
-    return { init: init, isOpen: introVisible, setTitle: setTitle, setSubtitle: setSubtitle, setBtnSound: setBtnSound, setBtnSilent: setBtnSilent, close: close };
+    return { init: init, isOpen: introVisible, hasInteracted: function () { return interacted; }, open: open, hideNow: hideNow, setTitle: setTitle, setSubtitle: setSubtitle, setBtnSound: setBtnSound, setBtnSilent: setBtnSilent, close: close };
   })();
+
+  /* intro_scope from /admin: 'samsung' (default) | 'all' | 'off' — null/unknown falls back to 'samsung' */
+  function introScopeApplies(scope) {
+    try { if (window.location && window.location.protocol === 'file:') return false; } catch (e) { return false; }
+    if (scope === 'all') return true;
+    if (scope === 'off') return false;
+    return /SamsungBrowser/i.test(navigator.userAgent || '');
+  }
+  function applyIntroScope(raw) {
+    var scope = String(raw == null ? '' : raw).trim().toLowerCase();
+    if (scope !== 'all' && scope !== 'off' && scope !== 'samsung') scope = 'samsung';
+    LIVE.intro_scope = scope;
+    try { window.localStorage.setItem('catsage_intro_scope', scope); } catch (e) {}
+    if (introScopeApplies(scope)) {
+      if (!intro.isOpen() && !intro.hasInteracted()) intro.open();
+    } else if (intro.isOpen()) {
+      intro.hideNow();
+    }
+  }
+
+  /* intro_image_url from /admin: swap ONLY the mystical intro's circular avatar img.
+     Invalid/empty URL → built-in duo-avatar stays; an image load error restores it. */
+  function applyIntroImage(rawUrl) {
+    var img = document.querySelector('#samsungIntro .s-intro-avatar img');
+    if (!img) return;
+    var def = (window.CAT_ASSETS && window.CAT_ASSETS.avatar) || '';
+    var url = safeHttpUrl(rawUrl);
+    if (!url) {
+      if (img.getAttribute('data-intro-custom')) {
+        img.removeAttribute('data-intro-custom');
+        img.onerror = null;
+        if (def) img.src = def;
+      }
+      return;
+    }
+    if (img.getAttribute('data-intro-custom') === url) return;
+    img.setAttribute('data-intro-custom', url);
+    img.onerror = function () {
+      img.onerror = null;
+      img.removeAttribute('data-intro-custom');
+      if (def) img.src = def;
+    };
+    img.src = url;
+  }
 
   /* ---------------- wiring ---------------- */
   function init() {

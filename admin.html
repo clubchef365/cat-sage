@@ -62,12 +62,15 @@ button { font: inherit; color: inherit; }
 .back-link { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- tabs ---------- */
-.tabs { display: flex; gap: 8px; padding: 4px 14px 0; }
-.tab { flex: 1; min-height: 44px; border: 2px solid var(--ink); border-radius: 14px 14px 0 0; background: var(--paper-2); font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 -2px 0 rgba(30,26,23,.08) inset; }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 4px 14px 8px; }
+@media (min-width: 620px) { .tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.tab { min-width: 0; min-height: 42px; padding: 0 4px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper-2); font-weight: 800; font-size: 12.5px; letter-spacing: -.1px; white-space: nowrap; cursor: pointer; box-shadow: 2px 2px 0 rgba(30,26,23,.16); }
 .tab.on { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 rgba(232,88,67,.55); }
+.tab:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 
 .pane { padding: 10px 14px 0; }
 .pane[hidden] { display: none; }
+.card[hidden] { display: none !important; }
 
 /* ---------- cards & forms ---------- */
 .card { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); padding: 14px 13px 14px; margin-bottom: 12px; }
@@ -75,11 +78,13 @@ button { font: inherit; color: inherit; }
 .hint { font-size: 11px; font-weight: 550; color: var(--muted); line-height: 1.45; }
 label.field { display: block; margin-top: 11px; font-size: 12px; font-weight: 800; color: var(--ink); }
 label.field .sub { display: block; font-size: 10px; font-weight: 550; color: var(--muted); margin-top: 1px; }
-label.field input[type="text"], label.field input[type="url"], label.field input[type="email"], label.field input[type="password"], label.field input[type="number"], label.field textarea, label.field select {
+label.field input[type="text"], label.field input[type="url"], label.field input[type="email"], label.field input[type="password"], label.field input[type="number"], label.field textarea, label.field select,
+.card input[type="text"], .card input[type="url"], .card input[type="email"], .card input[type="password"], .card input[type="number"], .card textarea, .card select {
   width: 100%; margin-top: 5px; min-height: 42px; padding: 8px 10px; border: 1.6px solid var(--ink); border-radius: 10px; background: var(--paper-2); font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); outline: none;
 }
-label.field textarea { font-size: 15px; line-height: 1.4; resize: vertical; min-height: 62px; }
-label.field input:focus, label.field textarea:focus, label.field select:focus { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral-soft); }
+label.field textarea, .card textarea { font-size: 15px; line-height: 1.4; resize: vertical; min-height: 62px; }
+label.field input:focus, label.field textarea:focus, label.field select:focus,
+.card input:focus, .card textarea:focus, .card select:focus { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral-soft); }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media (max-width: 420px) { .row2 { grid-template-columns: 1fr; gap: 0; } }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
@@ -93,7 +98,31 @@ label.field input:focus, label.field textarea:focus, label.field select:focus { 
 
 /* ---------- save bar ---------- */
 .savebar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 10px; background: rgba(250,243,231,.94); border: 1.6px solid var(--ink); border-radius: 999px; backdrop-filter: blur(4px); }
-.saved-at { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted); padding-left: 4px; line-height: 1.3; }
+.saved-at { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted); padding-left: 4px; line-height: 1.3; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.savebar-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+
+/* ---------- intro scope select ---------- */
+.scope-group { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+.scope-opt { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 11px; border: 1.6px solid var(--ink); border-radius: 12px; background: var(--paper-2); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
+.scope-opt.on { background: var(--coral-soft); border-color: var(--coral-deep); box-shadow: 2px 2px 0 var(--coral-deep); }
+.scope-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.scope-opt input:focus-visible + .scope-dot { outline: 2px solid var(--coral); outline-offset: 2px; }
+.scope-dot { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); position: relative; }
+.scope-opt.on .scope-dot { border-color: var(--coral-deep); background: var(--coral); }
+.scope-opt.on .scope-dot::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+.scope-copy { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
+.scope-copy b { font-size: 13px; font-weight: 850; }
+.scope-copy small { font-size: 10px; font-weight: 600; color: var(--muted); }
+.scope-opt.on .scope-copy small { color: var(--ink-2); }
+.intro-sep { border: 0; border-top: 1.4px dashed var(--line); margin: 14px 0 2px; }
+.intro-img-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.intro-img-prev { flex: none; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; border: 2px solid var(--ink); background: radial-gradient(circle at 34% 28%, #FFE1C4 0%, #E85843 55%, #6E2433 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(232,88,67,.16), 2px 2px 0 var(--ink); }
+.intro-img-prev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.intro-img-default { font-size: 36px; line-height: 1; filter: drop-shadow(0 1px 0 rgba(0,0,0,.25)); }
+.intro-img-info { min-width: 0; flex: 1; }
+.intro-img-meta { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; line-height: 1.45; word-break: break-word; }
+.intro-img-info .upload-line { margin-top: 0; }
+.intro-img-info .upload-note { display: block; margin-top: 5px; }
 
 /* ---------- BGM ---------- */
 .bgm-status { margin-top: 10px; padding: 9px 10px; border-radius: 10px; background: var(--paper-2); border: 1.4px dashed var(--line); font-size: 11.5px; font-weight: 650; color: var(--ink-2); word-break: break-all; }
@@ -213,19 +242,26 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     </header>
 
     <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
-      <button type="button" role="tab" id="tabEdit" class="tab on" aria-selected="true">✏️ 편집</button>
-      <button type="button" role="tab" id="tabStats" class="tab" aria-selected="false">📈 통계</button>
+      <button type="button" role="tab" id="tabText" class="tab on" data-tab="text" aria-selected="true" aria-controls="paneEdit">✏️ 문구</button>
+      <button type="button" role="tab" id="tabIntro" class="tab" data-tab="intro" aria-selected="false" aria-controls="paneEdit">✨ 인트로</button>
+      <button type="button" role="tab" id="tabBgm" class="tab" data-tab="bgm" aria-selected="false" aria-controls="paneEdit">🎵 BGM</button>
+      <button type="button" role="tab" id="tabAds" class="tab" data-tab="ads" aria-selected="false" aria-controls="paneEdit">📢 광고</button>
+      <button type="button" role="tab" id="tabSeo" class="tab" data-tab="seo" aria-selected="false" aria-controls="paneEdit">🔍 SEO</button>
+      <button type="button" role="tab" id="tabStats" class="tab" data-tab="stats" aria-selected="false" aria-controls="paneStats">📈 통계</button>
     </nav>
 
-    <!-- ---------------- EDIT PANE ---------------- -->
+    <!-- ---------------- EDIT PANE (5 edit tabs share one pane + one save bar) ---------------- -->
     <div id="paneEdit" class="pane">
-      <div class="savebar">
+      <div class="savebar" id="savebar">
         <span class="saved-at" id="savedAt">설정 불러오는 중…</span>
-        <button type="button" class="btn primary small" id="btnSaveTop">저장하기</button>
+        <div class="savebar-actions">
+          <button type="button" class="btn small" id="btnResetDefaults" title="기본값으로 되돌리기" aria-label="기본값으로 되돌리기">↺ 기본값</button>
+          <button type="button" class="btn primary small" id="btnSaveTop">저장하기</button>
+        </div>
       </div>
       <div id="editMsg" class="msg" hidden></div>
 
-      <section class="card" aria-labelledby="hText">
+      <section class="card" data-tab="text" aria-labelledby="hText">
         <h2 id="hText">문구 편집</h2>
         <p class="hint">저장하면 라이브 Cat Sage 화면에 바로 반영돼요. 빈 칸은 기본값으로 보여요.</p>
         <label class="field" for="fHeroTitle">타이틀<span class="sub">상단 브랜드 제목 · 기본 Cat Sage</span></label>
@@ -257,13 +293,9 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         <label class="field" for="fShareTagline">공유 카드 문구<span class="sub">공유 시트·공유 메시지 문구 · 기본 Read your day with two Korean fortune-telling cats — free, no signup.</span></label>
         <textarea id="fShareTagline" maxlength="200" rows="2"></textarea>
 
-        <div class="row-actions">
-          <button type="button" class="btn" id="btnResetDefaults">기본값으로 되돌리기</button>
-          <button type="button" class="btn primary" id="btnSave">저장하기</button>
-        </div>
       </section>
 
-      <section class="card" aria-labelledby="hBgm">
+      <section class="card" data-tab="bgm" aria-labelledby="hBgm" hidden>
         <h2 id="hBgm">배경음악 (BGM)</h2>
         <p class="hint">MP3 · M4A · WAV · OGG (최대 10MB). 업로드하면 사이트의 🔇/🔊 토글 소리가 새 곡으로 바뀌어요.</p>
         <div class="bgm-status" id="bgmStatus">불러오는 중…</div>
@@ -284,15 +316,50 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         </div>
       </section>
 
-      <section class="card" aria-labelledby="hAds">
+      <section class="card" data-tab="ads" aria-labelledby="hAds" hidden>
         <h2 id="hAds">광고 · 배너 관리</h2>
         <p class="hint">슬롯 3곳을 각각 켜고 끄거나, 샘플 배너 · 직접 이미지 배너 · Google AdSense 중에 고를 수 있어요. 저장하면 라이브에 바로 반영돼요. (오프라인 미니앱은 기본 샘플 배너 유지)</p>
         <div id="adsWrap"></div>
       </section>
 
-      <section class="card" aria-labelledby="hIntro">
-        <h2 id="hIntro">신비 인트로 문구 (삼성 브라우저)</h2>
-        <p class="hint">삼성 인터넷(Samsung Browser)으로 들어올 때 먼저 뜨는 신비 인트로 화면의 문구예요. 다른 브라우저에는 표시되지 않아요. 저장하면 다음 방문부터 바로 반영돼요.</p>
+      <section class="card" data-tab="intro" aria-labelledby="hIntro" hidden>
+        <h2 id="hIntro">신비 인트로</h2>
+        <p class="hint">첫 화면에 뜨는 신비 인트로의 노출 대상과 문구를 정해요. 저장하면 다음 방문부터 바로 반영돼요.</p>
+
+        <div class="scope-group" id="introScopeGroup" role="radiogroup" aria-label="인트로 노출 대상">
+          <label class="scope-opt on" for="fIntroScopeSamsung">
+            <input type="radio" name="introScope" id="fIntroScopeSamsung" value="samsung" checked>
+            <span class="scope-dot" aria-hidden="true"></span>
+            <span class="scope-copy"><b>삼성 브라우저만</b><small>기본 · Samsung Internet에서만 매번 표시</small></span>
+          </label>
+          <label class="scope-opt" for="fIntroScopeAll">
+            <input type="radio" name="introScope" id="fIntroScopeAll" value="all">
+            <span class="scope-dot" aria-hidden="true"></span>
+            <span class="scope-copy"><b>모든 브라우저 전체</b><small>Chrome · Safari · Instagram 등 모든 방문자에게 표시</small></span>
+          </label>
+          <label class="scope-opt" for="fIntroScopeOff">
+            <input type="radio" name="introScope" id="fIntroScopeOff" value="off">
+            <span class="scope-dot" aria-hidden="true"></span>
+            <span class="scope-copy"><b>끄기</b><small>어떤 브라우저에서도 인트로를 숨김</small></span>
+          </label>
+        </div>
+
+        <hr class="intro-sep">
+
+        <label class="field">인트로 이미지<span class="sub">권장 512×512px (1:1 정사각형) · 원형으로 표시 · PNG/JPG/WEBP 최대 5MB</span></label>
+        <div class="intro-img-row">
+          <div class="intro-img-prev" id="introImagePrev" aria-label="인트로 이미지 미리보기"></div>
+          <div class="intro-img-info">
+            <div class="intro-img-meta" id="introImageMeta">기본 이미지 · 512×512px · 62.9KB</div>
+            <div class="upload-line">
+              <span class="btn gold file-btn">🖼 이미지 선택<input type="file" id="introImageFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-label="인트로 이미지 선택"></span>
+              <button type="button" class="btn small" id="btnIntroImageClear">기본 이미지 복원</button>
+            </div>
+            <div class="upload-note" id="introImageNote">원형(1:1)으로 잘려서 보여요 · 정사각형을 권장해요</div>
+          </div>
+        </div>
+
+        <hr class="intro-sep">
 
         <label class="field" for="fIntroTitle">인트로 제목<span class="sub">기본 Cat Sage</span></label>
         <input id="fIntroTitle" type="text" maxlength="60" autocomplete="off">
@@ -307,7 +374,7 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         <input id="fIntroBtnSilent" type="text" maxlength="40" autocomplete="off">
       </section>
 
-      <section class="card" aria-labelledby="hSeo">
+      <section class="card" data-tab="seo" aria-labelledby="hSeo" hidden>
         <h2 id="hSeo">SEO · 공유 메타태그</h2>
         <p class="hint">검색 결과와 카카오톡·인스타·스레드·X·디스코드 공유 미리보기에 쓰여요. 저장하면 서버가 HTML 원본에 바로 주입해요.</p>
 
@@ -388,8 +455,12 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     intro_title: 'Cat Sage',
     intro_subtitle: 'Your fate awaits in silence and sound.',
     intro_btn_sound: 'Enter with Sound',
-    intro_btn_silent: 'Enter silently'
+    intro_btn_silent: 'Enter silently',
+    intro_scope: 'samsung',
+    intro_image_url: null
   };
+  var INTRO_SCOPES = ['samsung', 'all', 'off'];
+  var INTRO_SCOPE_IDS = { samsung: 'fIntroScopeSamsung', all: 'fIntroScopeAll', off: 'fIntroScopeOff' };
 
   var SLOTS = [
     { key: 'slot1', title: '슬롯 1 · 홈', desc: '홈 하단 · 320×100 · #adSlotHome' },
@@ -408,6 +479,8 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     ads: null,
     currentBgmUrl: '',
     currentOgImageUrl: '',
+    currentIntroImageUrl: '',
+    introImageBytes: null,
     days: 7,
     statsLoaded: false,
     saving: false
@@ -505,7 +578,7 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     $('viewAdmin').hidden = false;
     $('adminEmail').textContent = (state.session && state.session.user && state.session.user.email) || '';
     renderAdsSkeleton();
-    switchTab('edit');
+    switchTab('text');
     loadSettings();
   }
 
@@ -558,6 +631,90 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
   function setVal(id, v) { var el = $(id); if (el) el.value = v == null ? '' : v; }
   function getVal(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
 
+  function normalizeIntroScope(v) {
+    v = String(v == null ? '' : v).trim().toLowerCase();
+    return INTRO_SCOPES.indexOf(v) !== -1 ? v : DEFAULTS.intro_scope;
+  }
+  function syncIntroScopeUI() {
+    var opts = document.querySelectorAll('#introScopeGroup .scope-opt');
+    for (var i = 0; i < opts.length; i++) {
+      var inp = opts[i].querySelector('input[type="radio"]');
+      opts[i].classList.toggle('on', !!(inp && inp.checked));
+    }
+  }
+  function setIntroScope(v) {
+    v = normalizeIntroScope(v);
+    INTRO_SCOPES.forEach(function (s) {
+      var el = $(INTRO_SCOPE_IDS[s]);
+      if (el) el.checked = (s === v);
+    });
+    syncIntroScopeUI();
+  }
+  function getIntroScope() {
+    var el = document.querySelector('input[name="introScope"]:checked');
+    return normalizeIntroScope(el ? el.value : DEFAULTS.intro_scope);
+  }
+
+  /* ---------- intro image preview + actual size (px / KB) ---------- */
+  var DEFAULT_INTRO_IMAGE_META = '기본 이미지 · 512×512px · 62.9KB';
+  function fmtBytes(n) {
+    if (!(n > 0)) return '';
+    if (n >= 1024 * 1024) return (n / 1048576).toFixed(1) + 'MB';
+    return (n / 1024).toFixed(1) + 'KB';
+  }
+  function introImageMetaText(w, h, bytes) {
+    var dims = w + '×' + h + 'px';
+    var size = bytes > 0 ? fmtBytes(bytes) : '';
+    var shape = (w === h) ? '1:1' : '정사각형 권장(원형으로 잘림)';
+    return dims + (size ? ' · ' + size : '') + ' · ' + shape;
+  }
+  function renderIntroImageMeta(url) {
+    var meta = $('introImageMeta');
+    if (!meta) return;
+    if (!url) { meta.textContent = DEFAULT_INTRO_IMAGE_META; return; }
+    var probe = new Image();
+    probe.onload = function () {
+      if (state.currentIntroImageUrl !== url) return;
+      var known = state.introImageBytes;
+      if (known > 0) { meta.textContent = introImageMetaText(probe.naturalWidth, probe.naturalHeight, known); return; }
+      meta.textContent = probe.naturalWidth + '×' + probe.naturalHeight + 'px · 용량 확인 중…';
+      var finish = function (bytes) {
+        if (state.currentIntroImageUrl !== url) return;
+        if (bytes > 0) state.introImageBytes = bytes;
+        meta.textContent = introImageMetaText(probe.naturalWidth, probe.naturalHeight, bytes);
+      };
+      try {
+        fetch(url, { method: 'HEAD' }).then(function (r) {
+          var cl = parseInt(r.headers.get('content-length') || '', 10);
+          finish(isNaN(cl) ? 0 : cl);
+        }).catch(function () { finish(0); });
+      } catch (e) { finish(0); }
+    };
+    probe.onerror = function () {
+      if (state.currentIntroImageUrl === url) meta.textContent = '이미지를 불러오지 못했어요 · 기본 이미지가 사용돼요';
+    };
+    probe.src = url;
+  }
+  function renderIntroPreview() {
+    var prev = $('introImagePrev');
+    if (!prev) return;
+    prev.innerHTML = '';
+    var url = state.currentIntroImageUrl;
+    if (url) {
+      var img = document.createElement('img');
+      img.alt = '인트로 이미지 미리보기';
+      img.src = url;
+      prev.appendChild(img);
+    } else {
+      var ph = document.createElement('span');
+      ph.className = 'intro-img-default';
+      ph.setAttribute('aria-hidden', 'true');
+      ph.textContent = '🐾';
+      prev.appendChild(ph);
+    }
+    renderIntroImageMeta(url);
+  }
+
   function fillForm(s) {
     setVal('fHeroTitle', s.hero_title || DEFAULTS.hero_title);
     setVal('fHeroSubtitle', s.hero_subtitle || DEFAULTS.hero_subtitle);
@@ -571,6 +728,10 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     setVal('fIntroSubtitle', s.intro_subtitle || DEFAULTS.intro_subtitle);
     setVal('fIntroBtnSound', s.intro_btn_sound || DEFAULTS.intro_btn_sound);
     setVal('fIntroBtnSilent', s.intro_btn_silent || DEFAULTS.intro_btn_silent);
+    setIntroScope(s.intro_scope);
+    state.currentIntroImageUrl = safeUrl(s.intro_image_url || '');
+    state.introImageBytes = null;
+    renderIntroPreview();
     setVal('fSeoTitle', s.seo_title || DEFAULTS.seo_title);
     setVal('fSeoDescription', s.seo_description || DEFAULTS.seo_description);
     setVal('fSeoKeywords', s.seo_keywords || DEFAULTS.seo_keywords);
@@ -846,6 +1007,41 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     });
   }
 
+  function uploadIntroImage(f) {
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { setMsg('editMsg', '인트로 이미지는 최대 5MB까지 올릴 수 있어요. (' + (f.size / 1048576).toFixed(1) + 'MB)', 'err'); return; }
+    if (!/^image\/(png|jpeg|webp)$/i.test(f.type || '')) { setMsg('editMsg', '인트로 이미지는 PNG · JPG · WEBP만 올릴 수 있어요.', 'err'); return; }
+    var note = $('introImageNote');
+    note.textContent = '업로드 중…';
+    setMsg('editMsg', '', '');
+    var path = 'intro/' + Date.now() + '-' + safeName(f.name || 'intro.png');
+    var mime = /^image\/jpeg$/i.test(f.type || '') ? 'image/jpeg' : (/^image\/webp$/i.test(f.type || '') ? 'image/webp' : 'image/png');
+    uploadToBucket(path, f, mime).then(function () {
+      var url = publicUrl(path);
+      state.currentIntroImageUrl = url;
+      state.introImageBytes = f.size;
+      renderIntroPreview();
+      note.textContent = '업로드 완료 · 「저장하기」를 누르면 반영';
+      setMsg('editMsg', '인트로 이미지를 올렸어요. 「저장하기」를 누르면 인트로에 반영돼요.', 'warn');
+    }).catch(function (e) {
+      note.textContent = '업로드 실패';
+      setMsg('editMsg', '인트로 이미지 업로드 실패: ' + e.message, 'err');
+    });
+  }
+
+  function handleIntroImageFile(ev) {
+    var f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (f) uploadIntroImage(f);
+  }
+
+  function clearIntroImage() {
+    state.currentIntroImageUrl = '';
+    state.introImageBytes = null;
+    renderIntroPreview();
+    setMsg('editMsg', '기본 이미지로 되돌렸어요. 「저장하기」를 누르면 반영돼요.', 'warn');
+  }
+
   function uploadOgImage(f) {
     if (!f) return;
     if (f.size > 5 * 1024 * 1024) { setMsg('editMsg', '공유 이미지는 최대 5MB까지 올릴 수 있어요. (' + (f.size / 1048576).toFixed(1) + 'MB)', 'err'); return; }
@@ -923,6 +1119,8 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         intro_subtitle: getVal('fIntroSubtitle') || null,
         intro_btn_sound: getVal('fIntroBtnSound') || null,
         intro_btn_silent: getVal('fIntroBtnSilent') || null,
+        intro_scope: getIntroScope(),
+        intro_image_url: state.currentIntroImageUrl || null,
         seo_title: getVal('fSeoTitle') || null,
         seo_description: getVal('fSeoDescription').replace(/\r?\n+/g, ' ') || null,
         seo_keywords: getVal('fSeoKeywords') || null,
@@ -983,6 +1181,10 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     setVal('fIntroSubtitle', DEFAULTS.intro_subtitle);
     setVal('fIntroBtnSound', DEFAULTS.intro_btn_sound);
     setVal('fIntroBtnSilent', DEFAULTS.intro_btn_silent);
+    setIntroScope(DEFAULTS.intro_scope);
+    state.currentIntroImageUrl = '';
+    state.introImageBytes = null;
+    renderIntroPreview();
     setVal('fSeoTitle', DEFAULTS.seo_title);
     setVal('fSeoDescription', DEFAULTS.seo_description);
     setVal('fSeoKeywords', DEFAULTS.seo_keywords);
@@ -997,15 +1199,25 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
   }
 
   /* ---------------- tabs ---------------- */
+  var EDIT_TABS = ['text', 'intro', 'bgm', 'ads', 'seo'];
   function switchTab(name) {
-    var isEdit = name !== 'stats';
-    $('paneEdit').hidden = !isEdit;
-    $('paneStats').hidden = isEdit;
-    $('tabEdit').classList.toggle('on', isEdit);
-    $('tabStats').classList.toggle('on', !isEdit);
-    $('tabEdit').setAttribute('aria-selected', isEdit ? 'true' : 'false');
-    $('tabStats').setAttribute('aria-selected', isEdit ? 'false' : 'true');
-    if (!isEdit && (!state.statsLoaded || true)) loadStats();
+    if (name !== 'stats' && EDIT_TABS.indexOf(name) === -1) name = 'text';
+    var isStats = name === 'stats';
+    $('paneEdit').hidden = isStats;
+    $('paneStats').hidden = !isStats;
+    var tabs = document.querySelectorAll('.tabs .tab[data-tab]');
+    for (var i = 0; i < tabs.length; i++) {
+      var t = tabs[i];
+      var isOn = t.getAttribute('data-tab') === name;
+      t.classList.toggle('on', isOn);
+      t.setAttribute('aria-selected', isOn ? 'true' : 'false');
+    }
+    /* only the card(s) of the active edit tab are visible; inputs stay in the DOM so values survive tab switches */
+    var cards = document.querySelectorAll('#paneEdit .card[data-tab]');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].hidden = isStats || cards[j].getAttribute('data-tab') !== name;
+    }
+    if (isStats) loadStats();
   }
 
   /* ---------------- stats ---------------- */
@@ -1217,14 +1429,25 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
   });
   on($('btnLogout'), 'click', function () { logout('로그아웃했어요.'); });
 
-  on($('tabEdit'), 'click', function () { switchTab('edit'); });
-  on($('tabStats'), 'click', function () { switchTab('stats'); });
+  var tabBtns = document.querySelectorAll('.tabs .tab[data-tab]');
+  for (var tbi = 0; tbi < tabBtns.length; tbi++) {
+    (function (btn) {
+      on(btn, 'click', function () { switchTab(btn.getAttribute('data-tab')); });
+    })(tabBtns[tbi]);
+  }
+  var scopeRadios = document.querySelectorAll('input[name="introScope"]');
+  for (var sri = 0; sri < scopeRadios.length; sri++) {
+    on(scopeRadios[sri], 'change', syncIntroScopeUI);
+  }
+  syncIntroScopeUI();
 
   on($('btnSave'), 'click', saveSettings);
   on($('btnSaveTop'), 'click', saveSettings);
   on($('btnSaveBottom'), 'click', saveSettings);
   on($('btnResetDefaults'), 'click', resetDefaults);
   on($('bgmFile'), 'change', handleBgmFile);
+  on($('introImageFile'), 'change', handleIntroImageFile);
+  on($('btnIntroImageClear'), 'click', clearIntroImage);
   on($('ogImageFile'), 'change', handleOgImageFile);
   on($('btnOgImageClear'), 'click', clearOgImage);
   on($('btnBgmRestore'), 'click', restoreDefaultBgm);
