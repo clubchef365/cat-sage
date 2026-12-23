@@ -725,10 +725,109 @@ i, em { font-style: normal; }
   .result-bar .brand-name { white-space: nowrap; }
   .result-bar .pill-top { padding: 0 7px; }
 }
+
+/* ---------- Samsung Internet first-visit mystical intro curtain ----------
+   Shown only when /SamsungBrowser/i (revealed by the inline gate right below the markup);
+   other browsers never see it. Midnight indigo veil + ruby/gold crystal-orb halo + drifting
+   gold dust, all CSS (no external images or libraries). prefers-reduced-motion respected. */
+html.s-intro-open, html.s-intro-open body { overflow: hidden !important; }
+.s-intro { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px 22px calc(24px + env(safe-area-inset-bottom, 0px)); overflow: hidden; overscroll-behavior: contain; touch-action: none;
+  background:
+    radial-gradient(64% 44% at 50% 30%, rgba(232, 88, 67, .30) 0%, rgba(232, 88, 67, 0) 70%),
+    radial-gradient(54% 38% at 50% 64%, rgba(242, 183, 5, .13) 0%, rgba(242, 183, 5, 0) 72%),
+    linear-gradient(160deg, rgba(20, 16, 34, .92) 0%, rgba(35, 24, 48, .90) 52%, rgba(22, 17, 31, .95) 100%);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  opacity: 1; transition: opacity .35s ease; }
+.s-intro[hidden] { display: none; }
+.s-intro.is-out { opacity: 0; pointer-events: none; }
+.s-intro-stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.s-intro-stars i { position: absolute; display: block; width: 3px; height: 3px; border-radius: 50%; background: #FFE7B0; box-shadow: 0 0 10px 2px rgba(242, 183, 5, .75); opacity: .2; animation: sStarFloat 6s ease-in-out infinite; }
+.s-intro-stars i:nth-child(1) { top: 11%; left: 12%; width: 3px; height: 3px; animation-duration: 7s; animation-delay: -.4s; }
+.s-intro-stars i:nth-child(2) { top: 19%; right: 14%; width: 2px; height: 2px; background: #FFD9C9; box-shadow: 0 0 8px 2px rgba(232, 88, 67, .8); animation-duration: 6.2s; animation-delay: -2.1s; }
+.s-intro-stars i:nth-child(3) { top: 31%; left: 7%; width: 2px; height: 2px; animation-duration: 5.4s; animation-delay: -1.2s; }
+.s-intro-stars i:nth-child(4) { top: 63%; right: 8%; width: 3px; height: 3px; background: #FFD9C9; box-shadow: 0 0 9px 2px rgba(232, 88, 67, .7); animation-duration: 7.4s; animation-delay: -3.3s; }
+.s-intro-stars i:nth-child(5) { top: 76%; left: 15%; width: 2px; height: 2px; animation-duration: 6.6s; animation-delay: -2.7s; }
+.s-intro-stars i:nth-child(6) { top: 84%; right: 19%; width: 3px; height: 3px; animation-duration: 5.8s; animation-delay: -.9s; }
+.s-intro-stars i:nth-child(7) { top: 7%; right: 33%; width: 2px; height: 2px; background: #FFF3D6; box-shadow: 0 0 8px 2px rgba(255, 243, 214, .7); animation-duration: 6.9s; animation-delay: -4.1s; }
+.s-intro-stars i:nth-child(8) { top: 44%; right: 6%; width: 2px; height: 2px; background: #FFD9C9; box-shadow: 0 0 8px 2px rgba(232, 88, 67, .75); animation-duration: 5.1s; animation-delay: -1.8s; }
+.s-intro-card { position: relative; z-index: 2; width: 100%; max-width: 332px; padding: 30px 24px 16px; border-radius: 30px; border: 1px solid rgba(242, 183, 5, .26); text-align: center;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(120, 70, 110, .30) 0%, rgba(35, 24, 48, 0) 60%), linear-gradient(180deg, rgba(43, 30, 64, .62) 0%, rgba(24, 17, 40, .52) 100%);
+  box-shadow: 0 24px 70px rgba(4, 2, 10, .6), inset 0 0 46px rgba(232, 88, 67, .10);
+  animation: sIntroPop .55s cubic-bezier(.22, .8, .3, 1) both; }
+.s-intro-orb { position: relative; width: 96px; height: 96px; margin: 4px auto 18px; display: flex; align-items: center; justify-content: center; }
+.s-intro-orb::before { content: ''; position: absolute; inset: -34px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(232, 88, 67, .55) 0%, rgba(232, 88, 67, .28) 34%, rgba(232, 88, 67, .08) 56%, rgba(232, 88, 67, 0) 72%);
+  filter: blur(2px); animation: sOrbBreath 4s ease-in-out infinite; }
+.s-intro-orb::after { content: ''; position: absolute; inset: -13px; border-radius: 50%; border: 1.5px solid rgba(242, 183, 5, .55); pointer-events: none;
+  box-shadow: 0 0 16px rgba(242, 183, 5, .45), inset 0 0 14px rgba(242, 183, 5, .28), 0 0 30px rgba(232, 88, 67, .35);
+  animation: sOrbRing 4s ease-in-out infinite; }
+.s-intro-avatar { position: relative; z-index: 1; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; border: 2px solid rgba(247, 233, 210, .85);
+  background: radial-gradient(circle at 34% 28%, #FFE1C4 0%, #E85843 55%, #6E2433 100%);
+  box-shadow: 0 0 0 4px rgba(232, 88, 67, .16), 0 0 22px rgba(232, 88, 67, .55), 0 0 46px rgba(242, 183, 5, .22); }
+.s-intro-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+.s-intro-avatar img[src] { opacity: 1; }
+.s-intro-title { margin: 0; font-family: var(--serif); font-size: 34px; font-weight: 900; letter-spacing: -.5px; line-height: 1.05; color: #F7E7C6; text-shadow: 0 0 18px rgba(242, 183, 5, .38), 0 2px 0 rgba(0, 0, 0, .35); overflow-wrap: anywhere; }
+.s-intro-divider { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 190px; margin: 12px auto 10px; color: #F2B705; font-size: 11px; line-height: 1; text-shadow: 0 0 10px rgba(242, 183, 5, .65); }
+.s-intro-divider::before, .s-intro-divider::after { content: ''; flex: 1; height: 1px; }
+.s-intro-divider::before { background: linear-gradient(90deg, rgba(242, 183, 5, 0), rgba(242, 183, 5, .55)); }
+.s-intro-divider::after { background: linear-gradient(90deg, rgba(242, 183, 5, .55), rgba(242, 183, 5, 0)); }
+.s-intro-line { margin: 0 auto 22px; max-width: 260px; font-size: 13.5px; font-weight: 500; line-height: 1.5; letter-spacing: .01em; color: rgba(243, 229, 206, .88); }
+.s-intro-sound { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 12px 16px; border-radius: 999px; border: 1px solid rgba(242, 183, 5, .62); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(135deg, #C33F2C 0%, #8E2A3F 52%, #4C2148 100%); color: #FFF6E4; font-size: 15.5px; font-weight: 800; letter-spacing: .01em;
+  box-shadow: 0 0 0 3px rgba(242, 183, 5, .10), 0 0 24px rgba(232, 88, 67, .50), inset 0 1px 0 rgba(255, 228, 186, .28);
+  animation: sBtnAura 3.6s ease-in-out infinite; transition: transform .12s ease; }
+.s-intro-sound:hover { filter: brightness(1.08); }
+.s-intro-sound:active { transform: translateY(1px) scale(.99); }
+.s-intro-silent { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 8px; padding: 10px 18px; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; color: rgba(243, 223, 182, .80); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(243, 223, 182, .45); }
+.s-intro-silent:hover { color: #F7E7C6; }
+@keyframes sIntroPop { 0% { opacity: 0; transform: translateY(16px) scale(.96); } 100% { opacity: 1; transform: none; } }
+@keyframes sStarFloat { 0%, 100% { opacity: .15; transform: translate3d(0, 4px, 0) scale(.8); } 50% { opacity: .95; transform: translate3d(0, -10px, 0) scale(1.2); } }
+@keyframes sOrbBreath { 0%, 100% { opacity: .72; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes sOrbRing { 0%, 100% { opacity: .6; transform: scale(.97); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes sBtnAura { 0%, 100% { box-shadow: 0 0 0 3px rgba(242, 183, 5, .08), 0 0 18px rgba(232, 88, 67, .42), inset 0 1px 0 rgba(255, 228, 186, .24); } 50% { box-shadow: 0 0 0 4px rgba(242, 183, 5, .16), 0 0 32px rgba(232, 88, 67, .65), inset 0 1px 0 rgba(255, 228, 186, .34); } }
+@media (prefers-reduced-motion: reduce) {
+  .s-intro, .s-intro-card, .s-intro-orb::before, .s-intro-orb::after, .s-intro-stars i, .s-intro-sound { animation: none !important; transition: none !important; }
+  .s-intro-stars i { opacity: .6; }
+}
+@media (max-width: 350px) {
+  .s-intro { padding-left: 16px; padding-right: 16px; }
+  .s-intro-card { padding: 26px 18px 12px; }
+  .s-intro-title { font-size: 30px; }
+}
 </style>
 </head>
 <body>
 <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="auto" playsinline webkit-playsinline aria-hidden="true"></audio>
+<!-- Samsung Internet only: first-visit mystical intro curtain (revealed by the inline gate right below; hidden for everyone else) -->
+<div id="samsungIntro" class="s-intro" role="dialog" aria-modal="true" aria-labelledby="introTitle" hidden>
+  <div class="s-intro-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="s-intro-card">
+    <div class="s-intro-orb">
+      <div class="s-intro-avatar"><img data-asset="avatar" alt="Bongbong and Bongsun, the Cat Sage duo"></div>
+    </div>
+    <h2 class="s-intro-title" id="introTitle">Cat Sage</h2>
+    <div class="s-intro-divider" aria-hidden="true">✦</div>
+    <p class="s-intro-line">Your fate awaits in silence and sound.</p>
+    <button type="button" class="s-intro-sound" id="btnIntroSound">🔊 Enter with Sound</button>
+    <button type="button" class="s-intro-silent" id="btnIntroSilent">Enter silently</button>
+  </div>
+</div>
+<script>
+/* Samsung Internet first-visit intro gate — runs while the page is still parsing (no home flash).
+   Only /SamsungBrowser/i · once per session (sessionStorage) · never on file:// (offline mini-app). */
+(function () {
+  try {
+    var ua = navigator.userAgent || '';
+    if (!/SamsungBrowser/i.test(ua)) return;
+    if (window.location && window.location.protocol === 'file:') return;
+    if (window.sessionStorage && sessionStorage.getItem('catsage_intro_done') === '1') return;
+    var el = document.getElementById('samsungIntro');
+    if (!el) return;
+    el.hidden = false;
+    document.documentElement.classList.add('s-intro-open');
+  } catch (e) {}
+})();
+</script>
 <main id="app">
 
   <!-- ============================ HOME ============================ -->
@@ -5564,7 +5663,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     if (!cfg || typeof cfg !== 'object') return;
     var t;
     t = cleanText(cfg.hero_title, 80);
-    if (t) { LIVE.hero_title = t; setTextAll('.brand-name', t); }
+    if (t) { LIVE.hero_title = t; setTextAll('.brand-name', t); if (intro) intro.setTitle(t); }
     t = cleanText(cfg.hero_subtitle, 120);
     if (t) { LIVE.hero_subtitle = t; setTextAll('.brand-sub', t); }
     t = cleanText(cfg.bubble_left, 80);
@@ -5856,8 +5955,17 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       saveMuted(false);
       start(450, 'toggle');
     }
+    /* Intro curtain "Enter with Sound": clear any saved mute and start inside the click's own
+       event stack (audible branch of toggle(), idempotent while a play() is already in flight). */
+    function enterWithSound() {
+      saveMuted(false);
+      if (playing || starting) return;
+      start(450, 'intro');
+    }
     function onFirstGesture(ev) {
       if (!autoArmed) return;
+      /* while the Samsung intro curtain is up, only its own two buttons decide how to enter */
+      if (intro && intro.isOpen && intro.isOpen()) return;
       var t = ev && ev.target;
       if (t && t.closest && t.closest('#btnBgmToggle, [data-bgm-toggle]')) return; // the button's own click handles it
       if (mutedPref()) { autoArmed = false; disarm(); return; } // muted on purpose — never autoplay
@@ -5949,6 +6057,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       render: render,
       start: start,
       toggle: toggle,
+      enterWithSound: enterWithSound,
+      pause: pause,
       isPlaying: function () { return playing; },
       isAutoArmed: function () { return autoArmed; },
       get targetVolume() { return BGM_VOLUME; },
@@ -5958,6 +6068,75 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       setTitle: setTitle,
       setSrc: setSrc
     };
+  })();
+
+  /* ---------------- Samsung Internet first-visit intro curtain ----------------
+     Markup (#samsungIntro) + the inline gate live in template.html; the gate reveals it only for
+     /SamsungBrowser/i on the first visit of a session (sessionStorage['catsage_intro_done']).
+     · "Enter with Sound" → bgm.enterWithSound() inside the click's own event stack (audio.play()
+       runs synchronously), mark done, then fade the curtain out (opacity .35s → hidden).
+     · "Enter silently" → bgm.pause(true): remembers the muted preference + disarms first-gesture
+       autoplay, mark done, fade out.
+     · While open, html.s-intro-open locks background scrolling; removed immediately on close. */
+  var intro = (function () {
+    var el = $('samsungIntro');
+    var isOpen = !!(el && !el.hidden);
+    var closing = false;
+    var hideTimer = 0;
+
+    function introVisible() { return isOpen && !closing && !!el && !el.hidden; }
+    function rememberDone() {
+      try { window.sessionStorage.setItem('catsage_intro_done', '1'); } catch (e) {}
+    }
+    function lockScroll() {
+      try { document.documentElement.classList.add('s-intro-open'); } catch (e) {}
+    }
+    function unlockScroll() {
+      try { document.documentElement.classList.remove('s-intro-open'); } catch (e) {}
+    }
+    function close() {
+      if (!introVisible()) return;
+      closing = true;
+      isOpen = false;
+      unlockScroll();
+      el.classList.add('is-out');
+      el.setAttribute('aria-hidden', 'true');
+      if (hideTimer) clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        hideTimer = 0;
+        if (el) { el.hidden = true; el.classList.remove('is-out'); }
+      }, 380);
+    }
+    function onSound(ev) {
+      if (!introVisible()) return;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      rememberDone();
+      bgm.enterWithSound();   /* same event stack → audio.play() runs inside this click */
+      close();
+    }
+    function onSilent(ev) {
+      if (!introVisible()) return;
+      if (ev && ev.preventDefault) ev.preventDefault();
+      rememberDone();
+      bgm.pause(true);        /* muted preference remembered + first-gesture autoplay disarmed */
+      close();
+    }
+    function setTitle(t) {
+      var h = $('introTitle');
+      if (h && t && h.textContent !== t) h.textContent = t;
+    }
+    function init() {
+      if (!el) return;
+      setTitle(LIVE.hero_title);
+      if (!isOpen) return;
+      lockScroll();
+      var bs = $('btnIntroSound');
+      var bl = $('btnIntroSilent');
+      if (bs) bs.addEventListener('click', onSound);
+      if (bl) bl.addEventListener('click', onSilent);
+      if (bs) { try { bs.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    return { init: init, isOpen: introVisible, setTitle: setTitle, close: close };
   })();
 
   /* ---------------- wiring ---------------- */
@@ -6200,6 +6379,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (sg) { ev.preventDefault(); boopSage(sg); }
     });
 
+    intro.init();
     bgm.arm();
     bgm.render();
     initCardAssets();
@@ -6228,6 +6408,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     openShare: openShare,
     closeShare: closeShare,
     bgm: bgm,
+    intro: intro,
     cardDataURL: function () { return state.daily ? drawShareCard(state.daily).toDataURL('image/png') : ''; },
     bonusCardDataURL: function (mode) { return state.bonusData ? drawBonusCard(mode, state.bonusData).toDataURL('image/png') : ''; },
     pillarEn: pillarEn,
