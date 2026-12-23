@@ -255,8 +255,8 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     </header>
 
     <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
-      <button type="button" role="tab" id="tabText" class="tab on" data-tab="text" aria-selected="true" aria-controls="paneEdit">✏️ 문구</button>
-      <button type="button" role="tab" id="tabIntro" class="tab" data-tab="intro" aria-selected="false" aria-controls="paneEdit">✨ 인트로</button>
+      <button type="button" role="tab" id="tabIntro" class="tab on" data-tab="intro" aria-selected="true" aria-controls="paneEdit">🏠 메인</button>
+      <button type="button" role="tab" id="tabText" class="tab" data-tab="text" aria-selected="false" aria-controls="paneEdit">✏️ 문구</button>
       <button type="button" role="tab" id="tabBgm" class="tab" data-tab="bgm" aria-selected="false" aria-controls="paneEdit">🎵 BGM</button>
       <button type="button" role="tab" id="tabAds" class="tab" data-tab="ads" aria-selected="false" aria-controls="paneEdit">📢 광고</button>
       <button type="button" role="tab" id="tabSeo" class="tab" data-tab="seo" aria-selected="false" aria-controls="paneEdit">🔍 SEO</button>
@@ -274,12 +274,9 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
       </div>
       <div id="editMsg" class="msg" hidden></div>
 
-      <section class="card" data-tab="text" aria-labelledby="hText">
-        <h2 id="hText">문구 편집</h2>
-        <p class="hint">저장하면 라이브 Cat Sage 화면에 바로 반영돼요. 빈 칸은 기본값으로 보여요.</p>
-
-        <hr class="intro-sep">
-        <h3 class="hero-sec-title" id="hHeroImage">🖼 메인 캐릭터 이미지</h3>
+      <!-- ---------------- 🏠 메인 탭 ① 메인 캐릭터 이미지 ---------------- -->
+      <section class="card" data-tab="intro" aria-labelledby="hHeroImage">
+        <h2 id="hHeroImage">🖼 메인 캐릭터 이미지</h2>
         <p class="hint">기본 이미지는 눈·입·꼬리·수정구 애니메이션이 전부 켜지고, 새 이미지로 바꾸면 좌표 고정 효과는 자동으로 꺼지고 숨쉬기·별 반짝임만 유지돼요.</p>
         <label class="field">메인 캐릭터 이미지 <span style="font-weight:600;color:#8C7D70">(홈 히어로)</span><span class="sub">권장 512×512px (1:1 정사각형) · 원형으로 표시 · PNG/JPG/WEBP 최대 5MB</span></label>
         <div class="intro-img-row">
@@ -298,8 +295,65 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
           <span class="track" aria-hidden="true"></span>
           <span class="tg-copy"><b>✨ 별 반짝임 효과</b><small>새 이미지로 바꿨을 때만 보여요 · 끄면 숨쉬기만 유지</small></span>
         </label>
+      </section>
+
+      <!-- ---------------- 🏠 메인 탭 ② 신비 인트로 ---------------- -->
+      <section class="card" data-tab="intro" aria-labelledby="hIntro">
+        <h2 id="hIntro">신비 인트로</h2>
+        <p class="hint">첫 화면에 뜨는 신비 인트로의 노출 대상과 문구를 정해요. 저장하면 다음 방문부터 바로 반영돼요.</p>
+
+        <div class="scope-group" id="introScopeGroup" role="radiogroup" aria-label="인트로 노출 대상">
+          <label class="scope-opt on" for="fIntroScopeSamsung">
+            <input type="radio" name="introScope" id="fIntroScopeSamsung" value="samsung" checked>
+            <span class="scope-dot" aria-hidden="true"></span>
+            <span class="scope-copy"><b>삼성 브라우저만</b><small>기본 · Samsung Internet에서만 매번 표시</small></span>
+          </label>
+          <label class="scope-opt" for="fIntroScopeAll">
+            <input type="radio" name="introScope" id="fIntroScopeAll" value="all">
+            <span class="scope-dot" aria-hidden="true"></span>
+            <span class="scope-copy"><b>모든 브라우저 전체</b><small>Chrome · Safari · Instagram 등 모든 방문자에게 표시</small></span>
+          </label>
+          <label class="scope-opt" for="fIntroScopeOff">
+            <input type="radio" name="introScope" id="fIntroScopeOff" value="off">
+            <span class="scope-dot" aria-hidden="true"></span>
+            <span class="scope-copy"><b>끄기</b><small>어떤 브라우저에서도 인트로를 숨김</small></span>
+          </label>
+        </div>
 
         <hr class="intro-sep">
+
+        <label class="field">인트로 이미지<span class="sub">권장 512×512px (1:1 정사각형) · 원형으로 표시 · PNG/JPG/WEBP 최대 5MB</span></label>
+        <div class="intro-img-row">
+          <div class="intro-img-prev" id="introImagePrev" aria-label="인트로 이미지 미리보기"></div>
+          <div class="intro-img-info">
+            <div class="intro-img-meta" id="introImageMeta">기본 이미지 · 512×512px · 62.9KB</div>
+            <div class="upload-line">
+              <span class="btn gold file-btn">🖼 이미지 선택<input type="file" id="introImageFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-label="인트로 이미지 선택"></span>
+              <button type="button" class="btn small" id="btnIntroImageClear">기본 이미지 복원</button>
+            </div>
+            <div class="upload-note" id="introImageNote">원형(1:1)으로 잘려서 보여요 · 정사각형을 권장해요</div>
+          </div>
+        </div>
+
+        <hr class="intro-sep">
+
+        <label class="field" for="fIntroTitle">인트로 제목<span class="sub">기본 Cat Sage</span></label>
+        <input id="fIntroTitle" type="text" maxlength="60" autocomplete="off">
+
+        <label class="field" for="fIntroSubtitle">인트로 한 줄 문구<span class="sub">기본 Your fate awaits in silence and sound.</span></label>
+        <input id="fIntroSubtitle" type="text" maxlength="140" autocomplete="off">
+
+        <label class="field" for="fIntroBtnSound">사운드 입장 버튼 문구<span class="sub">기본 Enter with Sound · 앞의 🔊 아이콘은 자동으로 붙어요</span></label>
+        <input id="fIntroBtnSound" type="text" maxlength="40" autocomplete="off">
+
+        <label class="field" for="fIntroBtnSilent">조용히 입장 링크 문구<span class="sub">기본 Enter silently</span></label>
+        <input id="fIntroBtnSilent" type="text" maxlength="40" autocomplete="off">
+      </section>
+
+      <section class="card" data-tab="text" aria-labelledby="hText" hidden>
+        <h2 id="hText">문구 편집</h2>
+        <p class="hint">저장하면 라이브 Cat Sage 화면에 바로 반영돼요. 빈 칸은 기본값으로 보여요.</p>
+
         <label class="field" for="fHeroTitle">타이틀<span class="sub">상단 브랜드 제목 · 기본 Cat Sage</span></label>
         <input id="fHeroTitle" type="text" maxlength="80" autocomplete="off">
 
@@ -356,58 +410,6 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         <h2 id="hAds">광고 · 배너 관리</h2>
         <p class="hint">슬롯 3곳을 각각 켜고 끄거나, 샘플 배너 · 직접 이미지 배너 · Google AdSense 중에 고를 수 있어요. 저장하면 라이브에 바로 반영돼요. (오프라인 미니앱은 기본 샘플 배너 유지)</p>
         <div id="adsWrap"></div>
-      </section>
-
-      <section class="card" data-tab="intro" aria-labelledby="hIntro" hidden>
-        <h2 id="hIntro">신비 인트로</h2>
-        <p class="hint">첫 화면에 뜨는 신비 인트로의 노출 대상과 문구를 정해요. 저장하면 다음 방문부터 바로 반영돼요.</p>
-
-        <div class="scope-group" id="introScopeGroup" role="radiogroup" aria-label="인트로 노출 대상">
-          <label class="scope-opt on" for="fIntroScopeSamsung">
-            <input type="radio" name="introScope" id="fIntroScopeSamsung" value="samsung" checked>
-            <span class="scope-dot" aria-hidden="true"></span>
-            <span class="scope-copy"><b>삼성 브라우저만</b><small>기본 · Samsung Internet에서만 매번 표시</small></span>
-          </label>
-          <label class="scope-opt" for="fIntroScopeAll">
-            <input type="radio" name="introScope" id="fIntroScopeAll" value="all">
-            <span class="scope-dot" aria-hidden="true"></span>
-            <span class="scope-copy"><b>모든 브라우저 전체</b><small>Chrome · Safari · Instagram 등 모든 방문자에게 표시</small></span>
-          </label>
-          <label class="scope-opt" for="fIntroScopeOff">
-            <input type="radio" name="introScope" id="fIntroScopeOff" value="off">
-            <span class="scope-dot" aria-hidden="true"></span>
-            <span class="scope-copy"><b>끄기</b><small>어떤 브라우저에서도 인트로를 숨김</small></span>
-          </label>
-        </div>
-
-        <hr class="intro-sep">
-
-        <label class="field">인트로 이미지<span class="sub">권장 512×512px (1:1 정사각형) · 원형으로 표시 · PNG/JPG/WEBP 최대 5MB</span></label>
-        <div class="intro-img-row">
-          <div class="intro-img-prev" id="introImagePrev" aria-label="인트로 이미지 미리보기"></div>
-          <div class="intro-img-info">
-            <div class="intro-img-meta" id="introImageMeta">기본 이미지 · 512×512px · 62.9KB</div>
-            <div class="upload-line">
-              <span class="btn gold file-btn">🖼 이미지 선택<input type="file" id="introImageFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-label="인트로 이미지 선택"></span>
-              <button type="button" class="btn small" id="btnIntroImageClear">기본 이미지 복원</button>
-            </div>
-            <div class="upload-note" id="introImageNote">원형(1:1)으로 잘려서 보여요 · 정사각형을 권장해요</div>
-          </div>
-        </div>
-
-        <hr class="intro-sep">
-
-        <label class="field" for="fIntroTitle">인트로 제목<span class="sub">기본 Cat Sage</span></label>
-        <input id="fIntroTitle" type="text" maxlength="60" autocomplete="off">
-
-        <label class="field" for="fIntroSubtitle">인트로 한 줄 문구<span class="sub">기본 Your fate awaits in silence and sound.</span></label>
-        <input id="fIntroSubtitle" type="text" maxlength="140" autocomplete="off">
-
-        <label class="field" for="fIntroBtnSound">사운드 입장 버튼 문구<span class="sub">기본 Enter with Sound · 앞의 🔊 아이콘은 자동으로 붙어요</span></label>
-        <input id="fIntroBtnSound" type="text" maxlength="40" autocomplete="off">
-
-        <label class="field" for="fIntroBtnSilent">조용히 입장 링크 문구<span class="sub">기본 Enter silently</span></label>
-        <input id="fIntroBtnSilent" type="text" maxlength="40" autocomplete="off">
       </section>
 
       <section class="card" data-tab="seo" aria-labelledby="hSeo" hidden>
@@ -616,7 +618,7 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     $('viewAdmin').hidden = false;
     $('adminEmail').textContent = (state.session && state.session.user && state.session.user.email) || '';
     renderAdsSkeleton();
-    switchTab('text');
+    switchTab('intro');
     loadSettings();
   }
 
@@ -1349,9 +1351,9 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
   }
 
   /* ---------------- tabs ---------------- */
-  var EDIT_TABS = ['text', 'intro', 'bgm', 'ads', 'seo'];
+  var EDIT_TABS = ['intro', 'text', 'bgm', 'ads', 'seo'];
   function switchTab(name) {
-    if (name !== 'stats' && EDIT_TABS.indexOf(name) === -1) name = 'text';
+    if (name !== 'stats' && EDIT_TABS.indexOf(name) === -1) name = 'intro';
     var isStats = name === 'stats';
     $('paneEdit').hidden = isStats;
     $('paneStats').hidden = !isStats;
