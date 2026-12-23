@@ -197,6 +197,20 @@ i, em { font-style: normal; }
 .ad-infeed .ad-copy span { font-size: 9.4px; white-space: normal; line-height: 1.3; }
 .ad-infeed .ad-cta { align-self: flex-end; margin-top: auto; height: 26px; padding: 0 13px; font-size: 9px; }
 
+/* ---------- live ad manager (admin /admin) ---------- */
+.ad-slot[hidden] { display: none !important; }
+.ad-slot.is-custom { padding: 0; overflow: hidden; cursor: default; }
+.ad-slot.is-custom.ad-320x100, .ad-slot.is-custom.ad-infeed { height: auto; display: block; }
+.ad-banner-link, .ad-banner-static { display: block; position: relative; line-height: 0; }
+.ad-banner-link img, .ad-banner-static img { display: block; width: 100%; height: auto; max-height: 260px; object-fit: cover; }
+.ad-banner-tag { position: absolute; top: 5px; left: 6px; font-family: var(--mono); font-size: 5.8px; font-weight: 700; letter-spacing: .06em; color: #5F6368; background: rgba(255,255,255,.88); border: 1px solid #E3E3E3; padding: 1px 4px; border-radius: 3px; line-height: 1.25; text-transform: uppercase; }
+.ad-slot.is-adsense { cursor: default; }
+.ad-slot.is-adsense.ad-320x100 { height: auto; min-height: 100px; }
+.ad-slot.is-adsense.ad-infeed { height: auto; min-height: 180px; }
+.ad-adsense-wrap { min-height: 84px; display: flex; align-items: center; justify-content: center; width: 100%; }
+.ad-adsense-wrap ins { display: block; width: 100%; }
+.admin-link { font-family: var(--mono); font-size: 6.6px; font-weight: 700; letter-spacing: .04em; color: var(--faint); text-decoration: underline; text-underline-offset: 2px; margin-left: 5px; }
+
 /* ---------- result view ---------- */
 .result-bar { padding: 11px 14px 0; }
 .result-bar .brand { gap: 7px; }
@@ -870,7 +884,7 @@ i, em { font-style: normal; }
       </div>
     </section>
 
-    <div class="trust-row">🐾 Korean Four Pillars · for fun, not fate · 100% free</div>
+    <div class="trust-row"><span class="trust-text">🐾 Korean Four Pillars · for fun, not fate · 100% free</span> <a class="admin-link" href="/admin" rel="nofollow">Admin</a></div>
   </section>
 
   <!-- ============================ RESULT ============================ -->
@@ -2735,7 +2749,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
   var TAIL_SVG = '<svg class="bubble-tail" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 1 L23 12 L0 23 Z" fill="#FFFDF8"/><path d="M0.8 1.8 L21.5 12 L0.8 22.2" fill="none" stroke="#1E1A17" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 
   function adSlotHtml(id, cls, logo, title, sub) {
-    return '<section class="ad-slot ' + cls + '" id="' + id + '" data-ad="' + id + '" aria-label="Ad sample banner">'
+    return '<section class="ad-slot ' + cls + '" id="' + id + '" data-ad="' + id + '" data-ad-mode="sample" aria-label="Ad sample banner">'
       + '<div class="ad-top"><span class="ad-label">AD · Sample Banner</span><span class="ad-dots"><i></i><i></i><i></i></span></div>'
       + '<div class="ad-body"><span class="ad-logo">' + logo + '</span>'
       + '<span class="ad-copy"><b>' + title + '</b><span>' + sub + '</span></span>'
@@ -2942,6 +2956,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var box = $('resBody');
     box.innerHTML = html;
     hydrateAssets(box);
+    applyAdConfig(box);
   }
 
   function zodiacSignsHtml(selIdx) {
@@ -3030,6 +3045,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var box = $('resBody');
     box.innerHTML = html;
     hydrateAssets(box);
+    applyAdConfig(box);
   }
 
   function updateDateSwitch() {
@@ -3094,6 +3110,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     state.zodiacIdx = null;
     updateResult();
     showView('result');
+    TRACK.send('saju_complete', 'home_cta');
   }
   function openZodiac() {
     var b = readControls();
@@ -3110,6 +3127,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     state.tab = 'zodiac';
     updateResult();
     showView('result');
+    TRACK.send('zodiac_complete', 'home_launcher');
   }
   function goHome() {
     showView('home');
@@ -3580,6 +3598,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
         a.download = 'cat-sage-daily.png';
         a.click();
         showToast('Story card saved — 1080×1350 PNG 📸');
+        TRACK.send('share_save', 'story_card');
       } catch (e) {
         showToast('Could not build the story card.');
       }
@@ -3646,9 +3665,25 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     ctx.restore();
     ctx.lineWidth = 4; ctx.strokeStyle = INK; circlePath(ctx, ax, ay, ar); ctx.stroke();
 
-    ctx.fillStyle = INK; setFont(ctx, 900, 54, SERIF); ctx.fillText('Cat Sage', ax + ar + 16, 96);
-    setFont(ctx, 700, 15, MONO); setLS(ctx, 1.4); ctx.fillStyle = MUTED;
-    ctx.fillText('DAILY K-SAJU · KOREAN FOUR PILLARS', ax + ar + 16, 126); setLS(ctx, 0);
+    var liveTitle = LIVE.hero_title || 'Cat Sage';
+    var liveSub = (LIVE.hero_subtitle || 'Daily K-Saju · Korean Four Pillars').toUpperCase();
+    var liveB1 = LIVE.bubble_left || 'How’s my day?';
+    var liveB2 = LIVE.bubble_right || 'Stars, with claws.';
+    function fitIntroFont(text, weight, size, family, italic, maxW) {
+      var s = size;
+      while (s > 12) {
+        setFont(ctx, weight, s, family, italic);
+        if (ctx.measureText(text).width <= maxW) break;
+        s -= 2;
+      }
+      return s;
+    }
+    ctx.fillStyle = INK;
+    var tSize = fitIntroFont(liveTitle, 900, 54, SERIF, false, 470);
+    setFont(ctx, 900, tSize, SERIF); ctx.fillText(liveTitle, ax + ar + 16, 96);
+    var sSize = fitIntroFont(liveSub, 700, 15, MONO, false, 430);
+    setFont(ctx, 700, sSize, MONO); setLS(ctx, 1.4); ctx.fillStyle = MUTED;
+    ctx.fillText(liveSub, ax + ar + 16, 126); setLS(ctx, 0);
 
     /* top-right pill: FREE · NO SIGNUP */
     (function () {
@@ -3675,7 +3710,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     }
 
     /* bubble 1 — “How’s my day?” (kitten, cream) */
-    var q1 = 'How’s my day?', b1Size = 50;
+    var q1 = liveB1, b1Size = fitIntroFont(q1, 800, 50, SERIF, false, 820);
     setFont(ctx, 800, b1Size, SERIF);
     var q1w = ctx.measureText(q1).width;
     var b1x = 56, b1y = 160, b1h = 100, pawS = 1.5, pawW = 24 * pawS;
@@ -3688,7 +3723,15 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     ctx.fillText(q1, b1x + 28 + pawW + 16, b1y + b1h / 2 + Math.round(b1Size * 0.34));
 
     /* bubble 2 — “Stars, with claws.” (tabby, white; claws. italic coral on a gold highlight) */
-    var b2Size = 82, p2a = 'Stars, with ', p2b = 'claws.';
+    var b2Size = 82, p2a = liveB2, p2b = '';
+    var sp2 = liveB2.lastIndexOf(' ');
+    if (sp2 > 0) { p2a = liveB2.slice(0, sp2 + 1); p2b = liveB2.slice(sp2 + 1); } else { p2a = ''; p2b = liveB2; }
+    while (b2Size > 24) {
+      setFont(ctx, 900, b2Size, SERIF); var wA2 = ctx.measureText(p2a).width;
+      ctx.save(); setFont(ctx, 900, b2Size, SERIF, true); var wB2 = ctx.measureText(p2b).width; ctx.restore();
+      if (wA2 + wB2 <= 880) break;
+      b2Size -= 2;
+    }
     setFont(ctx, 900, b2Size, SERIF);
     var p2aw = ctx.measureText(p2a).width;
     var p2bw = 0;
@@ -3755,10 +3798,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     setFont(ctx, 700, 48, MONO); setLS(ctx, 0.5); ctx.fillStyle = PAPER;
     ctx.fillText('cat-sage-tau.vercel.app', 56, footY + 122); setLS(ctx, 0);
     setFont(ctx, 700, 13, MONO); setLS(ctx, 1.4); ctx.fillStyle = 'rgba(250,243,231,.66)';
-    ctx.fillText('CAT SAGE · DAILY K-SAJU · KOREAN FOUR PILLARS', 56, footY + 166); setLS(ctx, 0);
+    var fcSize = fitIntroFont(liveSub, 700, 13, MONO, false, 900);
+    setFont(ctx, 700, fcSize, MONO); ctx.fillText(liveSub, 56, footY + 166); setLS(ctx, 0);
     ctx.textAlign = 'right';
-    setFont(ctx, 700, 15, MONO); ctx.fillStyle = PAPER;
-    ctx.fillText('Stars, with claws.', 1024, footY + 50);
+    var frSize = fitIntroFont(liveB2, 700, 15, MONO, false, 430);
+    setFont(ctx, 700, frSize, MONO); ctx.fillStyle = PAPER;
+    ctx.fillText(liveB2, 1024, footY + 50);
     setFont(ctx, 400, 13, MONO); setLS(ctx, 0.5); ctx.fillStyle = 'rgba(250,243,231,.62)';
     ctx.fillText('#CatSage #DailyKSaju', 1024, footY + 78); setLS(ctx, 0);
     ctx.textAlign = 'left';
@@ -3807,6 +3852,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
   }
 
   function copyShareLink() {
+    TRACK.send('share_click', 'copy_link');
     return new Promise(function (resolve) {
       function finish(good) {
         var fb = $('shareFallback'), inp = $('shareUrlInput');
@@ -3840,6 +3886,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
   }
 
   function shareNativeLink() {
+    TRACK.send('share_click', 'native_share');
     if (navigator.share) {
       try {
         var p = navigator.share(SHARE_PAYLOAD);
@@ -3868,6 +3915,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
         shareBadge('shareSaved', true);
         var it = $('shareIntro'); if (it) it.classList.add('saved');
         shareStatus('Intro card saved — 1080×1350 PNG.');
+        TRACK.send('share_save', 'intro_card');
         clearTimeout(shareTimers.saved);
         shareTimers.saved = setTimeout(function () {
           shareBadge('shareSaved', false);
@@ -4701,6 +4749,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var box = $('bonusResult');
     box.innerHTML = bonusResultHtml(mode, data);
     hydrateAssets(box);
+    applyAdConfig(box);
   }
 
   function setBonusSeg(onId, attr, val) {
@@ -4719,6 +4768,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     state.bonusData = null;
     renderBonus();
     showView('bonus');
+    TRACK.send('viral_play', state.bonusMode);
   }
 
   /* ---------------- bonus share cards (canvas 1080 × 1350) ---------------- */
@@ -5297,11 +5347,329 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
         a.download = BONUS_META[mode].file;
         a.click();
         showToast(BONUS_META[mode].toast);
+        TRACK.send('share_save', 'bonus_' + mode);
       } catch (e) {
         showToast('Could not build the share card.');
       }
     });
   }
+
+  /* ======================================================================
+     LIVE SETTINGS (admin /admin) + LIGHTWEIGHT TRACKING + AD MANAGER
+     - Public publishable key only (no service key, no admin password).
+     - Every failure is silent: built-in defaults + sample banners stay.
+     - Skipped entirely on file:// / offline (mini-app WebView): zero requests.
+     ====================================================================== */
+  var SB_URL = 'https://mfhmkhgnzpmahyinwpmy.supabase.co';
+  var SB_KEY = 'sb_publishable_hm4i_PeBQcEnNPBovcZYeA_AvI4xVm-';
+
+  var LIVE = {
+    hero_title: 'Cat Sage',
+    hero_subtitle: 'Daily K-Saju · Korean Four Pillars',
+    bubble_left: 'How’s my day?',
+    bubble_right: 'Stars, with claws.',
+    cta_primary: 'Get my Free Daily K-Saju',
+    cta_secondary: 'Daily Zodiac Horoscope',
+    notice_text: '🐾 Korean Four Pillars · for fun, not fate · 100% free',
+    share_tagline: 'Read your day with two Korean fortune-telling cats — free, no signup.',
+    bgm_url: null,
+    bgm_title: '고요한 꿈 (Suno)',
+    bgm_volume: 0.25,
+    ads_config: null
+  };
+
+  /* 3 logical ad slots edited in /admin — mapped onto the 6 AD elements in the app */
+  var AD_SLOTS = {
+    slot1: { label: '홈', ids: ['adSlotHome'] },
+    slot2: { label: '결과', ids: ['adSlotMid', 'adSlotZMid'] },
+    slot3: { label: '하단', ids: ['adSlotBottom', 'adSlotZBottom', 'adSlotBonus'] }
+  };
+  var ADSENSE_CLIENT_RE = /^ca-pub-\d{10,20}$/;
+  var ADSENSE_SLOT_RE = /^\d{6,16}$/;
+
+  function cleanText(v, max) {
+    if (v == null) return '';
+    return String(v).replace(/\r?\n/g, ' ').trim().slice(0, max || 200);
+  }
+  function safeHttpUrl(u) {
+    if (typeof u !== 'string') return '';
+    u = u.trim();
+    if (!u || u.length > 2000) return '';
+    try {
+      var p = new URL(u);
+      if (p.protocol !== 'https:' && p.protocol !== 'http:') return '';
+      return p.href;
+    } catch (e) {
+      return /^https?:\/\/[^\s]+$/i.test(u) ? u : '';
+    }
+  }
+  function adSlotKeyFor(el) {
+    if (!el || !el.id) return null;
+    for (var k in AD_SLOTS) {
+      if (AD_SLOTS[k].ids.indexOf(el.id) !== -1) return k;
+    }
+    return null;
+  }
+  function adConfigFor(key) {
+    var cfg = LIVE.ads_config && typeof LIVE.ads_config === 'object' ? LIVE.ads_config[key] : null;
+    var out = { enabled: true, mode: 'sample', banner_image_url: '', banner_link_url: '', banner_alt: '', adsense_client: '', adsense_slot: '' };
+    if (cfg && typeof cfg === 'object') {
+      if (cfg.enabled === false) out.enabled = false;
+      if (cfg.mode === 'banner' || cfg.mode === 'adsense' || cfg.mode === 'sample') out.mode = cfg.mode;
+      ['banner_image_url', 'banner_link_url', 'banner_alt', 'adsense_client', 'adsense_slot'].forEach(function (k) {
+        if (typeof cfg[k] === 'string') out[k] = cfg[k];
+      });
+    }
+    return out;
+  }
+  function loadAdsenseScript(client) {
+    try {
+      if (window.__catsageAdsenseClient === client) return;
+      window.__catsageAdsenseClient = client;
+      var s = document.createElement('script');
+      s.async = true;
+      s.setAttribute('crossorigin', 'anonymous');
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      (document.head || document.documentElement).appendChild(s);
+    } catch (e) {}
+  }
+  function renderBannerAd(sec, key, imgUrl, linkUrl, alt) {
+    sec.textContent = '';
+    sec.classList.add('is-custom');
+    sec.setAttribute('data-ad-mode', 'banner');
+    sec.setAttribute('aria-label', 'Ad banner');
+    var holder;
+    if (linkUrl) {
+      holder = document.createElement('a');
+      holder.className = 'ad-banner-link';
+      holder.href = linkUrl;
+      holder.target = '_blank';
+      holder.rel = 'noopener noreferrer sponsored';
+      holder.setAttribute('data-ad-slot', key);
+    } else {
+      holder = document.createElement('div');
+      holder.className = 'ad-banner-static';
+    }
+    var img = document.createElement('img');
+    img.src = imgUrl;
+    img.alt = alt || 'Sponsored banner';
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    var tag = document.createElement('span');
+    tag.className = 'ad-banner-tag';
+    tag.textContent = 'AD';
+    holder.appendChild(img);
+    holder.appendChild(tag);
+    sec.appendChild(holder);
+  }
+  function renderAdsenseAd(sec, key, client, slot) {
+    sec.textContent = '';
+    sec.classList.add('is-adsense');
+    sec.setAttribute('data-ad-mode', 'adsense');
+    sec.setAttribute('aria-label', 'Advertisement');
+    var wrap = document.createElement('div');
+    wrap.className = 'ad-adsense-wrap';
+    var ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', client);
+    ins.setAttribute('data-ad-slot', slot);
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    wrap.appendChild(ins);
+    sec.appendChild(wrap);
+    loadAdsenseScript(client);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  }
+  function applyAdConfig(root) {
+    root = root || document;
+    var sections = root.querySelectorAll('.ad-slot[data-ad]');
+    for (var i = 0; i < sections.length; i++) {
+      var sec = sections[i];
+      var key = adSlotKeyFor(sec);
+      if (!key) continue;
+      if (sec._catsageSampleHtml == null) {
+        sec._catsageSampleHtml = sec.innerHTML;
+        sec._catsageOrigClass = sec.className;
+        sec._catsageOrigLabel = sec.getAttribute('aria-label') || '';
+      }
+      var cfg = adConfigFor(key);
+      sec.hidden = false;
+      sec.className = sec._catsageOrigClass;
+      sec.innerHTML = sec._catsageSampleHtml;
+      sec.setAttribute('data-ad-mode', 'sample');
+      sec.setAttribute('aria-label', sec._catsageOrigLabel);
+      sec.setAttribute('data-ad-slot', key);
+      if (!cfg.enabled) { sec.hidden = true; sec.innerHTML = ''; continue; }
+      if (cfg.mode === 'banner') {
+        var imgUrl = safeHttpUrl(cfg.banner_image_url);
+        if (imgUrl) { renderBannerAd(sec, key, imgUrl, safeHttpUrl(cfg.banner_link_url), cleanText(cfg.banner_alt, 120)); continue; }
+      } else if (cfg.mode === 'adsense') {
+        var client = String(cfg.adsense_client || '').trim();
+        var slot = String(cfg.adsense_slot || '').trim();
+        if (ADSENSE_CLIENT_RE.test(client) && ADSENSE_SLOT_RE.test(slot)) { renderAdsenseAd(sec, key, client, slot); continue; }
+      }
+      /* sample (default) stays as-is */
+    }
+  }
+
+  function setTextAll(sel, val) {
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) els[i].textContent = val;
+  }
+  function setBubbleRight(text) {
+    var h1 = document.querySelector('.hb-right h1.say');
+    if (!h1 || !text) return;
+    var idx = text.lastIndexOf(' ');
+    h1.textContent = '';
+    if (idx > 0) {
+      h1.appendChild(document.createTextNode(text.slice(0, idx + 1)));
+      var sp = document.createElement('span');
+      sp.className = 'hl';
+      sp.textContent = text.slice(idx + 1);
+      h1.appendChild(sp);
+    } else {
+      var sp2 = document.createElement('span');
+      sp2.className = 'hl';
+      sp2.textContent = text;
+      h1.appendChild(sp2);
+    }
+  }
+  function setCtaPrimary(text) {
+    var btn = $('btnGetSaju');
+    if (!btn || !text) return;
+    var arrow = btn.querySelector('.arrow');
+    btn.textContent = '';
+    btn.appendChild(document.createTextNode(text + ' '));
+    if (arrow) btn.appendChild(arrow);
+  }
+  function applySettings(cfg) {
+    if (!cfg || typeof cfg !== 'object') return;
+    var t;
+    t = cleanText(cfg.hero_title, 80);
+    if (t) { LIVE.hero_title = t; setTextAll('.brand-name', t); try { document.title = t + ' · Daily K-Saju — Free Korean Four Pillars'; } catch (e) {} }
+    t = cleanText(cfg.hero_subtitle, 120);
+    if (t) { LIVE.hero_subtitle = t; setTextAll('.brand-sub', t); }
+    t = cleanText(cfg.bubble_left, 80);
+    if (t) { LIVE.bubble_left = t; setTextAll('.hb-left .say', t); }
+    t = cleanText(cfg.bubble_right, 80);
+    if (t) { LIVE.bubble_right = t; setBubbleRight(t); }
+    t = cleanText(cfg.cta_primary, 80);
+    if (t) { LIVE.cta_primary = t; setCtaPrimary(t); }
+    t = cleanText(cfg.cta_secondary, 80);
+    if (t) {
+      LIVE.cta_secondary = t;
+      var zb = $('btnZodiacHome');
+      if (zb) { var zbLab = zb.querySelector('.zl-copy b'); if (zbLab) zbLab.textContent = t; zb.setAttribute('aria-label', 'Open ' + t); }
+    }
+    t = cleanText(cfg.notice_text, 140);
+    if (t) { LIVE.notice_text = t; var tt = document.querySelector('.trust-row .trust-text'); if (tt) tt.textContent = t; }
+    t = cleanText(cfg.share_tagline, 200);
+    if (t) { LIVE.share_tagline = t; setTextAll('.share-sub', t); SHARE_PAYLOAD.text = t; }
+    if (cfg.bgm_volume != null) {
+      var v = parseFloat(cfg.bgm_volume);
+      if (!isNaN(v)) { v = Math.max(0.05, Math.min(0.80, v)); LIVE.bgm_volume = v; bgm.setVolume(v); }
+    }
+    t = cleanText(cfg.bgm_title, 80);
+    if (t) { LIVE.bgm_title = t; bgm.setTitle(t); }
+    var bu = safeHttpUrl(cfg.bgm_url);
+    if (bu) { LIVE.bgm_url = bu; bgm.setSrc(bu); }
+    if (cfg.ads_config && typeof cfg.ads_config === 'object') {
+      LIVE.ads_config = cfg.ads_config;
+      applyAdConfig(document);
+    }
+    if (LIVE.hero_title !== 'Cat Sage') {
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', LIVE.hero_title + ' — ' + LIVE.hero_subtitle + '. Free daily K-Saju from two cat sages.');
+    }
+  }
+  function loadLiveSettings() {
+    try {
+      if (typeof window.fetch !== 'function') return;
+      if (window.location && window.location.protocol === 'file:') return; /* offline mini-app file: defaults */
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      var url = SB_URL + '/rest/v1/catsage_settings?id=eq.main&select=hero_title,hero_subtitle,bubble_left,bubble_right,cta_primary,cta_secondary,notice_text,share_tagline,bgm_url,bgm_title,bgm_volume,ads_config';
+      window.fetch(url, {
+        method: 'GET',
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Accept': 'application/json' },
+        cache: 'no-store'
+      }).then(function (r) {
+        if (!r || !r.ok) return null;
+        return r.json();
+      }).then(function (rows) {
+        if (rows && rows[0]) applySettings(rows[0]);
+      }).catch(function () { /* offline / blocked: stay on built-in defaults */ });
+    } catch (e) {}
+  }
+
+  /* ---------------- lightweight tracking (fire-and-forget) ---------------- */
+  var TRACK = (function () {
+    var VID = '';
+    function makeId() {
+      try {
+        if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+        if (window.crypto && window.crypto.getRandomValues) {
+          var b = new Uint8Array(16); window.crypto.getRandomValues(b);
+          var s = '';
+          for (var i = 0; i < 16; i++) {
+            var n = b[i] % 16;
+            if (i === 6) n = 4;
+            if (i === 8) n = (n & 3) | 8;
+            s += n.toString(16);
+            if (i === 3 || i === 5 || i === 7 || i === 9) s += '-';
+          }
+          return s;
+        }
+      } catch (e) {}
+      return 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+    }
+    try {
+      var stored = window.localStorage.getItem('catsage_visitor_id') || '';
+      VID = (stored && stored.length <= 64) ? stored : makeId();
+      window.localStorage.setItem('catsage_visitor_id', VID);
+    } catch (e) { VID = makeId(); }
+    function qs(name) {
+      try { return (new URLSearchParams(window.location.search || '').get(name) || '').trim(); } catch (e) { return ''; }
+    }
+    function refHost() {
+      try {
+        if (!document.referrer) return '';
+        var h = new URL(document.referrer).hostname;
+        if (!h || h === window.location.hostname) return '';
+        return h;
+      } catch (e) { return ''; }
+    }
+    var UTM_SOURCE = (qs('utm_source') || refHost() || '').slice(0, 60);
+    var UTM_CAMPAIGN = qs('utm_campaign').slice(0, 60);
+    var DEVICE = 'desktop';
+    try {
+      if ((window.matchMedia && window.matchMedia('(max-width: 767px)').matches) || /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '')) DEVICE = 'mobile';
+    } catch (e) {}
+    function send(type, detail) {
+      try {
+        if (typeof window.fetch !== 'function') return;
+        if (window.location && window.location.protocol === 'file:') return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        var body = { event_type: type, visitor_id: VID, device: DEVICE };
+        if (detail) body.event_detail = String(detail).slice(0, 60);
+        if (UTM_SOURCE) body.utm_source = UTM_SOURCE;
+        if (UTM_CAMPAIGN) body.utm_campaign = UTM_CAMPAIGN;
+        window.fetch(SB_URL + '/rest/v1/catsage_events', {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(body),
+          keepalive: true
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    return { send: send, visitorId: VID, utmSource: UTM_SOURCE, utmCampaign: UTM_CAMPAIGN, device: DEVICE };
+  })();
+
+  /* custom banner link clicks: record ad_click slot1/2/3 (capture phase so it fires before navigation) */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a.ad-banner-link') : null;
+    if (a) TRACK.send('ad_click', a.getAttribute('data-ad-slot') || 'slot1');
+  }, true);
 
   /* ---------------- BGM · cozy gayageum lo-fi loop --------------
      <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none">
@@ -5319,6 +5687,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var raf = 0;
     var fallbackTimer = 0;
     var autoArmed = true;
+    var bgmTracked = false;
 
     function clampVol(v) { return Math.max(0, Math.min(1, v)); }
     function mutedPref() {
@@ -5372,7 +5741,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     function fadeIn(ms) {
       ramp(0, BGM_VOLUME, ms, null);
     }
-    function start(ms) {
+    function start(ms, detail) {
       if (!audio || playing) return;
       playing = true;
       render();
@@ -5380,16 +5749,20 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       try { audio.volume = 0; } catch (e) {}
       var p;
       try { p = audio.play(); } catch (e) { playing = false; render(); return; }
+      function onStarted() {
+        if (playing) fadeIn(ms || BGM_FADE_MS);
+        if (!bgmTracked) { bgmTracked = true; TRACK.send('bgm_play', detail || 'auto'); }
+      }
       if (p && typeof p.then === 'function') {
         p.then(function () {
-          if (playing) fadeIn(ms || BGM_FADE_MS);
+          onStarted();
         }, function () {
           /* autoplay blocked / interrupted — stay quiet, never throw */
           stopFade();
           if (playing) { playing = false; render(); }
         });
       } else {
-        fadeIn(ms || BGM_FADE_MS);
+        onStarted();
       }
     }
     function pause(rememberMuted) {
@@ -5405,7 +5778,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     function toggle() {
       if (playing) { pause(true); return; }
       saveMuted(false);
-      start(450);
+      start(450, 'toggle');
     }
     function onFirstGesture(ev) {
       if (!autoArmed) return;
@@ -5413,7 +5786,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       disarm();
       var t = ev && ev.target;
       if (t && t.closest && t.closest('#btnBgmToggle, [data-bgm-toggle]')) return; // the button's own click handles it
-      if (!mutedPref()) start(BGM_FADE_MS);
+      if (!mutedPref()) start(BGM_FADE_MS, 'auto');
     }
     function disarm() {
       document.removeEventListener('pointerdown', onFirstGesture, true);
@@ -5437,6 +5810,31 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       });
     }
 
+    function setVolume(v) {
+      v = clampVol(v);
+      if (v < 0.05) v = 0.05;
+      if (v > 0.80) v = 0.80;
+      BGM_VOLUME = v;
+      if (!audio) return;
+      if (playing) {
+        if (raf) { stopFade(); ramp(audio.volume, v, 250, null); }
+        else { try { audio.volume = v; } catch (e) {} }
+      }
+    }
+    function setTitle(t) {
+      if (!audio || !t) return;
+      try { audio.title = t; audio.setAttribute('data-bgm-title', t); } catch (e) {}
+    }
+    function setSrc(url) {
+      if (!audio || !url) return;
+      try {
+        if (audio.src !== url) {
+          var was = playing;
+          audio.src = url;
+          if (was) { try { var q = audio.play(); if (q && q.catch) q.catch(function () {}); } catch (e2) {} }
+        }
+      } catch (e) {}
+    }
     return {
       arm: arm,
       render: render,
@@ -5444,8 +5842,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       toggle: toggle,
       isPlaying: function () { return playing; },
       isAutoArmed: function () { return autoArmed; },
-      targetVolume: BGM_VOLUME,
-      fadeMs: BGM_FADE_MS
+      get targetVolume() { return BGM_VOLUME; },
+      fadeMs: BGM_FADE_MS,
+      setVolume: setVolume,
+      getVolume: function () { return BGM_VOLUME; },
+      setTitle: setTitle,
+      setSrc: setSrc
     };
   })();
 
@@ -5545,7 +5947,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
 
     /* home share sheet — Share Link · Copy Link · Save Intro Card */
     $('shareUrlInput').value = SHARE_URL;
-    $('btnShareHome').addEventListener('click', openShare);
+    $('btnShareHome').addEventListener('click', function () { TRACK.send('share_click', 'home_share'); openShare(); });
     $('shareClose').addEventListener('click', closeShare);
     $('shareModal').addEventListener('click', function (ev) {
       if (ev.target === $('shareModal')) closeShare();
@@ -5581,7 +5983,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     });
     $('bonusBody').addEventListener('click', function (ev) {
       var ad = ev.target.closest('[data-ad]');
-      if (ad) { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); return; }
+      if (ad) { if ((ad.getAttribute('data-ad-mode') || 'sample') === 'sample') showToast('Sample ad slot — a real AdSense unit goes here after approval.'); return; }
       var sp = ev.target.closest('[data-sp]');
       if (sp) {
         bonusInputs.pet.species = sp.getAttribute('data-sp');
@@ -5603,6 +6005,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
           var bx = $('bonusResult');
           bx.innerHTML = bonusResultHtml('battle', state.bonusData);
           hydrateAssets(bx);
+          applyAdConfig(bx);
         }
         return;
       }
@@ -5622,6 +6025,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       state.tab = t;
       if (t === 'zodiac') currentZodiacIdx();
       updateResult();
+      TRACK.send(t === 'zodiac' ? 'zodiac_complete' : 'saju_complete', 'tab');
     });
 
     function stepDay(delta) {
@@ -5650,7 +6054,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       var dl = ev.target.closest('#btnDownload');
       if (dl) { downloadCard(); return; }
       var ad = ev.target.closest('[data-ad]');
-      if (ad) { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); }
+      if (ad && (ad.getAttribute('data-ad-mode') || 'sample') === 'sample') { showToast('Sample ad slot — a real AdSense unit goes here after approval.'); }
     });
 
     /* Cat Sage boop — tap the sage for a soft, slow cushion lift (0.95s ease-in-out, then back to breathing)
@@ -5690,6 +6094,9 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     bgm.arm();
     bgm.render();
     initCardAssets();
+    applyAdConfig(document);
+    TRACK.send('page_view');
+    loadLiveSettings();
   }
 
   window.__catSage = {
