@@ -6,6 +6,27 @@
 - 저장소: https://github.com/clubchef365/cat-sage
 - Vercel 프로젝트: `clubchef365/cat-sage` (Hobby · Framework Preset **Other** · Build Command 없음 · Output Directory `.`)
 
+## 🛠️ 관리자 모드 `/admin` — 문구·BGM·광고 배너 + 📈 통계 (2026-12-23)
+
+사용자 요청 **“해외판 관리자모드에서 문구나.타이틀.서브타이틀 배경음악 직접올릴수있게 해줘”** + 스티어링(광고·배너 관리 / 「300인분」처럼 `📈 통계` 탭)으로, Cat Sage에 **관리자 모드**를 만들고 라이브 배포했습니다.
+
+| 요소 | 내용 |
+| --- | --- |
+| 관리자 페이지 | https://cat-sage-tau.vercel.app/admin (`admin.html` · `vercel.json` rewrite `/admin` → `/admin.html`, cleanUrls로 `/admin.html`은 308 → `/admin`) · 모바일 우선(≤620px) + PC(≤860px) |
+| 인증 | Supabase Auth 이메일/비밀번호 로그인(`POST /auth/v1/token?grant_type=password`) · 등록 관리자는 `public.catsage_admins`(user_id)만 · 관리자 이메일 **clubchef365@gmail.com**(기존 「300인분」 super 관리자, 비밀번호 변경 없이 그대로 로그인) · 비관리자·오류는 차단 |
+| Supabase (신규 `catsage_*`만) | `public.catsage_admins` · `public.catsage_settings`(id='main' 1행 seed: hero_title `Cat Sage`, hero_subtitle `Daily K-Saju · Korean Four Pillars`, bubble_left `How’s my day?`, bubble_right `Stars, with claws.`, cta_primary `Get my Free Daily K-Saju`, cta_secondary `Daily Zodiac Horoscope`, notice_text `🐾 Korean Four Pillars · for fun, not fate · 100% free`, share_tagline, bgm_url null, bgm_title `고요한 꿈 (Suno)`, bgm_volume 0.25, ads_config 3슬롯) · `public.catsage_events` · RPC `public.catsage_stats_summary(p_days)` · storage bucket **catsage-assets**(public read · 10MB · audio 6종 + image 4종) · 기존 `300inbun`·`apt_*`·`banners` 버킷/정책은 무변경 |
+| RLS/보안 | `catsage_settings` SELECT 공개(anon/authenticated), INSERT/UPDATE/DELETE는 `catsage_is_admin()`만 · `catsage_events` INSERT만 anon/authenticated(SELECT 차단), SELECT는 관리자 · `catsage_admins` 본인 행만 SELECT · RPC는 authenticated + 내부 admin 체크(SECURITY DEFINER) · storage 쓰기는 관리자만 · HTML/JS에는 공개 publishable key(`sb_publishable_…`)만(service_role/PAT/비밀번호 0) |
+| 편집 탭 | 문구 8종(타이틀·서브타이틀·좌/우 말풍선·메인/서브 CTA·안내 문구·공유 카드 문구) · `저장하기` · `기본값으로 되돌리기` · BGM 직접 업로드(MP3/M4A/WAV/OGG ≤10MB → `catsage-assets/bgm/<ts>-<name>` → 즉시 `<audio controls>` 미리듣기 → `bgm_url` 저장) · BGM 제목 · 볼륨 5%~80% 슬라이더 · `기본 BGM(고요한 꿈)으로 복원` |
+| 광고·배너 관리 | 슬롯 3개(슬롯1 홈 `#adSlotHome` / 슬롯2 결과 `#adSlotMid·#adSlotZMid` / 슬롯3 하단 `#adSlotBottom·#adSlotZBottom·#adSlotBonus`) — ON/OFF · 모드 `sample`(기본 AD · Sample Banner) / `banner`(이미지 ≤5MB → `banners/<ts>-<name>` + 클릭 URL `http/https`만 · `target=_blank rel="noopener noreferrer sponsored"`) / `adsense`(`ca-pub-` + 숫자만 검증 → `<ins class="adsbygoogle">` 안전 삽입, 임의 `<script>` 0) |
+| 통계 탭 | `✏️ 편집` \| `📈 통계` · 오늘(1) / 7일 / 30일 + `새로고침` · KPI(PV·UV·운세 완료·공유·배너 클릭·BGM 재생) · CSS 일별 PV 막대 차트 · 유입경로 TOP(utm_source/리퍼러) · 바이럴 4종 인기 · 슬롯별 배너 클릭 · 모바일/PC 비율 (외부 라이브러리 0) |
+| 라이브 연동 | `index.html`이 로드 직후 기본값 렌더 → 백그라운드 `GET /rest/v1/catsage_settings?id=eq.main` → 텍스트·`bgmAudio.src`·볼륨·광고 슬롯 반영 · `file://`/오프라인(`navigator.onLine=false`)은 조용히 기본값·샘플 배너(외부 요청 0, 콘솔 에러 0) · 푸터에 작은 `Admin` 링크 |
+| 경량 트래킹 | `page_view`·`saju_complete`·`zodiac_complete`·`viral_play`·`share_click`·`share_save`·`ad_click`·`bgm_play` fire-and-forget INSERT(`visitor_id` localStorage UUID · `utm_source`/`utm_campaign` · `device`) · 실패해도 UI 영향 0 |
+| 검증 | 로컬 `reports/cat-sage-admin/verify_local.py` **129/129 PASS** · 보안 E2E `verify_security.py` **26/26 PASS**(anon SELECT/PATCH/INSERT/DELETE · events SELECT · RPC · admins · storage 403 등) · 라이브 `verify_live.py` **46/46 PASS**(홈 375·Share·K-Saju·Zodiac·바이럴·BGM·트래킹·admin 로그인/목 인증 편집·통계, 콘솔 에러 0, 가로 넘침 0) · 테스트 이벤트 6건 검증 후 DELETE |
+| 빌드 | `index.html` **1,029,197 B** · md5 **`0d8a3f8120fa67fb20d14b9312fd82c7`**(직전 1,010,883 B 대비 +18,314 B) · `admin.html` **58,513 B** · md5 **`568d53fc65340c80887c51e057efbea9`** · `vercel.json` 699 B |
+| 배포 | `clubchef365/cat-sage` `main`: `818b6d3` → (경로 수정) **`23edeafdbfffa8aa7d4d6d1e98c3ecbabf8d729c`** — repo 루트 `index.html`(blob `3829260f1d6a`) · `admin.html`(blob `cd613b3e6606`) · `vercel.json`(blob `03114c04cc1a`) · 임시 fine-grained PAT `pickle-temp-cat-sage-admin-1223`(Contents R/W + Metadata R/O · Only cat-sage · 30일) → `vault capture-secret GITHUB_TEMP_CATSAGE_ADMIN --click` → Git Data API 푸시 → 라이브 확인 후 Settings에서 삭제·삭제 토큰 HTTP 401 확인·`vault delete-secret` |
+| 라이브 | `/` HTTP/2 200 · 1,029,197 B · etag/md5 `0d8a3f8120fa67fb20d14b9312fd82c7` · `/admin` HTTP/2 200 · 58,513 B · etag/md5 `568d53fc65340c80887c51e057efbea9` · `/admin.html` 308 → `/admin` |
+| 산출물 | `reports/cat-sage-admin/` — `live-home-375.png` · `live-admin-login-375.png` · `live-admin-editor-375.png` · `live-admin-ads-375.png` · `live-admin-bgm-375.png` · `live-admin-stats-375.png` · `local-*` · `local-verify_result.json` · `security-e2e.json` · `live-verify_result.json` · `01_schema.sql` |
+
 ## 🎵 BGM 「고요한 꿈」 — 동양풍 로파이 + 코너 `🔇/🔊` 토글 (2026-12-23)
 
 사용자가 직접 만든 유료 **Suno 곡 「고요한 꿈」**을 Cat Sage 배경음악으로 넣었습니다. 원본은 `attachments/2026-12-23/고요한 꿈-4053b2e1a14940508f9b44f0a4b75c08.mp3` (54.04s · 48kHz stereo · 190kbps · 1,287,888 B · 커버 아트 포함). 사용자가 유료 Suno 구독으로 상업적(AdSense) 사용 가능함을 확인해 주어, 처음 생성한 AI 트랙 대신 이 곡을 그대로 사용했습니다.
