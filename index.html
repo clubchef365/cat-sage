@@ -717,7 +717,7 @@ i, em { font-style: normal; }
 </style>
 </head>
 <body>
-<audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none" aria-hidden="true"></audio>
+<audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none" playsinline webkit-playsinline aria-hidden="true"></audio>
 <main id="app">
 
   <!-- ============================ HOME ============================ -->
@@ -5672,8 +5672,12 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
   }, true);
 
   /* ---------------- BGM · cozy gayageum lo-fi loop --------------
-     <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none">
-     · softly starts on the first pointerdown / click / keydown (unless muted before)
+     <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none" playsinline webkit-playsinline>
+     · softly starts on the first touchend / click / keydown (unless muted before)
+       — Samsung Internet grants audio user-activation only on touchend/click/keydown,
+         not on pointerdown/touchstart, so the first-gesture listener uses only those three
+     · stays armed (autoArmed) until audio.play() actually resolves; a rejected play()
+       (NotAllowedError etc.) leaves it armed so the next touchend/click/keydown retries
      · volume ramps 0 → 0.25 over ~1.2s so it never bursts in
      · #btnBgmToggle + [data-bgm-toggle] pause / resume; pref in localStorage['catsage_bgm_muted']
      · audio.play() rejections are swallowed silently (zero console errors) */
@@ -5686,10 +5690,15 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     var playing = false;
     var raf = 0;
     var fallbackTimer = 0;
+    var volCheckTimer = 0;
     var autoArmed = true;
     var bgmTracked = false;
 
     function clampVol(v) { return Math.max(0, Math.min(1, v)); }
+    function applyVol(v) {
+      if (!audio) return;
+      try { audio.volume = clampVol(v); } catch (e) {}
+    }
     function mutedPref() {
       try { return window.localStorage.getItem(BGM_MUTED_KEY) === '1'; } catch (e) { return false; }
     }
@@ -5715,51 +5724,67 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     function stopFade() {
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = 0; }
+      if (volCheckTimer) { clearTimeout(volCheckTimer); volCheckTimer = 0; }
     }
     function ramp(from, to, ms, done) {
       stopFade();
       if (!audio) { if (done) done(); return; }
-      try { audio.volume = clampVol(from); } catch (e) {}
+      applyVol(from);
       var t0 = null;
       if (window.requestAnimationFrame) {
         var step = function (now) {
           if (t0 === null) t0 = now;
           var k = ms > 0 ? Math.min(1, (now - t0) / ms) : 1;
-          try { audio.volume = clampVol(from + (to - from) * k); } catch (e) {}
+          applyVol(from + (to - from) * k);
           if (k < 1) { raf = requestAnimationFrame(step); }
-          else { raf = 0; if (done) done(); }
+          else { raf = 0; applyVol(to); if (done) done(); }
         };
         raf = requestAnimationFrame(step);
       } else {
         fallbackTimer = setTimeout(function () {
           fallbackTimer = 0;
-          try { audio.volume = clampVol(to); } catch (e) {}
+          applyVol(to);
           if (done) done();
         }, ms);
       }
     }
     function fadeIn(ms) {
-      ramp(0, BGM_VOLUME, ms, null);
+      ramp(0, BGM_VOLUME, ms, function () {
+        /* some mobile browsers ignore or zero volume writes while the element is
+           still starting — re-assert the final target volume (twice, safely). */
+        applyVol(BGM_VOLUME);
+        if (volCheckTimer) { clearTimeout(volCheckTimer); volCheckTimer = 0; }
+        volCheckTimer = setTimeout(function () {
+          volCheckTimer = 0;
+          if (playing) applyVol(BGM_VOLUME);
+        }, 160);
+      });
     }
     function start(ms, detail) {
       if (!audio || playing) return;
       playing = true;
       render();
       stopFade();
-      try { audio.volume = 0; } catch (e) {}
+      try { audio.muted = false; } catch (e) {}
+      applyVol(0);
       var p;
       try { p = audio.play(); } catch (e) { playing = false; render(); return; }
       function onStarted() {
-        if (playing) fadeIn(ms || BGM_FADE_MS);
+        if (!playing) return;
+        /* playback really started — only now disarm the first-gesture retry listeners */
+        if (autoArmed) { autoArmed = false; disarm(); }
+        fadeIn(ms || BGM_FADE_MS);
         if (!bgmTracked) { bgmTracked = true; TRACK.send('bgm_play', detail || 'auto'); }
       }
       if (p && typeof p.then === 'function') {
         p.then(function () {
           onStarted();
         }, function () {
-          /* autoplay blocked / interrupted — stay quiet, never throw */
+          /* autoplay blocked / interrupted — stay quiet, never throw.
+             autoArmed and the listeners stay in place so the next touchend / click / keydown retries. */
           stopFade();
           if (playing) { playing = false; render(); }
+          applyVol(BGM_VOLUME);
         });
       } else {
         onStarted();
@@ -5769,7 +5794,10 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (!audio) return;
       var from = audio.volume;
       playing = false;
-      if (rememberMuted) saveMuted(true);
+      if (rememberMuted) {
+        saveMuted(true);
+        if (autoArmed) { autoArmed = false; disarm(); }
+      }
       render();
       ramp(from, 0, 220, function () {
         if (!playing) { try { audio.pause(); } catch (e) {} }
@@ -5782,21 +5810,20 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     }
     function onFirstGesture(ev) {
       if (!autoArmed) return;
-      autoArmed = false;
-      disarm();
       var t = ev && ev.target;
       if (t && t.closest && t.closest('#btnBgmToggle, [data-bgm-toggle]')) return; // the button's own click handles it
-      if (!mutedPref()) start(BGM_FADE_MS, 'auto');
+      if (mutedPref()) { autoArmed = false; disarm(); return; } // muted on purpose — never autoplay
+      /* do NOT disarm here: start() disarms only once audio.play() actually resolves,
+         so a rejected attempt (e.g. Samsung Internet) retries on the next gesture. */
+      start(BGM_FADE_MS, 'auto');
     }
     function disarm() {
-      document.removeEventListener('pointerdown', onFirstGesture, true);
-      document.removeEventListener('touchstart', onFirstGesture, true);
+      document.removeEventListener('touchend', onFirstGesture, true);
       document.removeEventListener('click', onFirstGesture, true);
       document.removeEventListener('keydown', onFirstGesture, true);
     }
     function arm() {
-      document.addEventListener('pointerdown', onFirstGesture, true);
-      document.addEventListener('touchstart', onFirstGesture, true);
+      document.addEventListener('touchend', onFirstGesture, true);
       document.addEventListener('click', onFirstGesture, true);
       document.addEventListener('keydown', onFirstGesture, true);
     }
@@ -5825,13 +5852,28 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (!audio || !t) return;
       try { audio.title = t; audio.setAttribute('data-bgm-title', t); } catch (e) {}
     }
+    function resumeSrc() {
+      try {
+        var q = audio.play();
+        if (q && typeof q.then === 'function') {
+          q.then(function () {
+            if (!playing) return;
+            if (autoArmed) { autoArmed = false; disarm(); }
+            if (!raf) applyVol(BGM_VOLUME);
+          }, function () {
+            if (playing) { playing = false; render(); }
+          });
+        }
+      } catch (e) {}
+    }
     function setSrc(url) {
       if (!audio || !url) return;
       try {
         if (audio.src !== url) {
-          var was = playing;
+          var want = playing;
           audio.src = url;
-          if (was) { try { var q = audio.play(); if (q && q.catch) q.catch(function () {}); } catch (e2) {} }
+          try { audio.load(); } catch (e0) {}
+          if (want) resumeSrc(); // continue playing the new track once it loads
         }
       } catch (e) {}
     }
