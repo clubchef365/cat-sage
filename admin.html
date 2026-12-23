@@ -290,6 +290,23 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         <div id="adsWrap"></div>
       </section>
 
+      <section class="card" aria-labelledby="hIntro">
+        <h2 id="hIntro">신비 인트로 문구 (삼성 브라우저)</h2>
+        <p class="hint">삼성 인터넷(Samsung Browser)으로 들어올 때 먼저 뜨는 신비 인트로 화면의 문구예요. 다른 브라우저에는 표시되지 않아요. 저장하면 다음 방문부터 바로 반영돼요.</p>
+
+        <label class="field" for="fIntroTitle">인트로 제목<span class="sub">기본 Cat Sage</span></label>
+        <input id="fIntroTitle" type="text" maxlength="60" autocomplete="off">
+
+        <label class="field" for="fIntroSubtitle">인트로 한 줄 문구<span class="sub">기본 Your fate awaits in silence and sound.</span></label>
+        <input id="fIntroSubtitle" type="text" maxlength="140" autocomplete="off">
+
+        <label class="field" for="fIntroBtnSound">사운드 입장 버튼 문구<span class="sub">기본 Enter with Sound · 앞의 🔊 아이콘은 자동으로 붙어요</span></label>
+        <input id="fIntroBtnSound" type="text" maxlength="40" autocomplete="off">
+
+        <label class="field" for="fIntroBtnSilent">조용히 입장 링크 문구<span class="sub">기본 Enter silently</span></label>
+        <input id="fIntroBtnSilent" type="text" maxlength="40" autocomplete="off">
+      </section>
+
       <section class="card" aria-labelledby="hSeo">
         <h2 id="hSeo">SEO · 공유 메타태그</h2>
         <p class="hint">검색 결과와 카카오톡·인스타·스레드·X·디스코드 공유 미리보기에 쓰여요. 저장하면 서버가 HTML 원본에 바로 주입해요.</p>
@@ -367,7 +384,11 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     seo_description: 'Free daily Korean Four Pillars (K-Saju) & Zodiac readings by two mystical Korean fortune-telling cats. No signup needed.',
     seo_keywords: 'K-Saju, Korean astrology, daily horoscope, Four Pillars, tarot cat, free fortune',
     og_title: 'Cat Sage — Your stars, with claws.',
-    og_description: 'Two Korean fortune-telling cats read your day for free. 5-second K-Saju + Daily Zodiac.'
+    og_description: 'Two Korean fortune-telling cats read your day for free. 5-second K-Saju + Daily Zodiac.',
+    intro_title: 'Cat Sage',
+    intro_subtitle: 'Your fate awaits in silence and sound.',
+    intro_btn_sound: 'Enter with Sound',
+    intro_btn_silent: 'Enter silently'
   };
 
   var SLOTS = [
@@ -546,6 +567,10 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     setVal('fCtaSecondary', s.cta_secondary || DEFAULTS.cta_secondary);
     setVal('fNoticeText', s.notice_text || DEFAULTS.notice_text);
     setVal('fShareTagline', s.share_tagline || DEFAULTS.share_tagline);
+    setVal('fIntroTitle', s.intro_title || DEFAULTS.intro_title);
+    setVal('fIntroSubtitle', s.intro_subtitle || DEFAULTS.intro_subtitle);
+    setVal('fIntroBtnSound', s.intro_btn_sound || DEFAULTS.intro_btn_sound);
+    setVal('fIntroBtnSilent', s.intro_btn_silent || DEFAULTS.intro_btn_silent);
     setVal('fSeoTitle', s.seo_title || DEFAULTS.seo_title);
     setVal('fSeoDescription', s.seo_description || DEFAULTS.seo_description);
     setVal('fSeoKeywords', s.seo_keywords || DEFAULTS.seo_keywords);
@@ -894,6 +919,10 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         cta_secondary: getVal('fCtaSecondary') || null,
         notice_text: getVal('fNoticeText') || null,
         share_tagline: getVal('fShareTagline') || null,
+        intro_title: getVal('fIntroTitle') || null,
+        intro_subtitle: getVal('fIntroSubtitle') || null,
+        intro_btn_sound: getVal('fIntroBtnSound') || null,
+        intro_btn_silent: getVal('fIntroBtnSilent') || null,
         seo_title: getVal('fSeoTitle') || null,
         seo_description: getVal('fSeoDescription').replace(/\r?\n+/g, ' ') || null,
         seo_keywords: getVal('fSeoKeywords') || null,
@@ -950,6 +979,10 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     setVal('fCtaSecondary', DEFAULTS.cta_secondary);
     setVal('fNoticeText', DEFAULTS.notice_text);
     setVal('fShareTagline', DEFAULTS.share_tagline);
+    setVal('fIntroTitle', DEFAULTS.intro_title);
+    setVal('fIntroSubtitle', DEFAULTS.intro_subtitle);
+    setVal('fIntroBtnSound', DEFAULTS.intro_btn_sound);
+    setVal('fIntroBtnSilent', DEFAULTS.intro_btn_silent);
     setVal('fSeoTitle', DEFAULTS.seo_title);
     setVal('fSeoDescription', DEFAULTS.seo_description);
     setVal('fSeoKeywords', DEFAULTS.seo_keywords);

@@ -5481,6 +5481,10 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     cta_secondary: 'Daily Zodiac Horoscope',
     notice_text: '🐾 Korean Four Pillars · for fun, not fate · 100% free',
     share_tagline: 'Read your day with two Korean fortune-telling cats — free, no signup.',
+    intro_title: 'Cat Sage',
+    intro_subtitle: 'Your fate awaits in silence and sound.',
+    intro_btn_sound: 'Enter with Sound',
+    intro_btn_silent: 'Enter silently',
     bgm_url: null,
     bgm_title: '고요한 꿈 (Suno)',
     bgm_volume: 0.25,
@@ -5662,7 +5666,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     if (!cfg || typeof cfg !== 'object') return;
     var t;
     t = cleanText(cfg.hero_title, 80);
-    if (t) { LIVE.hero_title = t; setTextAll('.brand-name', t); if (intro) intro.setTitle(t); }
+    if (t) { LIVE.hero_title = t; setTextAll('.brand-name', t); }
     t = cleanText(cfg.hero_subtitle, 120);
     if (t) { LIVE.hero_subtitle = t; setTextAll('.brand-sub', t); }
     t = cleanText(cfg.bubble_left, 80);
@@ -5681,6 +5685,15 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     if (t) { LIVE.notice_text = t; var tt = document.querySelector('.trust-row .trust-text'); if (tt) tt.textContent = t; }
     t = cleanText(cfg.share_tagline, 200);
     if (t) { LIVE.share_tagline = t; setTextAll('.share-sub', t); SHARE_PAYLOAD.text = t; }
+    /* Samsung Internet intro curtain text — independent from hero_title (empty value → static defaults stay) */
+    t = cleanText(cfg.intro_title, 60);
+    if (t) { LIVE.intro_title = t; if (intro) intro.setTitle(t); }
+    t = cleanText(cfg.intro_subtitle, 140);
+    if (t) { LIVE.intro_subtitle = t; if (intro) intro.setSubtitle(t); }
+    t = cleanText(cfg.intro_btn_sound, 40);
+    if (t) { LIVE.intro_btn_sound = t; if (intro) intro.setBtnSound(t); }
+    t = cleanText(cfg.intro_btn_silent, 40);
+    if (t) { LIVE.intro_btn_silent = t; if (intro) intro.setBtnSilent(t); }
     if (cfg.bgm_volume != null) {
       var v = parseFloat(cfg.bgm_volume);
       if (!isNaN(v)) { v = Math.max(0.05, Math.min(0.80, v)); LIVE.bgm_volume = v; bgm.setVolume(v); }
@@ -5717,7 +5730,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (typeof window.fetch !== 'function') return;
       if (window.location && window.location.protocol === 'file:') return; /* offline mini-app file: defaults */
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-      var url = SB_URL + '/rest/v1/catsage_settings?id=eq.main&select=hero_title,hero_subtitle,bubble_left,bubble_right,cta_primary,cta_secondary,notice_text,share_tagline,bgm_url,bgm_title,bgm_volume,ads_config,seo_title,seo_description,seo_keywords,og_title,og_description,og_image_url';
+      var url = SB_URL + '/rest/v1/catsage_settings?id=eq.main&select=hero_title,hero_subtitle,bubble_left,bubble_right,cta_primary,cta_secondary,notice_text,share_tagline,intro_title,intro_subtitle,intro_btn_sound,intro_btn_silent,bgm_url,bgm_title,bgm_volume,ads_config,seo_title,seo_description,seo_keywords,og_title,og_description,og_image_url';
       window.fetch(url, {
         method: 'GET',
         headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Accept': 'application/json' },
@@ -6115,13 +6128,32 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       bgm.pause(true);        /* muted preference remembered + first-gesture autoplay disarmed */
       close();
     }
+    /* Intro text setters — textContent only (XSS-safe). Empty value → keep the static default. */
+    function clean(v) { return v == null ? '' : String(v).trim(); }
     function setTitle(t) {
       var h = $('introTitle');
+      t = clean(t);
       if (h && t && h.textContent !== t) h.textContent = t;
+    }
+    function setSubtitle(t) {
+      var p = el ? el.querySelector('.s-intro-line') : null;
+      t = clean(t);
+      if (p && t && p.textContent !== t) p.textContent = t;
+    }
+    function setBtnSound(t) {
+      var b = $('btnIntroSound');
+      t = clean(t);
+      if (!b || !t) return;
+      var label = '🔊 ' + t;
+      if (b.textContent !== label) b.textContent = label;
+    }
+    function setBtnSilent(t) {
+      var b = $('btnIntroSilent');
+      t = clean(t);
+      if (b && t && b.textContent !== t) b.textContent = t;
     }
     function init() {
       if (!el) return;
-      setTitle(LIVE.hero_title);
       if (!isOpen) return;
       lockScroll();
       var bs = $('btnIntroSound');
@@ -6130,7 +6162,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       if (bl) bl.addEventListener('click', onSilent);
       if (bs) { try { bs.focus({ preventScroll: true }); } catch (e) {} }
     }
-    return { init: init, isOpen: introVisible, setTitle: setTitle, close: close };
+    return { init: init, isOpen: introVisible, setTitle: setTitle, setSubtitle: setSubtitle, setBtnSound: setBtnSound, setBtnSilent: setBtnSilent, close: close };
   })();
 
   /* ---------------- wiring ---------------- */
