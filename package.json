@@ -1,0 +1,7 @@
+{
+  "name": "cat-sage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cat Sage — Daily K-Saju & Zodiac Cat Oracle (static site + Vercel Routing Middleware for SEO/OG meta injection)"
+}

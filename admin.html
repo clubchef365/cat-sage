@@ -123,6 +123,10 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
 .banner-prev { margin-top: 8px; border: 1.4px dashed var(--line); border-radius: 10px; min-height: 54px; display: flex; align-items: center; justify-content: center; background: var(--white); overflow: hidden; }
 .banner-prev img { display: block; max-width: 100%; max-height: 140px; object-fit: contain; }
 .banner-prev span { font-size: 10.5px; color: var(--faint); font-weight: 600; padding: 12px; text-align: center; }
+/* ---------- seo / og ---------- */
+.og-prev { margin-top: 8px; border: 1.4px dashed var(--line); border-radius: 10px; min-height: 54px; display: flex; align-items: center; justify-content: center; background: var(--white); overflow: hidden; aspect-ratio: 1200 / 630; }
+.og-prev img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.og-prev span { font-size: 10.5px; color: var(--faint); font-weight: 600; padding: 12px; text-align: center; }
 .upload-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 5px; }
 .upload-note { font-family: var(--mono); font-size: 9px; color: var(--muted); font-weight: 700; word-break: break-all; }
 
@@ -286,6 +290,36 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         <div id="adsWrap"></div>
       </section>
 
+      <section class="card" aria-labelledby="hSeo">
+        <h2 id="hSeo">SEO · 공유 메타태그</h2>
+        <p class="hint">검색 결과와 카카오톡·인스타·스레드·X·디스코드 공유 미리보기에 쓰여요. 저장하면 서버가 HTML 원본에 바로 주입해요.</p>
+
+        <label class="field" for="fSeoTitle">브라우저 제목<span class="sub">&lt;title&gt; · 검색 결과 제목 · 기본 Cat Sage — Daily K-Saju &amp; Zodiac Cat Oracle</span></label>
+        <input id="fSeoTitle" type="text" maxlength="120" autocomplete="off">
+
+        <label class="field" for="fSeoDescription">검색 설명<span class="sub">meta description · 기본 Free daily Korean Four Pillars (K-Saju) &amp; Zodiac readings by two mystical Korean fortune-telling cats. No signup needed.</span></label>
+        <textarea id="fSeoDescription" maxlength="320" rows="2"></textarea>
+
+        <label class="field" for="fSeoKeywords">키워드<span class="sub">meta keywords · 쉼표(,)로 구분 · 기본 K-Saju, Korean astrology, daily horoscope, Four Pillars, tarot cat, free fortune</span></label>
+        <input id="fSeoKeywords" type="text" maxlength="300" autocomplete="off">
+
+        <label class="field" for="fOgTitle">공유 제목<span class="sub">og:title · twitter:title · 기본 Cat Sage — Your stars, with claws.</span></label>
+        <input id="fOgTitle" type="text" maxlength="120" autocomplete="off">
+
+        <label class="field" for="fOgDescription">공유 설명<span class="sub">og:description · twitter:description · 기본 Two Korean fortune-telling cats read your day for free. 5-second K-Saju + Daily Zodiac.</span></label>
+        <textarea id="fOgDescription" maxlength="300" rows="2"></textarea>
+
+        <label class="field">공유 이미지<span class="sub">og:image · PNG · JPG · WEBP · 최대 5MB · 1200×630 권장</span></label>
+        <div class="upload-line">
+          <span class="btn gold file-btn">🖼 공유 이미지 선택<input type="file" id="ogImageFile" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" aria-label="공유 이미지 선택"></span>
+          <span class="upload-note" id="ogImageNote">기본 썸네일 사용 중</span>
+        </div>
+        <div class="og-prev" id="ogImagePrev"><span>공유 이미지 미리보기</span></div>
+        <div class="row-actions">
+          <button type="button" class="btn small" id="btnOgImageClear">기본 썸네일로 되돌리기</button>
+        </div>
+      </section>
+
       <div class="row-actions" style="justify-content:flex-end; margin-bottom:14px;">
         <button type="button" class="btn primary" id="btnSaveBottom">저장하기</button>
       </div>
@@ -316,6 +350,7 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
   var SB_KEY = 'sb_publishable_hm4i_PeBQcEnNPBovcZYeA_AvI4xVm-';
   var SESSION_KEY = 'catsage_admin_session_v1';
   var DEFAULT_BGM_SRC = 'assets/bgm-lofi.mp3';
+  var DEFAULT_OG_IMAGE = 'assets/og-default.jpg';
 
   var DEFAULTS = {
     hero_title: 'Cat Sage',
@@ -327,7 +362,12 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     notice_text: '🐾 Korean Four Pillars · for fun, not fate · 100% free',
     share_tagline: 'Read your day with two Korean fortune-telling cats — free, no signup.',
     bgm_title: '고요한 꿈 (Suno)',
-    bgm_volume: 0.25
+    bgm_volume: 0.25,
+    seo_title: 'Cat Sage — Daily K-Saju & Zodiac Cat Oracle',
+    seo_description: 'Free daily Korean Four Pillars (K-Saju) & Zodiac readings by two mystical Korean fortune-telling cats. No signup needed.',
+    seo_keywords: 'K-Saju, Korean astrology, daily horoscope, Four Pillars, tarot cat, free fortune',
+    og_title: 'Cat Sage — Your stars, with claws.',
+    og_description: 'Two Korean fortune-telling cats read your day for free. 5-second K-Saju + Daily Zodiac.'
   };
 
   var SLOTS = [
@@ -346,6 +386,7 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     settings: null,
     ads: null,
     currentBgmUrl: '',
+    currentOgImageUrl: '',
     days: 7,
     statsLoaded: false,
     saving: false
@@ -505,6 +546,13 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     setVal('fCtaSecondary', s.cta_secondary || DEFAULTS.cta_secondary);
     setVal('fNoticeText', s.notice_text || DEFAULTS.notice_text);
     setVal('fShareTagline', s.share_tagline || DEFAULTS.share_tagline);
+    setVal('fSeoTitle', s.seo_title || DEFAULTS.seo_title);
+    setVal('fSeoDescription', s.seo_description || DEFAULTS.seo_description);
+    setVal('fSeoKeywords', s.seo_keywords || DEFAULTS.seo_keywords);
+    setVal('fOgTitle', s.og_title || DEFAULTS.og_title);
+    setVal('fOgDescription', s.og_description || DEFAULTS.og_description);
+    state.currentOgImageUrl = safeUrl(s.og_image_url || '');
+    renderOgPreview();
     setVal('fBgmTitle', s.bgm_title || DEFAULTS.bgm_title);
     var vol = parseFloat(s.bgm_volume);
     if (isNaN(vol)) vol = DEFAULTS.bgm_volume;
@@ -516,8 +564,7 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     renderAds();
   }
 
-  function renderBgmStatus() {
-    var el = $('bgmStatus');
+  function renderBgmStatus() {    var el = $('bgmStatus');
     var audio = $('bgmPreview');
     if (state.currentBgmUrl) {
       el.innerHTML = '<b>업로드된 음악 사용 중</b> · 라이브 BGM이 아래 파일로 재생돼요.<br>' + esc(state.currentBgmUrl);
@@ -527,6 +574,18 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
       audio.src = DEFAULT_BGM_SRC;
     }
     try { $('fBgmVolume').oninput = function () { $('bgmVolOut').textContent = $('fBgmVolume').value + '%'; try { audio.volume = Math.max(0, Math.min(1, (+$('fBgmVolume').value) / 100)); } catch (e) {} }; } catch (e) {}
+  }
+
+  function renderOgPreview() {
+    var prev = $('ogImagePrev');
+    if (!prev) return;
+    var note = $('ogImageNote');
+    prev.innerHTML = '';
+    var img = document.createElement('img');
+    img.alt = 'og:image preview';
+    img.src = state.currentOgImageUrl || DEFAULT_OG_IMAGE;
+    prev.appendChild(img);
+    if (note) note.textContent = state.currentOgImageUrl ? '업로드된 공유 이미지 사용 중' : '기본 썸네일 사용 중 (1200×630)';
   }
 
   function loadSettings() {
@@ -762,6 +821,37 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     });
   }
 
+  function uploadOgImage(f) {
+    if (!f) return;
+    if (f.size > 5 * 1024 * 1024) { setMsg('editMsg', '공유 이미지는 최대 5MB까지 올릴 수 있어요. (' + (f.size / 1048576).toFixed(1) + 'MB)', 'err'); return; }
+    if (!/^image\/(png|jpeg|webp)$/i.test(f.type || '')) { setMsg('editMsg', '공유 이미지는 PNG · JPG · WEBP만 올릴 수 있어요.', 'err'); return; }
+    var note = $('ogImageNote');
+    note.textContent = '업로드 중…';
+    setMsg('editMsg', '', '');
+    var path = 'og/' + Date.now() + '-' + safeName(f.name || 'og.png');
+    uploadToBucket(path, f, /^image\/jpeg$/i.test(f.type || '') ? 'image/jpeg' : (/^image\/webp$/i.test(f.type || '') ? 'image/webp' : 'image/png')).then(function () {
+      state.currentOgImageUrl = publicUrl(path);
+      renderOgPreview();
+      note.textContent = '업로드 완료 · 저장하기를 누르면 반영';
+      setMsg('editMsg', '공유 이미지를 올렸어요. 「저장하기」를 누르면 검색·공유 메타태그에 반영돼요.', 'warn');
+    }).catch(function (e) {
+      note.textContent = '업로드 실패';
+      setMsg('editMsg', '공유 이미지 업로드 실패: ' + e.message, 'err');
+    });
+  }
+
+  function handleOgImageFile(ev) {
+    var f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (f) uploadOgImage(f);
+  }
+
+  function clearOgImage() {
+    state.currentOgImageUrl = '';
+    renderOgPreview();
+    setMsg('editMsg', '기본 썸네일로 되돌렸어요. 「저장하기」를 누르면 반영돼요.', 'warn');
+  }
+
   function uploadBanner(key, f) {
     if (f.size > 5 * 1024 * 1024) { setMsg('editMsg', '배너 이미지는 최대 5MB까지 올릴 수 있어요. (' + (f.size / 1048576).toFixed(1) + 'MB)', 'err'); return; }
     if (!/^image\/(png|jpeg|webp|gif)$/i.test(f.type || '')) { setMsg('editMsg', 'PNG · JPEG · WEBP · GIF 이미지만 올릴 수 있어요.', 'err'); return; }
@@ -804,6 +894,12 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
         cta_secondary: getVal('fCtaSecondary') || null,
         notice_text: getVal('fNoticeText') || null,
         share_tagline: getVal('fShareTagline') || null,
+        seo_title: getVal('fSeoTitle') || null,
+        seo_description: getVal('fSeoDescription').replace(/\r?\n+/g, ' ') || null,
+        seo_keywords: getVal('fSeoKeywords') || null,
+        og_title: getVal('fOgTitle') || null,
+        og_description: getVal('fOgDescription').replace(/\r?\n+/g, ' ') || null,
+        og_image_url: state.currentOgImageUrl || null,
         bgm_url: state.currentBgmUrl || null,
         bgm_title: getVal('fBgmTitle') || null,
         bgm_volume: Math.round(vol) / 100,
@@ -832,6 +928,8 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
       if (rows && rows[0]) {
         state.settings = rows[0];
         state.ads = normalizeAds(rows[0].ads_config);
+        state.currentOgImageUrl = safeUrl(rows[0].og_image_url || '');
+        renderOgPreview();
         setSavedAt(rows[0].updated_at);
       }
       setMsg('editMsg', '저장했어요 ✓ 라이브 Cat Sage에 바로 반영돼요.', 'ok');
@@ -852,6 +950,13 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
     setVal('fCtaSecondary', DEFAULTS.cta_secondary);
     setVal('fNoticeText', DEFAULTS.notice_text);
     setVal('fShareTagline', DEFAULTS.share_tagline);
+    setVal('fSeoTitle', DEFAULTS.seo_title);
+    setVal('fSeoDescription', DEFAULTS.seo_description);
+    setVal('fSeoKeywords', DEFAULTS.seo_keywords);
+    setVal('fOgTitle', DEFAULTS.og_title);
+    setVal('fOgDescription', DEFAULTS.og_description);
+    state.currentOgImageUrl = '';
+    renderOgPreview();
     setVal('fBgmTitle', DEFAULTS.bgm_title);
     $('fBgmVolume').value = 25;
     $('bgmVolOut').textContent = '25%';
@@ -1087,6 +1192,8 @@ audio { width: 100%; margin-top: 9px; height: 40px; }
   on($('btnSaveBottom'), 'click', saveSettings);
   on($('btnResetDefaults'), 'click', resetDefaults);
   on($('bgmFile'), 'change', handleBgmFile);
+  on($('ogImageFile'), 'change', handleOgImageFile);
+  on($('btnOgImageClear'), 'click', clearOgImage);
   on($('btnBgmRestore'), 'click', restoreDefaultBgm);
 
   on($('statsPeriod'), 'click', function (ev) {
