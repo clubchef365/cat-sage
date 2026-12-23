@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cat Sage Admin</title>
+<style>
+:root {
+  --paper: #FAF3E7;
+  --paper-2: #FFFCF5;
+  --white: #FFFDF8;
+  --ink: #1E1A17;
+  --ink-2: #4B423B;
+  --muted: #8C7D70;
+  --faint: #B6A898;
+  --line: #E7D6C0;
+  --coral: #E85843;
+  --coral-deep: #C33F2C;
+  --coral-soft: #FFE5DC;
+  --gold: #F2B705;
+  --gold-soft: #FFF0C2;
+  --gold-line: #E3BE58;
+  --gold-ink: #6B4D00;
+  --teal: #3E7C78;
+  --teal-soft: #DCEFEA;
+  --danger: #B3261E;
+  --danger-soft: #FCE4E2;
+  --ok: #2E7D32;
+  --ok-soft: #E4F2E5;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', Arial, sans-serif;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #E6D9C8; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.45; }
+a { color: var(--coral-deep); }
+button { font: inherit; color: inherit; }
+#app { width: 100%; max-width: 620px; margin: 0 auto; background: var(--paper); min-height: 100vh; box-shadow: 0 0 60px rgba(60, 40, 20, .18); padding-bottom: 44px; }
+@media (min-width: 900px) { #app { max-width: 860px; } }
+
+/* ---------- top bar ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 14px 10px; flex-wrap: wrap; }
+.brand-title { font-family: var(--serif); font-weight: 900; font-size: 21px; letter-spacing: -.3px; line-height: 1.1; }
+.brand-sub { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: .03em; margin-top: 3px; word-break: break-all; }
+.top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 40px; padding: 0 13px; border-radius: 999px; border: 2px solid var(--ink); background: var(--white); box-shadow: 2px 2px 0 var(--ink); font-weight: 800; font-size: 13px; letter-spacing: .01em; color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.btn.primary { background: linear-gradient(135deg, var(--coral) 0%, #F0704F 100%); color: #fff; border-color: var(--ink); }
+.btn.gold { background: var(--gold-soft); color: var(--gold-ink); }
+.btn.small { min-height: 32px; padding: 0 10px; font-size: 11px; box-shadow: 1.5px 1.5px 0 var(--ink); }
+.btn.wide { width: 100%; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ---------- login ---------- */
+.login-card { margin: 18px 14px; padding: 18px 16px 16px; background: var(--white); border: 2px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); }
+.login-card h1 { font-family: var(--serif); font-size: 23px; font-weight: 900; letter-spacing: -.2px; }
+.login-card .hint { margin-top: 6px; }
+.back-link { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: 8px; padding: 4px 14px 0; }
+.tab { flex: 1; min-height: 44px; border: 2px solid var(--ink); border-radius: 14px 14px 0 0; background: var(--paper-2); font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 -2px 0 rgba(30,26,23,.08) inset; }
+.tab.on { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 rgba(232,88,67,.55); }
+
+.pane { padding: 10px 14px 0; }
+.pane[hidden] { display: none; }
+
+/* ---------- cards & forms ---------- */
+.card { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 3px 3px 0 var(--ink); padding: 14px 13px 14px; margin-bottom: 12px; }
+.card h2 { font-family: var(--serif); font-weight: 900; font-size: 17.5px; letter-spacing: -.2px; margin-bottom: 2px; }
+.hint { font-size: 11px; font-weight: 550; color: var(--muted); line-height: 1.45; }
+label.field { display: block; margin-top: 11px; font-size: 12px; font-weight: 800; color: var(--ink); }
+label.field .sub { display: block; font-size: 10px; font-weight: 550; color: var(--muted); margin-top: 1px; }
+label.field input[type="text"], label.field input[type="url"], label.field input[type="email"], label.field input[type="password"], label.field input[type="number"], label.field textarea, label.field select {
+  width: 100%; margin-top: 5px; min-height: 42px; padding: 8px 10px; border: 1.6px solid var(--ink); border-radius: 10px; background: var(--paper-2); font: inherit; font-size: 16px; font-weight: 600; color: var(--ink); outline: none;
+}
+label.field textarea { font-size: 15px; line-height: 1.4; resize: vertical; min-height: 62px; }
+label.field input:focus, label.field textarea:focus, label.field select:focus { border-color: var(--coral); box-shadow: 0 0 0 2px var(--coral-soft); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 420px) { .row2 { grid-template-columns: 1fr; gap: 0; } }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
+
+/* ---------- messages ---------- */
+.msg { margin: 8px 0 2px; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; font-weight: 650; border: 1.5px solid transparent; }
+.msg.err { background: var(--danger-soft); color: var(--danger); border-color: #E7A9A5; }
+.msg.ok { background: var(--ok-soft); color: var(--ok); border-color: #A6D2A9; }
+.msg.warn { background: var(--gold-soft); color: var(--gold-ink); border-color: var(--gold-line); }
+.msg[hidden] { display: none !important; }
+
+/* ---------- save bar ---------- */
+.savebar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 10px; background: rgba(250,243,231,.94); border: 1.6px solid var(--ink); border-radius: 999px; backdrop-filter: blur(4px); }
+.saved-at { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted); padding-left: 4px; line-height: 1.3; }
+
+/* ---------- BGM ---------- */
+.bgm-status { margin-top: 10px; padding: 9px 10px; border-radius: 10px; background: var(--paper-2); border: 1.4px dashed var(--line); font-size: 11.5px; font-weight: 650; color: var(--ink-2); word-break: break-all; }
+.bgm-status b { color: var(--ink); }
+audio { width: 100%; margin-top: 9px; height: 40px; }
+.file-btn { position: relative; overflow: hidden; display: inline-flex; }
+.file-btn input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 200px; }
+.vol-row { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+.vol-row input[type="range"] { flex: 1; accent-color: var(--coral); height: 30px; }
+.vol-out { font-family: var(--mono); font-size: 13px; font-weight: 800; min-width: 42px; text-align: right; }
+
+/* ---------- ads ---------- */
+.ad-card { border: 1.6px solid var(--ink); border-radius: 14px; padding: 12px 11px; margin-top: 11px; background: var(--paper-2); }
+.ad-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ad-card-title { font-weight: 850; font-size: 14px; }
+.ad-card-desc { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; line-height: 1.35; }
+/* switch */
+.switch { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 11px; font-weight: 800; white-space: nowrap; }
+.switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch .track { width: 42px; height: 24px; border-radius: 999px; background: #D8CBB8; border: 1.6px solid var(--ink); position: relative; transition: background .15s; flex: none; }
+.switch .track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--white); border: 1.4px solid var(--ink); transition: transform .15s; }
+.switch input:checked + .track { background: var(--coral); }
+.switch input:checked + .track::after { transform: translateX(17px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--coral); outline-offset: 2px; }
+.ad-fields { margin-top: 6px; }
+.ad-fields[hidden] { display: none !important; }
+.banner-prev { margin-top: 8px; border: 1.4px dashed var(--line); border-radius: 10px; min-height: 54px; display: flex; align-items: center; justify-content: center; background: var(--white); overflow: hidden; }
+.banner-prev img { display: block; max-width: 100%; max-height: 140px; object-fit: contain; }
+.banner-prev span { font-size: 10.5px; color: var(--faint); font-weight: 600; padding: 12px; text-align: center; }
+.upload-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 5px; }
+.upload-note { font-family: var(--mono); font-size: 9px; color: var(--muted); font-weight: 700; word-break: break-all; }
+
+/* ---------- stats ---------- */
+.stats-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.seg { display: inline-flex; border: 1.6px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--white); box-shadow: 2px 2px 0 var(--ink); }
+.seg button { min-height: 36px; padding: 0 15px; font-size: 12.5px; font-weight: 800; border: 0; border-right: 1.4px solid var(--ink); background: transparent; cursor: pointer; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--ink); color: var(--paper); }
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 9px; }
+@media (max-width: 360px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: var(--white); border: 1.6px solid var(--ink); border-radius: 13px; box-shadow: 2px 2px 0 var(--ink); padding: 10px 9px 9px; min-width: 0; }
+.kpi .k-lab { font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing: .03em; color: var(--muted); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .k-val { font-family: var(--serif); font-weight: 900; font-size: 24px; line-height: 1.1; margin-top: 3px; letter-spacing: -.5px; }
+.kpi .k-sub { font-size: 9.5px; font-weight: 650; color: var(--muted); margin-top: 2px; }
+.chart { display: flex; align-items: flex-end; gap: 5px; height: 132px; margin-top: 12px; padding: 6px 4px 0; border-bottom: 2px solid var(--ink); }
+.bar-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.bar-val { font-family: var(--mono); font-size: 8px; font-weight: 800; color: var(--ink-2); line-height: 1; }
+.bar { width: 100%; max-width: 26px; min-height: 3px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, var(--coral) 0%, #F2A05B 100%); border: 1.4px solid var(--ink); border-bottom: 0; }
+.bar.zero { background: var(--line); }
+.bar-labels { display: flex; gap: 5px; padding: 4px 4px 0; }
+.bar-labels span { flex: 1; min-width: 0; text-align: center; font-family: var(--mono); font-size: 7.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.rank-list { margin-top: 9px; display: flex; flex-direction: column; gap: 6px; }
+.rank-row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; }
+.rank-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rank-track { height: 9px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+.rank-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--coral) 0%, var(--gold) 100%); }
+.rank-count { font-family: var(--mono); font-size: 11px; font-weight: 800; min-width: 26px; text-align: right; }
+.empty-note { font-size: 11px; font-weight: 600; color: var(--faint); margin-top: 8px; }
+.device-bar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; border: 1.5px solid var(--ink); margin-top: 9px; background: var(--paper); }
+.device-bar i { display: block; height: 100%; }
+.device-bar .m { background: var(--coral); }
+.device-bar .d { background: var(--gold); }
+.device-legend { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+.slot-rows { margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+.slot-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1.4px solid var(--line); border-radius: 10px; background: var(--paper-2); font-size: 12px; font-weight: 750; }
+.slot-row b { font-family: var(--mono); font-size: 14px; }
+.sub-stats { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+.pillstat { font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 1.4px solid var(--line); background: var(--paper-2); color: var(--ink-2); }
+.pillstat b { color: var(--ink); font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================ LOGIN ============================ -->
+  <section id="viewLogin" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">🐾 Cat Sage Admin</div>
+        <div class="brand-sub">CAT SAGE · ADMIN MODE</div>
+      </div>
+      <div class="top-actions"><a class="btn small" href="/" target="_blank" rel="noopener">사이트 보기 ↗</a></div>
+    </header>
+    <div class="login-card">
+      <h1>관리자 로그인</h1>
+      <p class="hint">「300인분」에서 쓰는 관리자 이메일·비밀번호로 로그인하세요. 등록된 관리자만 편집·통계 화면에 들어갈 수 있어요.</p>
+      <form id="loginForm" novalidate>
+        <label class="field" for="loginEmail">이메일
+          <input id="loginEmail" type="email" inputmode="email" autocomplete="username" placeholder="admin@example.com" required>
+        </label>
+        <label class="field" for="loginPass">비밀번호
+          <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" required>
+        </label>
+        <div class="row-actions">
+          <button type="submit" class="btn primary wide" id="loginBtn">로그인</button>
+        </div>
+      </form>
+      <div id="loginMsg" class="msg err" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============================ ADMIN ============================ -->
+  <section id="viewAdmin" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">🐾 Cat Sage Admin</div>
+        <div class="brand-sub">관리자 편집 · <span id="adminEmail">—</span></div>
+      </div>
+      <div class="top-actions">
+        <a class="btn small" href="/" target="_blank" rel="noopener">라이브 미리보기 ↗</a>
+        <button type="button" class="btn small" id="btnLogout">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
+      <button type="button" role="tab" id="tabEdit" class="tab on" aria-selected="true">✏️ 편집</button>
+      <button type="button" role="tab" id="tabStats" class="tab" aria-selected="false">📈 통계</button>
+    </nav>
+
+    <!-- ---------------- EDIT PANE ---------------- -->
+    <div id="paneEdit" class="pane">
+      <div class="savebar">
+        <span class="saved-at" id="savedAt">설정 불러오는 중…</span>
+        <button type="button" class="btn primary small" id="btnSaveTop">저장하기</button>
+      </div>
+      <div id="editMsg" class="msg" hidden></div>
+
+      <section class="card" aria-labelledby="hText">
+        <h2 id="hText">문구 편집</h2>
+        <p class="hint">저장하면 라이브 Cat Sage 화면에 바로 반영돼요. 빈 칸은 기본값으로 보여요.</p>
+        <label class="field" for="fHeroTitle">타이틀<span class="sub">상단 브랜드 제목 · 기본 Cat Sage</span></label>
+        <input id="fHeroTitle" type="text" maxlength="80" autocomplete="off">
+
+        <label class="field" for="fHeroSubtitle">서브타이틀<span class="sub">브랜드 아래 한 줄 · 기본 Daily K-Saju · Korean Four Pillars</span></label>
+        <input id="fHeroSubtitle" type="text" maxlength="120" autocomplete="off">
+
+        <div class="row2">
+          <div>
+            <label class="field" for="fBubbleLeft">왼쪽 고양이 말풍선<span class="sub">봉순이 · 기본 How’s my day?</span></label>
+            <input id="fBubbleLeft" type="text" maxlength="80" autocomplete="off">
+          </div>
+          <div>
+            <label class="field" for="fBubbleRight">오른쪽 고양이 말풍선<span class="sub">봉봉이 · 기본 Stars, with claws.</span></label>
+            <input id="fBubbleRight" type="text" maxlength="80" autocomplete="off">
+          </div>
+        </div>
+
+        <label class="field" for="fCtaPrimary">메인 버튼 문구<span class="sub">기본 Get my Free Daily K-Saju</span></label>
+        <input id="fCtaPrimary" type="text" maxlength="80" autocomplete="off">
+
+        <label class="field" for="fCtaSecondary">서브 버튼 문구<span class="sub">별자리 운세 런처 · 기본 Daily Zodiac Horoscope</span></label>
+        <input id="fCtaSecondary" type="text" maxlength="80" autocomplete="off">
+
+        <label class="field" for="fNoticeText">안내 문구<span class="sub">하단 한 줄 안내 · 기본 🐾 Korean Four Pillars · for fun, not fate · 100% free</span></label>
+        <input id="fNoticeText" type="text" maxlength="140" autocomplete="off">
+
+        <label class="field" for="fShareTagline">공유 카드 문구<span class="sub">공유 시트·공유 메시지 문구 · 기본 Read your day with two Korean fortune-telling cats — free, no signup.</span></label>
+        <textarea id="fShareTagline" maxlength="200" rows="2"></textarea>
+
+        <div class="row-actions">
+          <button type="button" class="btn" id="btnResetDefaults">기본값으로 되돌리기</button>
+          <button type="button" class="btn primary" id="btnSave">저장하기</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hBgm">
+        <h2 id="hBgm">배경음악 (BGM)</h2>
+        <p class="hint">MP3 · M4A · WAV · OGG (최대 10MB). 업로드하면 사이트의 🔇/🔊 토글 소리가 새 곡으로 바뀌어요.</p>
+        <div class="bgm-status" id="bgmStatus">불러오는 중…</div>
+        <audio id="bgmPreview" controls preload="metadata" src="assets/bgm-lofi.mp3"></audio>
+        <div class="upload-line">
+          <span class="btn gold file-btn">🎵 음악 파일 선택<input type="file" id="bgmFile" accept="audio/mpeg,audio/mp4,audio/wav,audio/ogg,.mp3,.m4a,.wav,.ogg" aria-label="배경음악 파일 선택"></span>
+          <span class="upload-note" id="bgmUploadNote">최대 10MB</span>
+        </div>
+        <label class="field" for="fBgmTitle">BGM 제목<span class="sub">기본 고요한 꿈 (Suno)</span></label>
+        <input id="fBgmTitle" type="text" maxlength="80" autocomplete="off">
+        <label class="field" for="fBgmVolume">기본 볼륨<span class="sub">5% ~ 80% · 첫 터치 재생 때 이 볼륨까지 부드럽게 올라가요</span></label>
+        <div class="vol-row">
+          <input id="fBgmVolume" type="range" min="5" max="80" step="1" value="25" aria-label="기본 볼륨">
+          <output class="vol-out" id="bgmVolOut">25%</output>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn" id="btnBgmRestore">기본 BGM(고요한 꿈)으로 복원</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hAds">
+        <h2 id="hAds">광고 · 배너 관리</h2>
+        <p class="hint">슬롯 3곳을 각각 켜고 끄거나, 샘플 배너 · 직접 이미지 배너 · Google AdSense 중에 고를 수 있어요. 저장하면 라이브에 바로 반영돼요. (오프라인 미니앱은 기본 샘플 배너 유지)</p>
+        <div id="adsWrap"></div>
+      </section>
+
+      <div class="row-actions" style="justify-content:flex-end; margin-bottom:14px;">
+        <button type="button" class="btn primary" id="btnSaveBottom">저장하기</button>
+      </div>
+    </div>
+
+    <!-- ---------------- STATS PANE ---------------- -->
+    <div id="paneStats" class="pane" hidden>
+      <div class="stats-toolbar">
+        <div class="seg" id="statsPeriod" role="group" aria-label="통계 기간">
+          <button type="button" data-days="1" aria-pressed="false">오늘</button>
+          <button type="button" data-days="7" class="on" aria-pressed="true">7일</button>
+          <button type="button" data-days="30" aria-pressed="false">30일</button>
+        </div>
+        <button type="button" class="btn small" id="btnStatsRefresh">↻ 새로고침</button>
+      </div>
+      <div id="statsMsg" class="msg" hidden></div>
+      <div id="statsBody"></div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SB_URL = 'https://mfhmkhgnzpmahyinwpmy.supabase.co';
+  var SB_KEY = 'sb_publishable_hm4i_PeBQcEnNPBovcZYeA_AvI4xVm-';
+  var SESSION_KEY = 'catsage_admin_session_v1';
+  var DEFAULT_BGM_SRC = 'assets/bgm-lofi.mp3';
+
+  var DEFAULTS = {
+    hero_title: 'Cat Sage',
+    hero_subtitle: 'Daily K-Saju · Korean Four Pillars',
+    bubble_left: 'How’s my day?',
+    bubble_right: 'Stars, with claws.',
+    cta_primary: 'Get my Free Daily K-Saju',
+    cta_secondary: 'Daily Zodiac Horoscope',
+    notice_text: '🐾 Korean Four Pillars · for fun, not fate · 100% free',
+    share_tagline: 'Read your day with two Korean fortune-telling cats — free, no signup.',
+    bgm_title: '고요한 꿈 (Suno)',
+    bgm_volume: 0.25
+  };
+
+  var SLOTS = [
+    { key: 'slot1', title: '슬롯 1 · 홈', desc: '홈 하단 · 320×100 · #adSlotHome' },
+    { key: 'slot2', title: '슬롯 2 · 결과', desc: 'K-Saju · 별자리 결과 인피드 · 300×180 · #adSlotMid · #adSlotZMid' },
+    { key: 'slot3', title: '슬롯 3 · 하단', desc: '결과 하단 · 바이럴 하단 · 320×100 · #adSlotBottom · #adSlotZBottom · #adSlotBonus' }
+  ];
+  var VIRAL_LABEL = { battle: '⚔️ Battle', pet: '🐾 Pet Saju', flags: '🚩 Red / Green Flag', crush: '💥 Roast Crush / Friend' };
+  var SRC_LABEL = { slot1: '슬롯 1 · 홈', slot2: '슬롯 2 · 결과', slot3: '슬롯 3 · 하단' };
+
+  var ADSENSE_CLIENT_RE = /^ca-pub-\d{10,20}$/;
+  var ADSENSE_SLOT_RE = /^\d{6,16}$/;
+
+  var state = {
+    session: null,
+    settings: null,
+    ads: null,
+    currentBgmUrl: '',
+    days: 7,
+    statsLoaded: false,
+    saving: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function on(el, ev, fn) { if (el) el.addEventListener(ev, fn); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function safeUrl(u) {
+    if (typeof u !== 'string') return '';
+    u = u.trim();
+    if (!/^https?:\/\//i.test(u)) return '';
+    try { var p = new URL(u); if (p.protocol !== 'https:' && p.protocol !== 'http:') return ''; return p.href; } catch (e) { return /^https?:\/\/[^\s]+$/i.test(u) ? u : ''; }
+  }
+  function fmtTime(iso) {
+    if (!iso) return '—';
+    try { return new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }); } catch (e) { return String(iso); }
+  }
+
+  /* ---------------- session ---------------- */
+  function loadSession() {
+    try { return JSON.parse(window.localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function saveSession(s) {
+    try { if (s) window.localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else window.localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+  function makeSession(tok) {
+    var u = tok.user || {};
+    return {
+      access_token: tok.access_token,
+      refresh_token: tok.refresh_token,
+      expires_at: Date.now() + ((tok.expires_in || 3600) * 1000),
+      user: { id: u.id || '', email: u.email || '' }
+    };
+  }
+
+  function refreshSession() {
+    var s = state.session;
+    if (!s || !s.refresh_token) return Promise.resolve(false);
+    return fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.access_token) return false;
+        var ns = makeSession(d);
+        if (!ns.user.id && s.user) ns.user = s.user;
+        state.session = ns;
+        saveSession(ns);
+        return true;
+      })
+      .catch(function () { return false; });
+  }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = {};
+    for (var k in (opts.headers || {})) headers[k] = opts.headers[k];
+    headers.apikey = SB_KEY;
+    headers.Authorization = 'Bearer ' + (state.session ? state.session.access_token : SB_KEY);
+    var pass = { method: opts.method || 'GET', headers: headers };
+    if (opts.body !== undefined) pass.body = opts.body;
+    return fetch(SB_URL + path, pass).then(function (r) {
+      if (r.status === 401 && !opts._retried) {
+        return refreshSession().then(function (ok) {
+          if (!ok) return r;
+          return api(path, Object.assign({}, opts, { _retried: true }));
+        });
+      }
+      return r;
+    });
+  }
+
+  function checkAdmin() {
+    if (!state.session || !state.session.user || !state.session.user.id) return Promise.resolve(false);
+    return api('/rest/v1/catsage_admins?user_id=eq.' + encodeURIComponent(state.session.user.id) + '&select=user_id')
+      .then(function (r) { if (!r.ok) return false; return r.json().then(function (rows) { return Array.isArray(rows) && rows.length > 0; }); })
+      .catch(function () { return false; });
+  }
+
+  function showLogin(msg) {
+    $('viewAdmin').hidden = true;
+    $('viewLogin').hidden = false;
+    var m = $('loginMsg');
+    if (msg) { m.textContent = msg; m.hidden = false; } else { m.hidden = true; m.textContent = ''; }
+    $('loginPass').value = '';
+    try { $('loginEmail').focus(); } catch (e) {}
+  }
+
+  function enterAdmin() {
+    $('viewLogin').hidden = true;
+    $('viewAdmin').hidden = false;
+    $('adminEmail').textContent = (state.session && state.session.user && state.session.user.email) || '';
+    renderAdsSkeleton();
+    switchTab('edit');
+    loadSettings();
+  }
+
+  function logout(msg) {
+    var s = state.session;
+    if (s && s.access_token) {
+      try {
+        fetch(SB_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + s.access_token } }).catch(function () {});
+      } catch (e) {}
+    }
+    state.session = null; state.settings = null; state.statsLoaded = false;
+    saveSession(null);
+    showLogin(msg || '');
+  }
+
+  /* ---------------- messages ---------------- */
+  var msgTimer = null;
+  function setMsg(id, text, kind) {
+    var el = $(id);
+    if (!el) return;
+    if (!text) { el.hidden = true; el.textContent = ''; el.className = 'msg'; return; }
+    el.className = 'msg ' + (kind || 'ok');
+    el.textContent = text;
+    el.hidden = false;
+    if (kind === 'ok') {
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(function () { if (el.textContent === text) { el.hidden = true; } }, 5000);
+    }
+  }
+  function setSavedAt(iso) {
+    $('savedAt').textContent = '최근 저장: ' + fmtTime(iso);
+  }
+
+  /* ---------------- settings load / fill ---------------- */
+  function normalizeAds(raw) {
+    var out = {};
+    SLOTS.forEach(function (s) {
+      var c = raw && typeof raw === 'object' ? raw[s.key] : null;
+      var base = { enabled: true, mode: 'sample', banner_image_url: '', banner_link_url: '', banner_alt: '', adsense_client: '', adsense_slot: '' };
+      if (c && typeof c === 'object') {
+        base.enabled = c.enabled !== false;
+        if (c.mode === 'sample' || c.mode === 'banner' || c.mode === 'adsense') base.mode = c.mode;
+        ['banner_image_url', 'banner_link_url', 'banner_alt', 'adsense_client', 'adsense_slot'].forEach(function (k) { if (typeof c[k] === 'string') base[k] = c[k]; });
+      }
+      out[s.key] = base;
+    });
+    return out;
+  }
+
+  function setVal(id, v) { var el = $(id); if (el) el.value = v == null ? '' : v; }
+  function getVal(id) { var el = $(id); return el ? String(el.value || '').trim() : ''; }
+
+  function fillForm(s) {
+    setVal('fHeroTitle', s.hero_title || DEFAULTS.hero_title);
+    setVal('fHeroSubtitle', s.hero_subtitle || DEFAULTS.hero_subtitle);
+    setVal('fBubbleLeft', s.bubble_left || DEFAULTS.bubble_left);
+    setVal('fBubbleRight', s.bubble_right || DEFAULTS.bubble_right);
+    setVal('fCtaPrimary', s.cta_primary || DEFAULTS.cta_primary);
+    setVal('fCtaSecondary', s.cta_secondary || DEFAULTS.cta_secondary);
+    setVal('fNoticeText', s.notice_text || DEFAULTS.notice_text);
+    setVal('fShareTagline', s.share_tagline || DEFAULTS.share_tagline);
+    setVal('fBgmTitle', s.bgm_title || DEFAULTS.bgm_title);
+    var vol = parseFloat(s.bgm_volume);
+    if (isNaN(vol)) vol = DEFAULTS.bgm_volume;
+    vol = Math.max(0.05, Math.min(0.80, vol));
+    $('fBgmVolume').value = Math.round(vol * 100);
+    $('bgmVolOut').textContent = Math.round(vol * 100) + '%';
+    state.currentBgmUrl = safeUrl(s.bgm_url || '');
+    renderBgmStatus();
+    renderAds();
+  }
+
+  function renderBgmStatus() {
+    var el = $('bgmStatus');
+    var audio = $('bgmPreview');
+    if (state.currentBgmUrl) {
+      el.innerHTML = '<b>업로드된 음악 사용 중</b> · 라이브 BGM이 아래 파일로 재생돼요.<br>' + esc(state.currentBgmUrl);
+      audio.src = state.currentBgmUrl;
+    } else {
+      el.innerHTML = '<b>기본 내장 「고요한 꿈」 (assets/bgm-lofi.mp3) 사용 중</b>';
+      audio.src = DEFAULT_BGM_SRC;
+    }
+    try { $('fBgmVolume').oninput = function () { $('bgmVolOut').textContent = $('fBgmVolume').value + '%'; try { audio.volume = Math.max(0, Math.min(1, (+$('fBgmVolume').value) / 100)); } catch (e) {} }; } catch (e) {}
+  }
+
+  function loadSettings() {
+    setMsg('editMsg', '', '');
+    return api('/rest/v1/catsage_settings?id=eq.main&select=*')
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 140)); });
+        return r.json();
+      })
+      .then(function (rows) {
+        var s = (rows && rows[0]) ? rows[0] : {};
+        state.settings = s;
+        state.ads = normalizeAds(s.ads_config);
+        fillForm(s);
+        setSavedAt(s.updated_at || null);
+      })
+      .catch(function (e) {
+        setMsg('editMsg', '설정을 불러오지 못했어요: ' + e.message, 'err');
+      });
+  }
+
+  /* ---------------- ads UI ---------------- */
+  function renderAdsSkeleton() {
+    var wrap = $('adsWrap');
+    if (!wrap || wrap.getAttribute('data-built') === '1') return;
+    var html = '';
+    SLOTS.forEach(function (s) {
+      html += '<div class="ad-card" id="adcard-' + s.key + '" data-slot="' + s.key + '">'
+        + '<div class="ad-card-head">'
+        +   '<div><div class="ad-card-title">' + esc(s.title) + '</div><div class="ad-card-desc">' + esc(s.desc) + '</div></div>'
+        +   '<label class="switch"><input type="checkbox" id="ad-' + s.key + '-enabled" checked aria-label="' + esc(s.title) + ' 표시"><span class="track" aria-hidden="true"></span><span class="sw-lab">표시</span></label>'
+        + '</div>'
+        + '<div class="ad-fields">'
+        +   '<label class="field" for="ad-' + s.key + '-mode">모드</label>'
+        +   '<select id="ad-' + s.key + '-mode">'
+        +     '<option value="sample">샘플 배너 (기본 AD · Sample Banner)</option>'
+        +     '<option value="banner">직접 이미지 배너 (내 이미지 + 클릭 URL)</option>'
+        +     '<option value="adsense">Google AdSense (ca-pub / slot)</option>'
+        +   '</select>'
+        +   '<div class="ad-fields" id="ad-' + s.key + '-bannerbox" hidden>'
+        +     '<label class="field" for="ad-' + s.key + '-link">클릭 시 이동할 URL<span class="sub">https:// 또는 http:// 만 허용 · 비워두면 이미지 전용</span></label>'
+        +     '<input id="ad-' + s.key + '-link" type="url" inputmode="url" placeholder="https://example.com/campaign" autocomplete="off">'
+        +     '<label class="field" for="ad-' + s.key + '-alt">대체 텍스트 / 캠페인명<span class="sub">이미지 alt · 접근성·접기 문구</span></label>'
+        +     '<input id="ad-' + s.key + '-alt" type="text" maxlength="120" placeholder="예: 봄맞이 사주 이벤트" autocomplete="off">'
+        +     '<label class="field">배너 이미지<span class="sub">PNG · JPEG · WEBP · GIF · 최대 5MB</span></label>'
+        +     '<div class="upload-line">'
+        +       '<span class="btn gold file-btn">🖼 이미지 선택<input type="file" id="ad-' + s.key + '-file" accept="image/png,image/jpeg,image/webp,image/gif" aria-label="' + esc(s.title) + ' 배너 이미지 선택"></span>'
+        +       '<span class="upload-note" id="ad-' + s.key + '-note">업로드 전</span>'
+        +     '</div>'
+        +     '<input id="ad-' + s.key + '-imgurl" type="hidden">'
+        +     '<div class="banner-prev" id="ad-' + s.key + '-prev"><span>배너 이미지를 선택하면 미리보기가 보여요</span></div>'
+        +   '</div>'
+        +   '<div class="ad-fields" id="ad-' + s.key + '-adsensebox" hidden>'
+        +     '<div class="row2">'
+        +       '<div><label class="field" for="ad-' + s.key + '-client">AdSense Publisher ID<span class="sub">ca-pub- 로 시작 · 숫자 10~20자리</span></label>'
+        +       '<input id="ad-' + s.key + '-client" type="text" maxlength="40" placeholder="ca-pub-1234567890123456" autocomplete="off"></div>'
+        +       '<div><label class="field" for="ad-' + s.key + '-aslot">AdSense Slot ID<span class="sub">숫자 6~16자리</span></label>'
+        +       '<input id="ad-' + s.key + '-aslot" type="text" inputmode="numeric" maxlength="20" placeholder="1234567890" autocomplete="off"></div>'
+        +     '</div>'
+        +     '<p class="hint" style="margin-top:8px;">입력값은 <b>&lt;ins class="adsbygoogle"&gt;</b> 태그로 안전하게 간접 삽입돼요. 임의의 &lt;script&gt; 코드는 실행되지 않아요.</p>'
+        +   '</div>'
+        + '</div>'
+        + '</div>';
+    });
+    wrap.innerHTML = html;
+    wrap.setAttribute('data-built', '1');
+
+    SLOTS.forEach(function (s) {
+      var key = s.key;
+      on($('ad-' + key + '-mode'), 'change', function () { syncAdModeUI(key); });
+      on($('ad-' + key + '-file'), 'change', function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (f) uploadBanner(key, f);
+      });
+    });
+  }
+
+  function syncAdModeUI(key) {
+    var mode = $('ad-' + key + '-mode').value;
+    var enabled = $('ad-' + key + '-enabled').checked;
+    $('ad-' + key + '-bannerbox').hidden = !(enabled && mode === 'banner');
+    $('ad-' + key + '-adsensebox').hidden = !(enabled && mode === 'adsense');
+    var card = $('adcard-' + key);
+    if (card) card.style.opacity = enabled ? '1' : '.62';
+  }
+
+  function renderAds() {
+    renderAdsSkeleton();
+    var ads = state.ads || normalizeAds(null);
+    SLOTS.forEach(function (s) {
+      var k = s.key, c = ads[k];
+      $('ad-' + k + '-enabled').checked = c.enabled !== false;
+      $('ad-' + k + '-mode').value = c.mode || 'sample';
+      $('ad-' + k + '-link').value = c.banner_link_url || '';
+      $('ad-' + k + '-alt').value = c.banner_alt || '';
+      $('ad-' + k + '-imgurl').value = c.banner_image_url || '';
+      $('ad-' + k + '-client').value = c.adsense_client || '';
+      $('ad-' + k + '-aslot').value = c.adsense_slot || '';
+      var prev = $('ad-' + k + '-prev');
+      if (c.banner_image_url) {
+        prev.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = c.banner_image_url;
+        img.alt = c.banner_alt || 'banner preview';
+        prev.appendChild(img);
+        $('ad-' + k + '-note').textContent = '업로드됨';
+      } else {
+        prev.innerHTML = '<span>배너 이미지를 선택하면 미리보기가 보여요</span>';
+        $('ad-' + k + '-note').textContent = '업로드 전';
+      }
+      syncAdModeUI(k);
+    });
+  }
+
+  function collectAds() {
+    var out = {};
+    SLOTS.forEach(function (s) {
+      var k = s.key;
+      out[k] = {
+        enabled: !!$('ad-' + k + '-enabled').checked,
+        mode: $('ad-' + k + '-mode').value || 'sample',
+        banner_image_url: getVal('ad-' + k + '-imgurl'),
+        banner_link_url: getVal('ad-' + k + '-link'),
+        banner_alt: getVal('ad-' + k + '-alt').slice(0, 120),
+        adsense_client: getVal('ad-' + k + '-client'),
+        adsense_slot: getVal('ad-' + k + '-aslot')
+      };
+    });
+    return out;
+  }
+
+  function validateAds(ads) {
+    var errs = [];
+    SLOTS.forEach(function (s) {
+      var c = ads[s.key];
+      if (!c.enabled) return;
+      if (c.mode === 'banner') {
+        if (!c.banner_image_url) errs.push(s.title + ': 배너 이미지를 업로드해 주세요.');
+        if (c.banner_link_url && !safeUrl(c.banner_link_url)) errs.push(s.title + ': 클릭 URL은 https:// 또는 http:// 로 시작해야 해요.');
+      } else if (c.mode === 'adsense') {
+        if (!ADSENSE_CLIENT_RE.test(c.adsense_client)) errs.push(s.title + ': AdSense Publisher ID는 ca-pub- + 숫자 10~20자리여야 해요.');
+        if (!ADSENSE_SLOT_RE.test(c.adsense_slot)) errs.push(s.title + ': AdSense Slot ID는 숫자 6~16자리여야 해요.');
+      }
+    });
+    return errs;
+  }
+
+  /* ---------------- uploads ---------------- */
+  function safeName(name) {
+    var n = String(name || 'file');
+    var dot = n.lastIndexOf('.');
+    var ext = dot > -1 ? n.slice(dot + 1).toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+    var base = (dot > -1 ? n.slice(0, dot) : n).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!base) base = 'file';
+    if (base.length > 40) base = base.slice(-40);
+    return base + (ext ? '.' + ext.slice(0, 5) : '');
+  }
+  function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
+  function uploadToBucket(path, file, contentType) {
+    return api('/storage/v1/object/catsage-assets/' + encPath(path), {
+      method: 'POST',
+      headers: { 'Content-Type': contentType, 'x-upsert': 'false', 'cache-control': '3600' },
+      body: file
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' · ' + t.slice(0, 180)); });
+      return r.json().catch(function () { return {}; });
+    });
+  }
+  function publicUrl(path) { return SB_URL + '/storage/v1/object/public/catsage-assets/' + encPath(path); }
+
+  function guessAudioMime(file) {
+    if (file.type && /^audio\//i.test(file.type)) return file.type;
+    var n = String(file.name || '').toLowerCase();
+    if (/\.mp3$/.test(n)) return 'audio/mpeg';
+    if (/\.m4a$/.test(n)) return 'audio/mp4';
+    if (/\.wav$/.test(n)) return 'audio/wav';
+    if (/\.ogg$/.test(n)) return 'audio/ogg';
+    if (/\.webm$/.test(n)) return 'audio/webm';
+    return file.type || 'application/octet-stream';
+  }
+
+  function handleBgmFile(ev) {
+    var f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) { setMsg('editMsg', '음악 파일은 최대 10MB까지 올릴 수 있어요. (' + (f.size / 1048576).toFixed(1) + 'MB)', 'err'); return; }
+    var mime = guessAudioMime(f);
+    if (!/^audio\/(mpeg|mp4|x-m4a|wav|x-wav|ogg|webm)$/i.test(mime)) { setMsg('editMsg', 'MP3 · M4A · WAV · OGG 파일만 올릴 수 있어요.', 'err'); return; }
+    var note = $('bgmUploadNote');
+    note.textContent = '업로드 중…';
+    setMsg('editMsg', '', '');
+    var path = 'bgm/' + Date.now() + '-' + safeName(f.name || 'track.mp3');
+    uploadToBucket(path, f, mime).then(function () {
+      var url = publicUrl(path);
+      state.currentBgmUrl = url;
+      renderBgmStatus();
+      note.textContent = '업로드 완료';
+      var title = getVal('fBgmTitle') || DEFAULTS.bgm_title;
+      return api('/rest/v1/catsage_settings?id=eq.main', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify({ bgm_url: url, bgm_title: title, updated_at: new Date().toISOString() })
+      }).then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error('설정 저장 실패 HTTP ' + r.status + ' ' + t.slice(0, 140)); });
+        return r.json();
+      }).then(function (rows) {
+        if (rows && rows[0]) { state.settings = rows[0]; setSavedAt(rows[0].updated_at); }
+        setMsg('editMsg', '배경음악을 업로드하고 저장했어요 ✓ 라이브에 바로 반영돼요.', 'ok');
+      });
+    }).catch(function (e) {
+      note.textContent = '업로드 실패';
+      setMsg('editMsg', '배경음악 업로드 실패: ' + e.message, 'err');
+    });
+  }
+
+  function restoreDefaultBgm() {
+    setMsg('editMsg', '', '');
+    api('/rest/v1/catsage_settings?id=eq.main', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify({ bgm_url: null, bgm_title: DEFAULTS.bgm_title, updated_at: new Date().toISOString() })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 140)); });
+      return r.json();
+    }).then(function (rows) {
+      state.currentBgmUrl = '';
+      setVal('fBgmTitle', DEFAULTS.bgm_title);
+      renderBgmStatus();
+      if (rows && rows[0]) { state.settings = rows[0]; setSavedAt(rows[0].updated_at); }
+      setMsg('editMsg', '기본 BGM(고요한 꿈)으로 복원했어요 ✓', 'ok');
+    }).catch(function (e) {
+      setMsg('editMsg', '복원 실패: ' + e.message, 'err');
+    });
+  }
+
+  function uploadBanner(key, f) {
+    if (f.size > 5 * 1024 * 1024) { setMsg('editMsg', '배너 이미지는 최대 5MB까지 올릴 수 있어요. (' + (f.size / 1048576).toFixed(1) + 'MB)', 'err'); return; }
+    if (!/^image\/(png|jpeg|webp|gif)$/i.test(f.type || '')) { setMsg('editMsg', 'PNG · JPEG · WEBP · GIF 이미지만 올릴 수 있어요.', 'err'); return; }
+    var note = $('ad-' + key + '-note');
+    note.textContent = '업로드 중…';
+    var path = 'banners/' + Date.now() + '-' + safeName(f.name || 'banner.png');
+    uploadToBucket(path, f, f.type).then(function () {
+      var url = publicUrl(path);
+      $('ad-' + key + '-imgurl').value = url;
+      var prev = $('ad-' + key + '-prev');
+      prev.innerHTML = '';
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = getVal('ad-' + key + '-alt') || 'banner preview';
+      prev.appendChild(img);
+      note.textContent = '업로드 완료 · 저장하기를 누르면 반영';
+      setMsg('editMsg', '배너 이미지를 올렸어요. 「저장하기」를 누르면 라이브에 반영돼요.', 'warn');
+    }).catch(function (e) {
+      note.textContent = '업로드 실패';
+      setMsg('editMsg', '배너 업로드 실패: ' + e.message, 'err');
+    });
+  }
+
+  /* ---------------- save ---------------- */
+  function collectPayload() {
+    var ads = collectAds();
+    var errs = validateAds(ads);
+    if (errs.length) return { errors: errs };
+    var vol = parseInt($('fBgmVolume').value, 10);
+    if (isNaN(vol)) vol = 25;
+    vol = Math.max(5, Math.min(80, vol));
+    return {
+      errors: [],
+      payload: {
+        hero_title: getVal('fHeroTitle') || null,
+        hero_subtitle: getVal('fHeroSubtitle') || null,
+        bubble_left: getVal('fBubbleLeft') || null,
+        bubble_right: getVal('fBubbleRight') || null,
+        cta_primary: getVal('fCtaPrimary') || null,
+        cta_secondary: getVal('fCtaSecondary') || null,
+        notice_text: getVal('fNoticeText') || null,
+        share_tagline: getVal('fShareTagline') || null,
+        bgm_url: state.currentBgmUrl || null,
+        bgm_title: getVal('fBgmTitle') || null,
+        bgm_volume: Math.round(vol) / 100,
+        ads_config: ads,
+        updated_at: new Date().toISOString()
+      }
+    };
+  }
+
+  function saveSettings() {
+    if (state.saving) return;
+    var c = collectPayload();
+    if (c.errors.length) { setMsg('editMsg', c.errors.join(' / '), 'err'); return; }
+    state.saving = true;
+    var btns = [$('btnSave'), $('btnSaveTop'), $('btnSaveBottom')];
+    btns.forEach(function (b) { if (b) b.disabled = true; });
+    setMsg('editMsg', '저장 중…', 'warn');
+    api('/rest/v1/catsage_settings?id=eq.main', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify(c.payload)
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 160)); });
+      return r.json();
+    }).then(function (rows) {
+      if (rows && rows[0]) {
+        state.settings = rows[0];
+        state.ads = normalizeAds(rows[0].ads_config);
+        setSavedAt(rows[0].updated_at);
+      }
+      setMsg('editMsg', '저장했어요 ✓ 라이브 Cat Sage에 바로 반영돼요.', 'ok');
+    }).catch(function (e) {
+      setMsg('editMsg', '저장 실패: ' + e.message, 'err');
+    }).then(function () {
+      state.saving = false;
+      btns.forEach(function (b) { if (b) b.disabled = false; });
+    });
+  }
+
+  function resetDefaults() {
+    setVal('fHeroTitle', DEFAULTS.hero_title);
+    setVal('fHeroSubtitle', DEFAULTS.hero_subtitle);
+    setVal('fBubbleLeft', DEFAULTS.bubble_left);
+    setVal('fBubbleRight', DEFAULTS.bubble_right);
+    setVal('fCtaPrimary', DEFAULTS.cta_primary);
+    setVal('fCtaSecondary', DEFAULTS.cta_secondary);
+    setVal('fNoticeText', DEFAULTS.notice_text);
+    setVal('fShareTagline', DEFAULTS.share_tagline);
+    setVal('fBgmTitle', DEFAULTS.bgm_title);
+    $('fBgmVolume').value = 25;
+    $('bgmVolOut').textContent = '25%';
+    setMsg('editMsg', '기본값을 입력했어요. 「저장하기」를 누르면 라이브에 반영돼요.', 'warn');
+  }
+
+  /* ---------------- tabs ---------------- */
+  function switchTab(name) {
+    var isEdit = name !== 'stats';
+    $('paneEdit').hidden = !isEdit;
+    $('paneStats').hidden = isEdit;
+    $('tabEdit').classList.toggle('on', isEdit);
+    $('tabStats').classList.toggle('on', !isEdit);
+    $('tabEdit').setAttribute('aria-selected', isEdit ? 'true' : 'false');
+    $('tabStats').setAttribute('aria-selected', isEdit ? 'false' : 'true');
+    if (!isEdit && (!state.statsLoaded || true)) loadStats();
+  }
+
+  /* ---------------- stats ---------------- */
+  function setStatsMsg(text, kind) {
+    var el = $('statsMsg');
+    if (!text) { el.hidden = true; el.textContent = ''; return; }
+    el.className = 'msg ' + (kind || 'err');
+    el.textContent = text;
+    el.hidden = false;
+  }
+
+  function loadStats() {
+    setStatsMsg('', '');
+    $('statsBody').innerHTML = '<div class="card" style="text-align:center;font-weight:700;font-size:12.5px;color:var(--muted);">통계 불러오는 중…</div>';
+    api('/rest/v1/rpc/catsage_stats_summary', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_days: state.days })
+    }).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t.slice(0, 160)); });
+      return r.json();
+    }).then(function (d) {
+      state.statsLoaded = true;
+      renderStats(d || {});
+    }).catch(function (e) {
+      $('statsBody').innerHTML = '';
+      setStatsMsg('통계를 불러오지 못했어요: ' + e.message, 'err');
+    });
+  }
+
+  function mk(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = String(text);
+    return el;
+  }
+
+  function renderStats(d) {
+    var body = $('statsBody');
+    body.innerHTML = '';
+    var pv = +d.pv || 0, uv = +d.uv || 0;
+    var saju = +d.saju_complete || 0, zodiac = +d.zodiac_complete || 0;
+    var viral = +d.viral_play || 0;
+    var share = +d.share_total || 0;
+    var adClick = +d.ad_click || 0;
+    var bgmPlay = +d.bgm_play || 0;
+
+    /* KPI cards */
+    var cardKpi = mk('section', 'card');
+    cardKpi.appendChild(mk('h2', null, '핵심 지표'));
+    cardKpi.appendChild(mk('p', 'hint', '기간: ' + (d.since || '-') + ' ~ ' + (d.until || '-') + ' (KST) · 기준 시각 ' + fmtTime(d.generated_at)));
+    var grid = mk('div', 'kpi-grid');
+    function kpi(lab, val, sub) {
+      var k = mk('div', 'kpi');
+      k.appendChild(mk('div', 'k-lab', lab));
+      k.appendChild(mk('div', 'k-val', val));
+      if (sub) k.appendChild(mk('div', 'k-sub', sub));
+      grid.appendChild(k);
+    }
+    kpi('PV · 페이지뷰', pv, 'page_view');
+    kpi('UV · 순방문자', uv, 'visitor_id');
+    kpi('운세 완료', saju + zodiac, 'K-Saju ' + saju + ' · 별자리 ' + zodiac);
+    kpi('공유', share, '클릭 ' + (+d.share_click || 0) + ' · 저장 ' + (+d.share_save || 0));
+    kpi('배너 클릭', adClick, 'ad_click');
+    kpi('BGM 재생', bgmPlay, 'bgm_play');
+    cardKpi.appendChild(grid);
+    var subStats = mk('div', 'sub-stats');
+    var ps1 = mk('span', 'pillstat'); ps1.innerHTML = '바이럴 플레이 <b>' + viral + '</b>'; subStats.appendChild(ps1);
+    var ps2 = mk('span', 'pillstat'); ps2.innerHTML = 'K-Saju 완료 <b>' + saju + '</b>'; subStats.appendChild(ps2);
+    var ps3 = mk('span', 'pillstat'); ps3.innerHTML = '별자리 완료 <b>' + zodiac + '</b>'; subStats.appendChild(ps3);
+    cardKpi.appendChild(subStats);
+    body.appendChild(cardKpi);
+
+    /* daily chart */
+    var cardChart = mk('section', 'card');
+    cardChart.appendChild(mk('h2', null, '일별 방문 (PV · UV)'));
+    var daily = Array.isArray(d.daily) ? d.daily : [];
+    if (!daily.length) {
+      cardChart.appendChild(mk('p', 'empty-note', '표시할 일별 데이터가 없어요.'));
+    } else {
+      var maxPv = 0;
+      daily.forEach(function (x) { if ((+x.pv || 0) > maxPv) maxPv = +x.pv || 0; });
+      if (maxPv < 1) maxPv = 1;
+      var chart = mk('div', 'chart');
+      var labels = mk('div', 'bar-labels');
+      var showEvery = daily.length > 14 ? Math.ceil(daily.length / 10) : 1;
+      daily.forEach(function (x, i) {
+        var col = mk('div', 'bar-col');
+        col.title = x.date + ' · PV ' + (x.pv || 0) + ' · UV ' + (x.uv || 0);
+        col.appendChild(mk('div', 'bar-val', (+x.pv || 0)));
+        var bar = mk('div', 'bar' + ((+x.pv || 0) ? '' : ' zero'));
+        bar.style.height = Math.max(3, Math.round(((+x.pv || 0) / maxPv) * 100)) + '%';
+        col.appendChild(bar);
+        chart.appendChild(col);
+        var lab = (String(x.date || '').slice(5) || '').replace('-', '/');
+        labels.appendChild(mk('span', null, (i % showEvery === 0) ? lab : ''));
+      });
+      cardChart.appendChild(chart);
+      cardChart.appendChild(labels);
+      var totUvNote = mk('p', 'hint', '막대 = PV, 막대 위 숫자 = PV · 날짜를 길게 누르거나 마우스를 올리면 그날 UV가 보여요.');
+      totUvNote.style.marginTop = '8px';
+      cardChart.appendChild(totUvNote);
+    }
+    body.appendChild(cardChart);
+
+    /* top sources */
+    var cardSrc = mk('section', 'card');
+    cardSrc.appendChild(mk('h2', null, '유입경로 TOP'));
+    var tops = Array.isArray(d.top_sources) ? d.top_sources : [];
+    if (!tops.length) cardSrc.appendChild(mk('p', 'empty-note', '아직 유입경로 기록이 없어요.'));
+    else {
+      var maxC = 1; tops.forEach(function (x) { if ((+x.count || 0) > maxC) maxC = +x.count || 0; });
+      var list = mk('div', 'rank-list');
+      tops.forEach(function (x) {
+        var row = mk('div', 'rank-row');
+        row.appendChild(mk('span', 'rank-name', x.source || 'direct'));
+        var tr = mk('span', 'rank-track'); var bi = mk('i'); bi.style.width = Math.max(4, Math.round(((+x.count || 0) / maxC) * 100)) + '%'; tr.appendChild(bi); row.appendChild(tr);
+        row.appendChild(mk('span', 'rank-count', (+x.count || 0)));
+        list.appendChild(row);
+      });
+      cardSrc.appendChild(list);
+    }
+    body.appendChild(cardSrc);
+
+    /* viral ranking */
+    var cardViral = mk('section', 'card');
+    cardViral.appendChild(mk('h2', null, '바이럴 4종 인기'));
+    var tv = Array.isArray(d.top_viral) ? d.top_viral : [];
+    if (!tv.length) cardViral.appendChild(mk('p', 'empty-note', '아직 바이럴 플레이 기록이 없어요.'));
+    else {
+      var maxV = 1; tv.forEach(function (x) { if ((+x.count || 0) > maxV) maxV = +x.count || 0; });
+      var lv = mk('div', 'rank-list');
+      tv.forEach(function (x) {
+        var row = mk('div', 'rank-row');
+        row.appendChild(mk('span', 'rank-name', VIRAL_LABEL[x.detail] || x.detail || '기타'));
+        var tr = mk('span', 'rank-track'); var bi = mk('i'); bi.style.width = Math.max(4, Math.round(((+x.count || 0) / maxV) * 100)) + '%'; tr.appendChild(bi); row.appendChild(tr);
+        row.appendChild(mk('span', 'rank-count', (+x.count || 0)));
+        lv.appendChild(row);
+      });
+      cardViral.appendChild(lv);
+    }
+    body.appendChild(cardViral);
+
+    /* ad clicks by slot */
+    var cardAd = mk('section', 'card');
+    cardAd.appendChild(mk('h2', null, '슬롯별 배너 클릭'));
+    var acs = d.ad_clicks_by_slot || {};
+    var slotRows = mk('div', 'slot-rows');
+    ['slot1', 'slot2', 'slot3'].forEach(function (k) {
+      var r = mk('div', 'slot-row');
+      r.appendChild(mk('span', null, SRC_LABEL[k]));
+      var b = mk('b', null, (+acs[k] || 0));
+      r.appendChild(b);
+      slotRows.appendChild(r);
+    });
+    cardAd.appendChild(slotRows);
+    body.appendChild(cardAd);
+
+    /* devices */
+    var cardDev = mk('section', 'card');
+    cardDev.appendChild(mk('h2', null, '모바일 / PC 비율'));
+    var dev = d.devices || {};
+    var mob = +dev.mobile || 0, desk = +dev.desktop || 0, tot = mob + desk;
+    var db = mk('div', 'device-bar');
+    var mI = mk('i', 'm'); mI.style.width = (tot ? Math.round(mob / tot * 100) : 50) + '%'; db.appendChild(mI);
+    var dI = mk('i', 'd'); dI.style.width = (tot ? 100 - Math.round(mob / tot * 100) : 50) + '%'; db.appendChild(dI);
+    cardDev.appendChild(db);
+    var leg = mk('div', 'device-legend');
+    leg.appendChild(mk('span', null, '📱 모바일 ' + mob + (tot ? ' (' + Math.round(mob / tot * 100) + '%)' : '')));
+    leg.appendChild(mk('span', null, '💻 PC ' + desk + (tot ? ' (' + Math.round(desk / tot * 100) + '%)' : '')));
+    cardDev.appendChild(leg);
+    body.appendChild(cardDev);
+  }
+
+  /* ---------------- wiring ---------------- */
+  on($('loginForm'), 'submit', function (ev) {
+    ev.preventDefault();
+    var email = getVal('loginEmail');
+    var pass = $('loginPass').value;
+    if (!email || !pass) { showLogin('이메일과 비밀번호를 모두 입력해 주세요.'); return; }
+    var btn = $('loginBtn');
+    btn.disabled = true; btn.textContent = '로그인 중…';
+    $('loginMsg').hidden = true;
+    fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, password: pass })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) { return { ok: r.ok, status: r.status, data: data }; });
+    }).then(function (res) {
+      if (!res.ok || !res.data || !res.data.access_token) {
+        showLogin('로그인 실패: 이메일 또는 비밀번호가 올바르지 않아요.');
+        return;
+      }
+      state.session = makeSession(res.data);
+      saveSession(state.session);
+      return checkAdmin().then(function (ok) {
+        if (!ok) {
+          logout('관리자 권한이 없는 계정이에요. 등록된 관리자 계정으로 로그인해 주세요.');
+          return;
+        }
+        enterAdmin();
+      });
+    }).catch(function () {
+      showLogin('네트워크 오류로 로그인하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }).then(function () {
+      btn.disabled = false; btn.textContent = '로그인';
+    });
+  });
+  on($('btnLogout'), 'click', function () { logout('로그아웃했어요.'); });
+
+  on($('tabEdit'), 'click', function () { switchTab('edit'); });
+  on($('tabStats'), 'click', function () { switchTab('stats'); });
+
+  on($('btnSave'), 'click', saveSettings);
+  on($('btnSaveTop'), 'click', saveSettings);
+  on($('btnSaveBottom'), 'click', saveSettings);
+  on($('btnResetDefaults'), 'click', resetDefaults);
+  on($('bgmFile'), 'change', handleBgmFile);
+  on($('btnBgmRestore'), 'click', restoreDefaultBgm);
+
+  on($('statsPeriod'), 'click', function (ev) {
+    var b = ev.target.closest('button[data-days]');
+    if (!b) return;
+    state.days = parseInt(b.getAttribute('data-days'), 10) || 7;
+    var all = $('statsPeriod').querySelectorAll('button[data-days]');
+    for (var i = 0; i < all.length; i++) {
+      var onb = all[i] === b;
+      all[i].classList.toggle('on', onb);
+      all[i].setAttribute('aria-pressed', onb ? 'true' : 'false');
+    }
+    loadStats();
+  });
+  on($('btnStatsRefresh'), 'click', loadStats);
+
+  /* ---------------- boot ---------------- */
+  state.session = loadSession();
+  if (state.session && state.session.access_token) {
+    var ready = (state.session.expires_at && state.session.expires_at - Date.now() < 60000)
+      ? refreshSession() : Promise.resolve(!!state.session.access_token);
+    ready.then(function (ok) {
+      if (!ok) { logout('세션이 만료되었어요. 다시 로그인해 주세요.'); return; }
+      return checkAdmin().then(function (isAdmin) {
+        if (isAdmin) enterAdmin();
+        else logout('관리자 권한이 없는 계정이에요. 다시 로그인해 주세요.');
+      });
+    });
+  } else {
+    showLogin();
+  }
+})();
+</script>
+</body>
+</html>
