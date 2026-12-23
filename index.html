@@ -728,7 +728,7 @@ i, em { font-style: normal; }
 </style>
 </head>
 <body>
-<audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none" playsinline webkit-playsinline aria-hidden="true"></audio>
+<audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="auto" playsinline webkit-playsinline aria-hidden="true"></audio>
 <main id="app">
 
   <!-- ============================ HOME ============================ -->
@@ -5703,13 +5703,16 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
   }, true);
 
   /* ---------------- BGM · cozy gayageum lo-fi loop --------------
-     <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="none" playsinline webkit-playsinline>
-     · softly starts on the first touchend / click / keydown (unless muted before)
-       — Samsung Internet grants audio user-activation only on touchend/click/keydown,
-         not on pointerdown/touchstart, so the first-gesture listener uses only those three
-     · stays armed (autoArmed) until audio.play() actually resolves; a rejected play()
-       (NotAllowedError etc.) leaves it armed so the next touchend/click/keydown retries
-     · volume ramps 0 → 0.25 over ~1.2s so it never bursts in
+     <audio id="bgmAudio" src="assets/bgm-lofi.mp3" loop preload="auto" playsinline webkit-playsinline>
+     · preload="auto" so a remote (Supabase) track is buffered before the first tap
+     · softly starts on the first touchstart / pointerdown / touchend / click / keydown (+ window click bubble)
+       — scrolling alone (touchstart / pointerdown) resumes playback on browsers that allow it,
+         and browsers that grant audio user-activation only on touchend/click (Samsung Internet)
+         retry on the same tap's touchend / click because a rejected play() stays armed
+     · stays armed (autoArmed) until audio.play() actually resolves AND audio is not paused;
+       a rejected play() (NotAllowedError etc.) returns playing=false immediately and leaves
+       it armed so the next gesture / button tap (Daily Zodiac · Get my Free Daily K-Saju · Share) retries
+     · starts at volume 0.05 (never 0 — silent play() can be refused) then ramps 0.05 → 0.25 over ~1.2s
      · #btnBgmToggle + [data-bgm-toggle] pause / resume; pref in localStorage['catsage_bgm_muted']
      · audio.play() rejections are swallowed silently (zero console errors) */
   var BGM_VOLUME = 0.25;
@@ -5718,7 +5721,9 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
 
   var bgm = (function () {
     var audio = $('bgmAudio');
-    var playing = false;
+    var playing = false;      /* true only after audio.play() really resolved and audio is running */
+    var starting = false;     /* a play() promise is in flight */
+    var startToken = 0;       /* bumped on pause()/error to invalidate a stale play() promise */
     var raf = 0;
     var fallbackTimer = 0;
     var volCheckTimer = 0;
@@ -5792,33 +5797,41 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       });
     }
     function start(ms, detail) {
-      if (!audio || playing) return;
-      playing = true;
-      render();
+      if (!audio || playing || starting) return;
+      starting = true;
+      var token = ++startToken;
       stopFade();
       try { audio.muted = false; } catch (e) {}
-      applyVol(0);
+      /* Start just above silence (never volume 0): Samsung Internet / mobile Chromium can
+         refuse or swallow a fully-silent play(). fadeIn then lifts it to BGM_VOLUME. */
+      applyVol(Math.min(0.05, BGM_VOLUME));
       var p;
-      try { p = audio.play(); } catch (e) { playing = false; render(); return; }
+      try { p = audio.play(); } catch (e) { starting = false; playing = false; render(); return; }
       function onStarted() {
-        if (!playing) return;
-        /* disarm only when playback is genuinely running: playing === true and audio not paused */
-        if (audio.paused) return;
-        /* playback really started — only now disarm the first-gesture retry listeners */
+        if (token !== startToken) return; // superseded by pause() / error / a newer attempt
+        starting = false;
+        /* confirm playback only when play() really resolved AND audio is not paused */
+        if (!audio || audio.paused) { playing = false; render(); return; }
+        playing = true;
+        render();
+        /* disarm the first-gesture retry listeners only now that playback is real */
         if (autoArmed) { autoArmed = false; disarm(); }
         fadeIn(ms || BGM_FADE_MS);
         if (!bgmTracked) { bgmTracked = true; TRACK.send('bgm_play', detail || 'auto'); }
       }
+      function onFailed() {
+        if (token !== startToken) return;
+        /* autoplay blocked / interrupted — never throw. playing stays false and autoArmed
+           + listeners stay in place, so the next touchend / click / keydown / any button
+           (Daily Zodiac, Get my Free Daily K-Saju, Share …) retries immediately. */
+        starting = false;
+        playing = false;
+        stopFade();
+        render();
+        applyVol(BGM_VOLUME);
+      }
       if (p && typeof p.then === 'function') {
-        p.then(function () {
-          onStarted();
-        }, function () {
-          /* autoplay blocked / interrupted — stay quiet, never throw.
-             autoArmed and the listeners stay in place so the next touchend / click / keydown retries. */
-          stopFade();
-          if (playing) { playing = false; render(); }
-          applyVol(BGM_VOLUME);
-        });
+        p.then(onStarted, onFailed);
       } else {
         onStarted();
       }
@@ -5826,6 +5839,8 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
     function pause(rememberMuted) {
       if (!audio) return;
       var from = audio.volume;
+      startToken++; // invalidate any in-flight play() promise
+      starting = false;
       playing = false;
       if (rememberMuted) {
         saveMuted(true);
@@ -5837,7 +5852,7 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       });
     }
     function toggle() {
-      if (playing) { pause(true); return; }
+      if (playing || starting) { pause(true); return; }
       saveMuted(false);
       start(450, 'toggle');
     }
@@ -5853,21 +5868,33 @@ var NG_LUNAR_DATA = [2194016855,2197734699,2193886506,2194017621,3271595437,2193
       start(BGM_FADE_MS, 'auto');
     }
     function disarm() {
+      document.removeEventListener('touchstart', onFirstGesture, true);
+      document.removeEventListener('pointerdown', onFirstGesture, true);
       document.removeEventListener('touchend', onFirstGesture, true);
       document.removeEventListener('click', onFirstGesture, true);
       document.removeEventListener('keydown', onFirstGesture, true);
+      window.removeEventListener('click', onFirstGesture, false);
     }
     function arm() {
-      document.addEventListener('touchend', onFirstGesture, true);
+      /* All five pointer/key gestures (capture, passive where supported). A scroll's
+         touchstart / pointerdown starts playback on browsers that allow it; on browsers
+         that only grant activation on touchend / click (Samsung Internet) a rejected
+         play() keeps everything armed so the same tap's touchend / click retries. */
+      document.addEventListener('touchstart', onFirstGesture, { capture: true, passive: true });
+      document.addEventListener('pointerdown', onFirstGesture, { capture: true, passive: true });
+      document.addEventListener('touchend', onFirstGesture, { capture: true, passive: true });
       document.addEventListener('click', onFirstGesture, true);
       document.addEventListener('keydown', onFirstGesture, true);
+      window.addEventListener('click', onFirstGesture, false);
     }
 
     if (audio) {
       audio.addEventListener('error', function () {
-        if (!playing) return;
+        if (!playing && !starting) return;
+        startToken++;
         stopFade();
         playing = false;
+        starting = false;
         render();
       });
     }
